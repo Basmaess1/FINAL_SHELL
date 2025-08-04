@@ -47,6 +47,8 @@ char *extract_var_name(char *arg)
 	int i = 0;
 	while (arg[i] && arg[i] != '=')
 		i++;
+	if(arg[i] == '\0')
+		return (NULL);
 	char *name = malloc(i + 1);
 	if (!name)
 		return NULL;
@@ -154,7 +156,11 @@ void	ft_export1(t_command *liste, t_env_struct *env_struct)
 
 	while(liste->argv[i])
 	{
-		var_name = extract_var_name(liste->argv[i]);
+		if(!(var_name = extract_var_name(liste->argv[i])))
+		{
+			printf("export: '%s': not a valid identifier\n", liste->argv[i]);
+			return ;
+		}
         if (is_valid_name(var_name))
         {
             var_value = extract_var_value(liste->argv[i]);
