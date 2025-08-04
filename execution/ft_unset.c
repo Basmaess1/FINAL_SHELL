@@ -1,0 +1,44 @@
+#include "minishell.h"
+
+void ft_unset_var(t_env **env, char *var_name)
+{
+    t_env *current = *env;
+    t_env *prev = NULL;
+
+    while (current)
+    {
+        if (strcmp(current->var, var_name) == 0)
+        {
+            if (prev == NULL)
+                *env = current->next;
+            else
+                prev->next = current->next;
+            free(current->var);
+            free(current->value);
+            free(current);
+            return;
+        }
+        prev = current;
+        current = current->next;
+    }
+}
+
+void ft_unset(t_command *liste, t_env_struct *env_struct)
+{
+    int i = 1;
+
+    while (i < liste->args_nbr)
+    {
+        if (is_valid_name(liste->argv[i]))
+        {
+            ft_unset_var(&env_struct->env, liste->argv[i]);
+            free_envv(env_struct->envv);
+            env_struct->envv = rebuild_envv(env_struct->env);
+        }
+        else
+        {
+            printf("unset: '%s': not a valid identifier\n", liste->argv[i]);
+        }
+        i++;
+    }
+}
