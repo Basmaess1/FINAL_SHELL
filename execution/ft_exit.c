@@ -81,7 +81,7 @@ void exit_fct(t_command *liste)
                 write(2, ": numeric argument required\n", 28);
 			    exit(2);
 		    }
-            if (str[1])
+            if (str[1] || liste->args_nbr > 2)
             {
                 write(2, "minishell: exit: too many arguments\n", 36);
 			    return ;

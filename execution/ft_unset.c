@@ -42,4 +42,4 @@ void ft_unset(t_command *liste, t_env_struct *env_struct)
         i++;
     }
 }
-}
+

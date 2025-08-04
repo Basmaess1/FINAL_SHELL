@@ -36,8 +36,8 @@ int		is_valid_name(char *args);
 void    free_envv(char **envv);
 char    **rebuild_envv(t_env *env);
 void	pipe_time(t_command *liste, t_env_struct *t);
-void 	seul_cmd(t_command *liste, t_env_struct *t);
-int is_builtin(char *cmd);
-void execute_builtin(t_command *liste, t_env_struct *env_struct);
+int		is_builtin(char *cmd);
+void	execute_builtin(t_command *liste, t_env_struct *env_struct);
+char	**ft_split(const char *s, char c);
 
 #endif
