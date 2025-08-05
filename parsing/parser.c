@@ -1,44 +1,30 @@
 #include "parsing.h"
 
-char *remove_quotes(char *str)
+char *remove_quotes(const char *str)
 {
+    size_t len;
     char *result;
-    char *src;
-    char *dst;
-    
+
     if (!str)
-        return (NULL);
-    
-    result = malloc(strlen(str) + 1);
-    if (!result)
-        return (NULL);
-    
-    src = str;
-    dst = result;
-    
-    while (*src)
+        return NULL;
+    len = strlen(str);
+
+    // Only remove if both start and end are matching quotes
+    if (len >= 2 && ((str[0] == '"' && str[len-1] == '"') || (str[0] == '\'' && str[len-1] == '\'')))
     {
-        if (*src == '"' || *src == '\'')
-        {
-            char quote = *src;
-            src++; // Skip opening quote
-            
-            // Copy content until closing quote
-            while (*src && *src != quote)
-            {
-                *dst++ = *src++;
-            }
-            
-            if (*src == quote)
-                src++; // Skip closing quote
-        }
-        else
-        {
-            *dst++ = *src++;
-        }
+        result = malloc(len - 1); // Exclude 2 quotes, add \0
+        if (!result)
+            return NULL;
+        memcpy(result, str + 1, len - 2);
+        result[len - 2] = '\0';
+        return result;
     }
-    *dst = '\0';
-    return (result);
+    else
+    {
+        // No outer quotes: just duplicate
+        result = ft_strdup(str);
+        return result;
+    }
 }
 
 t_command *init_command(void)
