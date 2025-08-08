@@ -21,6 +21,7 @@ int syntax_error(const char *msg, const char *token)
     }
     return (1);
 }
+
 int is_redirection(t_token_type type) 
 {
     return (type == TK_GREAT || type == TK_LESS || type == TK_DGREAT || type == TK_HEREDOC);
@@ -37,7 +38,8 @@ int check_syntax(t_token *token)
         fprintf(stderr, "minishell: syntax error near unexpected token `|`\n");
         return (1);
     }
-    while (token) 
+    
+    while (token && token->type != TK_END) 
     {
         if (token->type == TK_PIPE && token->next && token->next->type == TK_PIPE) 
         {
@@ -46,7 +48,7 @@ int check_syntax(t_token *token)
         }
         if (is_redirection(token->type)) 
         {
-            if (!token->next || token->next->type != TK_WORD) 
+            if (!token->next || token->next->type == TK_END || token->next->type != TK_WORD) 
             {
                 if (token->next && token->next->value)
                     val = token->next->value;
@@ -56,11 +58,24 @@ int check_syntax(t_token *token)
                 return (1);
             }
         }
-        if (token->type == TK_PIPE && token->next) 
+        if (token->type == TK_PIPE) 
         {
-            fprintf(stderr, "minishell: syntax error near unexpected token `|`\n");
-            return (1);
+            if (!token->next || token->next->type == TK_END) 
+            {
+                fprintf(stderr, "minishell: syntax error near unexpected end of file\n");
+                return (1);
+            }
+            if (token->next->type != TK_WORD)
+            {
+                if (token->next->value)
+                    val = token->next->value;
+                else
+                    val = "newline";
+                fprintf(stderr, "minishell: syntax error near unexpected token `%s`\n", val);
+                return (1);
+            }
         }
+        
         token = token->next;
     }
     return (0);
