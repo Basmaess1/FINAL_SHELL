@@ -278,8 +278,4 @@ t_token *tokenize(const char *input)
     if (!head)
         head = last;
     return (head);
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> b435579d44550ddd9196da60d97f11f0bfa2682d
