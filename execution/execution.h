@@ -39,5 +39,9 @@ void	pipe_time(t_command *liste, t_env_struct *t);
 int		is_builtin(char *cmd);
 void	execute_builtin(t_command *liste, t_env_struct *env_struct);
 char	**ft_split(const char *s, char c);
+void	execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct);
+int		has_redirections(t_command *cmd);
+int 	handle_output_redirection(t_command *cmd);
+int 	handle_input_redirection(t_command *cmd);
 
 #endif

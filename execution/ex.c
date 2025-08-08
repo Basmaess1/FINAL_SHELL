@@ -131,25 +131,32 @@ void execute_builtin(t_command *liste, t_env_struct *env_struct)
 
 void fct(t_command *liste, t_env_struct *env_struct)
 {
-	  if (liste->next != NULL)
+	if (liste->next != NULL)
     {
         pipe_time(liste, env_struct);
     }
-    else 
+    else
 	{
-		if (is_builtin(liste->argv[0]))
-        	execute_builtin(liste, env_struct);
-    	else
-    	{
-        	pid_t pid = fork();
-        	if (pid == 0)
-        	{
-            	ft_execute_command(liste, env_struct);
-        	}
-        	else if (pid > 0)
-            	wait(NULL);
-        	else
-            	perror("fork");
+		if (has_redirections(liste))
+        {
+            execute_single_with_redirections(liste, env_struct);
+        }
+		else
+		{
+			if (is_builtin(liste->argv[0]))
+        		execute_builtin(liste, env_struct);
+    		else
+    		{
+        		pid_t pid = fork();
+        		if (pid == 0)
+        		{
+            		ft_execute_command(liste, env_struct);
+        		}
+        		else if (pid > 0)
+            			wait(NULL);
+        		else
+            		perror("fork");
+			}
 		}
     }
 }

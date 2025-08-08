@@ -56,7 +56,7 @@ int check_syntax(t_token *token)
                 return (1);
             }
         }
-        if (token->type == TK_PIPE && token->next) 
+        if (token->type == TK_PIPE && !token->next)
         {
             fprintf(stderr, "minishell: syntax error near unexpected token `|`\n");
             return (1);

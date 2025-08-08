@@ -7,7 +7,7 @@ NAME        = minishell
 SRCS        = main.c parsing/tokenization.c print.c parsing/parser.c parsing/errors.c \
 			parsing/free.c parsing/libft.c parsing/helpers_lists.c \
 			execution/ex.c execution/ft_echo.c execution/ft_exit.c execution/ft_export.c execution/ft_unset.c parsing/expand.c \
-			execution/ft_execute.c execution/pipes.c parsing/heredoc.c 
+			execution/ft_execute.c execution/pipes.c parsing/heredoc.c execution/redirection.c
 
 OBJS        = $(SRCS:.c=.o)
 

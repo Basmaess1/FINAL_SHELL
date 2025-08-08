@@ -68,7 +68,7 @@ t_token *handle_redirection(t_command *cmd, t_token *tokens)
 t_token *parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 {
     int argc;
-    char *remove;
+    // char *remove;
     char *expanded;
 
     argc = 0;
@@ -77,26 +77,9 @@ t_token *parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
     {
         if (tokens->type == TK_WORD)
         {
-            remove = remove_quotes(tokens->value);
-            if (remove)
-                expanded = expand_var(remove, exit_status);
-            else
-                expanded = expand_var(tokens->value, exit_status);
-
-            if (remove)
-            {
-                cmd->argv[argc++] = expanded;
-                cmd->args_nbr++;
-            }
-            else
-            {
-                cmd->argv[argc++] = expanded;
-                cmd->args_nbr++;
-            }
-
-            if (remove)
-                free(remove);
-
+            expanded = expand_var(tokens->value, exit_status);
+            cmd->argv[argc++] = expanded;
+            cmd->args_nbr++;
             tokens = tokens->next;
         }
         else if (tokens->type == TK_GREAT || tokens->type == TK_DGREAT ||
@@ -146,6 +129,55 @@ t_command *parse_tokens(t_token *tokens, int exit_status)
     
     return (head);
 }
+
+
+// t_token *parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
+// {
+//     int argc;
+//     char *remove;
+//     char *expanded;
+
+//     argc = 0;
+//     cmd->args_nbr = 0;
+//     while (tokens && tokens->type != TK_PIPE && tokens->type != TK_END)
+//     {
+//         if (tokens->type == TK_WORD)
+//         {
+//             remove = remove_quotes(tokens->value);
+//             if (remove)
+//                 expanded = expand_var(remove, exit_status);
+//             else
+//                 expanded = expand_var(tokens->value, exit_status);
+
+//             if (remove)
+//             {
+//                 cmd->argv[argc++] = expanded;
+//                 cmd->args_nbr++;
+//             }
+//             else
+//             {
+//                 cmd->argv[argc++] = expanded;
+//                 cmd->args_nbr++;
+//             }
+
+//             if (remove)
+//                 free(remove);
+
+//             tokens = tokens->next;
+//         }
+//         else if (tokens->type == TK_GREAT || tokens->type == TK_DGREAT ||
+//                  tokens->type == TK_LESS || tokens->type == TK_HEREDOC)
+//         {
+//             tokens = handle_redirection(cmd, tokens);
+//         }
+//         else
+//         {
+//             tokens = tokens->next;
+//         }
+//     }
+//     cmd->argv[argc] = NULL;
+//     return (tokens);
+// }
 
 // t_command *parse_tokens(t_token *tokens)
 // {

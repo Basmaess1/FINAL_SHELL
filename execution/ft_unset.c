@@ -2,9 +2,11 @@
 
 void ft_unset_var(t_env **env, char *var_name)
 {
-    t_env *current = *env;
-    t_env *prev = NULL;
+    t_env *current;
+    t_env *prev;
 
+    current = *env;
+    prev = NULL;
     while (current)
     {
         if (strcmp(current->var, var_name) == 0)
@@ -25,8 +27,9 @@ void ft_unset_var(t_env **env, char *var_name)
 
 void ft_unset(t_command *liste, t_env_struct *env_struct)
 {
-    int i = 1;
+    int i;
 
+    i = 1
     while (i < liste->args_nbr)
     {
         if (is_valid_name(liste->argv[i]))
