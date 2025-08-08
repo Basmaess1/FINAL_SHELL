@@ -50,10 +50,7 @@ int check_syntax(t_token *token)
         {
             if (!token->next || token->next->type == TK_END || token->next->type != TK_WORD) 
             {
-                if (token->next && token->next->value)
-                    val = token->next->value;
-                else
-                    val = "newline";
+                val = "newline";
                 fprintf(stderr, "minishell: syntax error near unexpected token `%s`\n", val);
                 return (1);
             }
@@ -62,7 +59,13 @@ int check_syntax(t_token *token)
         {
             if (!token->next || token->next->type == TK_END) 
             {
-                fprintf(stderr, "minishell: syntax error near unexpected end of file\n");
+                fprintf(stderr, "minishell: syntax error near unexpected token `|`\n");
+                return (1);
+            }
+            if (is_redirection(token->next->type))
+            {
+                val = "newline";
+                fprintf(stderr, "minishell: syntax error near unexpected token `%s`\n", val);
                 return (1);
             }
             if (token->next->type != TK_WORD)
