@@ -222,7 +222,7 @@ int main(int ac, char **av, char **env)
 			continue ;
 		}
         fct(cmds, env_struct);
-        // print_commands(cmds);
+        //print_commands(cmds);
         free_tokens(tokens);
         free_commands(cmds);
         // exit_status = 0;
