@@ -1,9 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
+/*   Updated: 2025/08/09 06:21:23 by bessabri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PARSING_H
-#define PARSING_H
+# define PARSING_H
+# include "../minishell.h"
 
-#include "../minishell.h"
-
-typedef enum e_token_type 
+typedef enum e_token_type
 {
 	TK_WORD,
 	TK_PIPE,
@@ -12,28 +23,27 @@ typedef enum e_token_type
 	TK_GREAT,
 	TK_DGREAT,
 	TK_HEREDOC,
-	TK_END // end of token n/a
-} t_token_type;
+	TK_END
+}	t_token_type;
 
-typedef struct s_token 
+typedef struct s_token
 {
-	char            *value;
-	t_token_type    type;
-	int             quote_type;
-	struct s_token  *next;
-} t_token;
+	char			*value;
+	t_token_type	type;
+	int				quote_type;
+	struct s_token	*next;
+}	t_token;
 
 /* Redirection struct */
 typedef struct s_redir
 {
-	t_token_type        type;
-	char                *filename;
-	struct s_redir      *next;
-} t_redir;
+	t_token_type		type;
+	char				*filename;
+	struct s_redir		*next;
+}	t_redir;
 
-typedef struct s_env t_env;
-
-typedef struct s_env_struct t_env_struct;
+typedef struct s_env				t_env;
+typedef struct s_env_struct	t_env_struct;
 
 /* Command struct */
 typedef struct s_command
@@ -43,7 +53,7 @@ typedef struct s_command
 	t_redir             *out_redir;
 	int                  args_nbr;
 	struct s_command    *next;
-} t_command;
+}	t_command;
 
 /*Tokenization*/
 t_token *tokenize(const char *input);
@@ -57,8 +67,8 @@ char	*ft_strdup(const char *s);
 size_t	ft_strlen(const char *s);
 char *ft_strndup(const char *s, size_t n);
 int	ft_strcmp(const char *s1, const char *s2);
-char	*ft_itoa(int n);
-int	ft_isalnum(int c);
+void	ft_putstr_fd(char *s, int fd);
+/*ft_strjoin*/
 char	*ft_strjoin(char const *s1, char const *s2);
 /*free*/
 void free_commands(t_command *cmd);
@@ -72,15 +82,27 @@ void add_command_to_list(t_command **head, t_command **curr, t_command *cmd);
 /*helpers_lists*/
 t_redir *add_redirection(t_redir **redir_list, t_token_type type, char *filename);
 t_token *add_token(t_token **last, char *value, t_token_type type);
-/*errors*/
 int syntax_error(const char *msg, const char *token);
+/*print_errors*/
 void put_error(const char *msg);
-int is_redirection(t_token_type type) ;
+/*syntax_errors*/
+int is_redirection(t_token_type type);
 int check_syntax(t_token *token);
 /*expand*/
+char	*ft_itoa(int n);
 char *expand_var(const char *arg, int exit_status);
 /*heredoc*/
+int	ft_isalnum(int c);
 int handle_heredoc(t_command *cmd);
 int single_heredoc(t_redir *red);
 char *random_fct(void);
+
+
+
+
+
+
+
+void	ft_signal(void);
+
 #endif

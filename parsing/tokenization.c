@@ -1,18 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   tokenization.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/09 03:20:42 by bessabri          #+#    #+#             */
+/*   Updated: 2025/08/09 06:20:06 by bessabri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 
 // void *token_status()
 // {
 //     static int status;
-
+//     if (shell)
+//         status = shell;
 //     return (&status);
 // }
 
 int token_status(int set)
 {
-    static int status;
-    if (set >= 0)
-        status = set;
-    return status;
+	static int status;
+	if (set >= 0)
+		status = set;
+	return (status);
 }
 
 static int	ft_isspace(char c)
@@ -23,259 +36,254 @@ static int	ft_isspace(char c)
 
 static int is_operator(const char *s)
 {
-    return (*s == '|' || *s == '<' || *s == '>');
+	return (*s == '|' || *s == '<' || *s == '>');
 }
 
 static t_token_type get_operator_type(const char *s)
 {
-    if (s[0] == '|' && s[1] == '|')
-        return (-1);
-    if (s[0] == '>' && s[1] == '>')
-        return (TK_DGREAT);
-    if (s[0] == '<' && s[1] == '<')
-        return (TK_HEREDOC);
-    if (s[0] == '>')
-        return (TK_GREAT);
-    if (s[0] == '<')
-        return (TK_LESS);
-    if (s[0] == '|')
-        return (TK_PIPE);
-    return (TK_END);
+	if (s[0] == '|' && s[1] == '|')
+		return (-1);
+	if (s[0] == '>' && s[1] == '>')
+		return (TK_DGREAT);
+	if (s[0] == '<' && s[1] == '<')
+		return (TK_HEREDOC);
+	if (s[0] == '>')
+		return (TK_GREAT);
+	if (s[0] == '<')
+		return (TK_LESS);
+	if (s[0] == '|')
+		return (TK_PIPE);
+	return (TK_END);
 }
 
 static size_t get_word_len(const char *input, size_t i)
 {
-    size_t len;
-    char quote;
+	size_t len;
+	char quote;
 
-    len = 0;
-    while (input[i + len] && !ft_isspace(input[i + len]) && 
-           !is_operator(&input[i + len]))
-    {
-        if (input[i + len] == '"' || input[i + len] == '\'')
-        {
-            quote = input[i + len];
-            len++;
-            while (input[i + len] && input[i + len] != quote)
-                len++;
-            if (input[i + len] == quote)
-                len++;
-        }
-        else
-        {
-            len++;
-        }
-    }
-    return (len);
+	len = 0;
+	while (input[i + len] && !ft_isspace(input[i + len]) && 
+		   !is_operator(&input[i + len]))
+	{
+		if (input[i + len] == '"' || input[i + len] == '\'')
+		{
+			quote = input[i + len];
+			len++;
+			while (input[i + len] && input[i + len] != quote)
+				len++;
+			if (input[i + len] == quote)
+				len++;
+		}
+		else
+		{
+			len++;
+		}
+	}
+	return (len);
 }
 
 static char *process_mixed_word(const char *input, size_t start, size_t len)
 {
-    char *result = malloc(len + 1);
-    if (!result)
-        return NULL;
-    
-    size_t result_pos = 0;
-    size_t i = start;
-    size_t end = start + len;
-    
-    while (i < end)
-    {
-        if (input[i] == '"' || input[i] == '\'')
-        {
-            char quote = input[i];
-            i++;
-            while (i < end && input[i] != quote)
-            {
-                result[result_pos++] = input[i];
-                i++;
-            }
-            if (i < end && input[i] == quote)
-                i++;
-        }
-        else
-        {
-            result[result_pos++] = input[i];
-            i++;
-        }
-    } 
-    result[result_pos] = '\0';
-    return (result);
+	char *result = malloc(len + 1);
+	if (!result)
+		return NULL;
+	
+	size_t result_pos = 0;
+	size_t i = start;
+	size_t end = start + len;
+	
+	while (i < end)
+	{
+		if (input[i] == '"' || input[i] == '\'')
+		{
+			char quote = input[i];
+			i++;
+			while (i < end && input[i] != quote)
+			{
+				result[result_pos++] = input[i];
+				i++;
+			}
+			if (i < end && input[i] == quote)
+				i++;
+		}
+		else
+		{
+			result[result_pos++] = input[i];
+			i++;
+		}
+	} 
+	result[result_pos] = '\0';
+	return (result);
 }
 
 static size_t get_quote_len(const char *input, size_t i, char quote)
 {
-    size_t len;
+	size_t len;
 
-    len = 0;
-    while (input[i + len] && input[i + len] != quote)
-        len++;
-    return (len);
+	len = 0;
+	while (input[i + len] && input[i + len] != quote)
+		len++;
+	return (len);
 }
 
 static void handle_quoted(const char *input, size_t *i, t_token **last, t_token **head)
 {
-    char quote;
-    char *value;
-    size_t len;
-    int quote_type;
-    char *quote_name;
-    t_token *new;
+	char quote;
+	char *value;
+	size_t len;
+	int quote_type;
+	char *quote_name;
+	t_token *new;
 
-    quote = input[(*i)++];
-    len = get_quote_len(input, *i, quote);
-    if (input[*i + len] != quote)
-    {
-        if (quote == '\'')
-            quote_name = "single quote";
-        else
-            quote_name = "double quote";
-        fprintf(stderr, "minishell: syntax error: unclosed %s\n", quote_name);
-        token_status(2);
-        return ;
-    }
-    value = ft_strndup(input + *i, len);
-    if (!value)
-        return ;
-    quote_type = 0;
-    if (quote == '\'')
-        quote_type = 1;
-    else if (quote == '"')
-        quote_type = 2;
-    new = add_token(last, value, TK_WORD);
-    if (new)
-        new->quote_type = quote_type;
-    if (!*head)
-        *head = *last;
-    *i += len;
-    if (input[*i])
-        (*i)++;
+	quote = input[(*i)++];
+	len = get_quote_len(input, *i, quote);
+	if (input[*i + len] != quote)
+	{
+		if (quote == '\'')
+			quote_name = "single quote";
+		else
+			quote_name = "double quote";
+		fprintf(stderr, "minishell: syntax error: unclosed %s\n", quote_name);
+		token_status(2);
+		return ;
+	}
+	value = ft_strndup(input + *i, len);
+	if (!value)
+		return ;
+	quote_type = 0;
+	if (quote == '\'')
+		quote_type = 1;
+	else if (quote == '"')
+		quote_type = 2;
+	new = add_token(last, value, TK_WORD);
+	if (new)
+		new->quote_type = quote_type;
+	if (!*head)
+		*head = *last;
+	*i += len;
+	if (input[*i])
+		(*i)++;
 }
 
 static void handle_operator(const char *input, size_t *i, t_token **last, t_token **head)
 {
-    t_token_type type;
-    size_t op_len;
-    char *value;
+	t_token_type type;
+	size_t op_len;
+	char *value;
 
-    if (input[*i] == '|' && input[*i + 1] == '|')
-    {
-        fprintf(stderr, "minishell: syntax error near unexpected token `||'\n");
-        token_status(2);
-        return ;
-    }
-    type = get_operator_type(&input[*i]);
-    if (type == TK_DGREAT || type == TK_HEREDOC)
-        op_len = 2;
-    else
-        op_len = 1;
-    value = ft_strndup(input + *i, op_len);
-    add_token(last, value, type);
-    if (!*head)
-        *head = *last;
-    *i += op_len;
+	if (input[*i] == '|' && input[*i + 1] == '|')
+	{
+		ft_putstr_fd("minishell: syntax error near unexpected token `||'\n", 2);
+		token_status(2);
+		return ;
+	}
+	type = get_operator_type(&input[*i]);
+	if (type == TK_DGREAT || type == TK_HEREDOC)
+		op_len = 2;
+	else
+		op_len = 1;
+	value = ft_strndup(input + *i, op_len);
+	add_token(last, value, type);
+	if (!*head)
+		*head = *last;
+	*i += op_len;
 }
 
 static void handle_word(const char *input, size_t *i, t_token **last, t_token **head)
 {
-    size_t len;
-    char *value;
-    size_t start = *i;
-    char *quote_name;
-    int has_quotes = 0;
+	size_t len;
+	char *value;
+	size_t start = *i;
+	char *quote_name;
+	int has_quotes = 0;
 
-    len = get_word_len(input, *i);
-    size_t j = start;
-    while (j < start + len)
-    {
-        if (input[j] == '"' || input[j] == '\'')
-        {
-            has_quotes = 1;
-            char quote = input[j];
-            j++;
-            while (j < start + len && input[j] != quote)
-                j++;
-            
-            if (j >= start + len || input[j] != quote)
-            {
-                if (quote == '\'')
-                    quote_name = "single quote";
-                else
-                    quote_name = "double quote";
-                fprintf(stderr, "minishell: syntax error: unclosed %s\n", quote_name);
-                token_status(2);
-                return;
-            }
-            j++;
-        }
-        else
-        {
-            j++;
-        }
-    }
-    if (has_quotes)
-        value = process_mixed_word(input, start, len);
-    else
-        value = ft_strndup(input + *i, len);
-    
-    if (!value)
-        return;
-    
-    add_token(last, value, TK_WORD);
-    if (!*head)
-        *head = *last;
-    *i += len;
+	len = get_word_len(input, *i);
+	size_t j = start;
+	while (j < start + len)
+	{
+		if (input[j] == '"' || input[j] == '\'')
+		{
+			has_quotes = 1;
+			char quote = input[j];
+			j++;
+			while (j < start + len && input[j] != quote)
+				j++;
+			
+			if (j >= start + len || input[j] != quote)
+			{
+				if (quote == '\'')
+					quote_name = "single quote";
+				else
+					quote_name = "double quote";
+				fprintf(stderr, "minishell: syntax error: unclosed %s\n", quote_name);
+				token_status(2);
+				return;
+			}
+			j++;
+		}
+		else
+		{
+			j++;
+		}
+	}
+	if (has_quotes)
+		value = process_mixed_word(input, start, len);
+	else
+		value = ft_strndup(input + *i, len);
+	
+	if (!value)
+		return ;
+	
+	add_token(last, value, TK_WORD);
+	if (!*head)
+		*head = *last;
+	*i += len;
 }
 
 t_token *tokenize(const char *input)
 {
-    size_t i;
-    t_token *head;
-    t_token *last;
+	size_t i;
+	t_token *head;
+	t_token *last;
 
-    i = 0;
-    head = NULL;
-    last = NULL;
-    token_status(0);
-    
-    while (input[i])
-    {
-        while (ft_isspace(input[i]))
-            i++;
-        if (!input[i])
-            break;
-        if ((input[i] == '\'' || input[i] == '"'))
-        {
-            size_t temp_i = i + 1;
-            char quote = input[i];
-            while (input[temp_i] && input[temp_i] != quote)
-                temp_i++;
-            if (input[temp_i] == quote)
-                temp_i++;
-            if (input[temp_i] && !ft_isspace(input[temp_i]) && !is_operator(&input[temp_i]))
-            {
-                handle_word(input, &i, &last, &head);
-            }
-            else
-            {
-                handle_quoted(input, &i, &last, &head);
-            }
-        }
-        else if (is_operator(&input[i]))
-            handle_operator(input, &i, &last, &head);
-        else
-            handle_word(input, &i, &last, &head);
-            
-        if (token_status(-1) == 2)
-            break;
-    }
-    if (token_status(-1) == 2)
-    {
-        free_tokens(head);
-        return (NULL);
-    }
-    add_token(&last, NULL, TK_END);
-    if (!head)
-        head = last;
-    return (head);
+	i = 0;
+	head = NULL;
+	last = NULL;
+	token_status(0);
+	while (input[i])
+	{
+		while (ft_isspace(input[i]))
+			i++;
+		if (!input[i])
+			break;
+		if ((input[i] == '\'' || input[i] == '"'))
+		{
+			size_t temp_i = i + 1;
+			char quote = input[i];
+			while (input[temp_i] && input[temp_i] != quote)
+				temp_i++;
+			if (input[temp_i] == quote)
+				temp_i++;
+			if (input[temp_i] && !ft_isspace(input[temp_i]) && !is_operator(&input[temp_i]))
+				handle_word(input, &i, &last, &head);
+			else
+				handle_quoted(input, &i, &last, &head);
+		}
+		else if (is_operator(&input[i]))
+			handle_operator(input, &i, &last, &head);
+		else
+			handle_word(input, &i, &last, &head);
+			
+		if (token_status(-1) == 2)
+			break;
+	}
+	if (token_status(-1) == 2)
+	{
+		free_tokens(head);
+		return (NULL);
+	}
+	add_token(&last, NULL, TK_END);
+	if (!head)
+		head = last;
+	return (head);
 }
