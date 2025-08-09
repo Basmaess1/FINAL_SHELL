@@ -20,7 +20,8 @@ char *ft_strcat(char *dest, char *src)
 void ft_execute_command(t_command *liste, t_env_struct *env_struct)
 {
     char *cmd_path;
-    
+    signal(SIGQUIT, SIG_DFL);
+    signal(SIGINT, SIG_DFL);
     cmd_path = malloc(strlen("/bin/") + strlen(liste->argv[0]) + 1);
     if (!cmd_path)
         exit(EXIT_FAILURE);

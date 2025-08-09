@@ -18,7 +18,10 @@ void	ft_export(t_env	*env)
     tmp = env;
     while(tmp)
     {
-        printf("declare -x %s=%s\n", tmp->var, tmp->value);
+		if(tmp->value)
+        	printf("declare -x %s=\"%s\"\n", tmp->var, tmp->value);
+		else
+			printf("declare -x %s\n", tmp->var);
         tmp = tmp->next;
     }
 }
@@ -45,17 +48,36 @@ int is_valid_name(char *args)
 char *extract_var_name(char *arg)
 {
 	int i = 0;
+	int j = 0;
 	while (arg[i] && arg[i] != '=')
 		i++;
-	if(arg[i] == '\0')
-		return (NULL);
 	char *name = malloc(i + 1);
 	if (!name)
 		return NULL;
-	for (int j = 0; j < i; j++)
+	// printf("size = %d\narg = %s\n")
+	while(j < i)
+	{
 		name[j] = arg[j];
-	name[i] = '\0';
+		j++;
+	}
+	name[j] = '\0';
 	return name;
+}
+
+char	*ft_strrchr(const char *s, int c)
+{
+	int	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	while (i >= 0)
+	{
+		if (s[i] == (char)c)
+			return ((char *)(s));
+		i--;
+	}
+	return (NULL);
 }
 
 char *extract_var_value(char *arg)
@@ -63,7 +85,7 @@ char *extract_var_value(char *arg)
 	char *equal = strchr(arg, '=');
 	if (!equal)
 		return NULL;
-	return strdup(equal + 1);
+	return (strdup(equal + 1));
 }
 void add_back(char *var_name, char *value, t_env **env)
 {
@@ -93,7 +115,9 @@ void add_back(char *var_name, char *value, t_env **env)
 	if (value)
     	new_env->value = strdup(value);
 	else
-		new_env->value = strdup("");
+	{
+		new_env->value = NULL;
+	}
     new_env->next = NULL;
     if (*env == NULL)
         *env = new_env;
@@ -123,8 +147,12 @@ char **rebuild_envv(t_env *env)
 		char *line = malloc(len);
 		if (!line)
 		{
-			for (int j = 0; j < i; j++)
+			int j=0;
+			while(j < i)
+			{
 				free(envv[j]);
+				j++;
+			}
 			free(envv);
 			return NULL;
 		}
@@ -156,26 +184,24 @@ void	ft_export1(t_command *liste, t_env_struct *env_struct)
 
 	while(liste->argv[i])
 	{
-		if(!(var_name = extract_var_name(liste->argv[i])))
-		{
-			printf("export: '%s': not a valid identifier\n", liste->argv[i]);
-			return ;
-		}
+		var_name = extract_var_name(liste->argv[i]);
+		// printf("%s\n", var_name);
         if (is_valid_name(var_name))
         {
             var_value = extract_var_value(liste->argv[i]);
             add_back(var_name, var_value, &env_struct->env);
-			free_envv(env_struct->envv);
-			env_struct->envv = rebuild_envv(env_struct->env);
+			//free_envv(env_struct->envv);
+			//env_struct->envv = rebuild_envv(env_struct->env);
             if (var_value)
-                free(var_value);
+				free(var_value);
         }
         else
         {
-            printf("export: '%s': not a valid identifier\n", liste->argv[i]);
+			printf("export: '%s': not a valid identifier\n", liste->argv[i]);
         }
 		i++;
 	}
 	if (var_name)
-            free(var_name);
+		free(var_name);
+	// printf("%s\n", var_value);
 }

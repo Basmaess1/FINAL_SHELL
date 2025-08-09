@@ -88,6 +88,8 @@ int main(int ac, char **av, char **env)
 		line = readline("minishell$ ");
         if (!line)
 			break ;
+		if (!*line)
+			continue;
         if (*line)
 			add_history(line);
         tokens = tokenize(line);

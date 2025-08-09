@@ -16,4 +16,5 @@
 # include "parsing/parsing.h"
 # include "execution/execution.h"
 
+void sig_handler(int sig);
 #endif

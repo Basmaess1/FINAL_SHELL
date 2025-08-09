@@ -8,7 +8,6 @@ void pipe_time(t_command *liste, t_env_struct *env_struct)
     pid_t pid;
     int status = 0;
 
-    // signal(SIGINT, SIG_IGN);//don't ignore sigint please
     while (current)
     {
         if (current->next)
@@ -25,6 +24,8 @@ void pipe_time(t_command *liste, t_env_struct *env_struct)
             perror("fork");
             exit(1);
         }
+        signal(SIGINT, SIG_DFL);
+        signal(SIGQUIT, SIG_DFL);
         if (pid == 0)
         {
             if (prev_fd != -1)
@@ -70,5 +71,18 @@ void pipe_time(t_command *liste, t_env_struct *env_struct)
     }
     if (prev_fd != -1)
         close(prev_fd);
+    signal(SIGINT, SIG_IGN);
     while (wait(&status) > 0);
+    signal(SIGINT, sig_handler);
+    if (WIFSIGNALED(status))
+    {
+        if (WTERMSIG(status) == SIGINT)
+        {
+            write(2, "\n", 1);
+        }
+        else if (WTERMSIG(status) == SIGQUIT)
+        {
+            write(2, "Quit\n", 5);
+        }
+    }
 }

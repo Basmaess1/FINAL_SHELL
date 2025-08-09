@@ -46,14 +46,16 @@ int	single_heredoc(t_redir *red)
 {
 	char	*str;
 	char	*filename;
+	int 	status;
 
 	int (fd), (pid);
 	filename = random_fct();
 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
-	signal(SIGINT, SIG_IGN);
 	pid = fork();
+	signal(SIGINT, SIG_IGN);
 	if (pid == 0)
 	{
+		signal(SIGINT, SIG_DFL);
 		while (1)
 		{
 			str = readline("heredoc<<  ");
@@ -66,7 +68,16 @@ int	single_heredoc(t_redir *red)
 		// free
 		exit(0);//success
 	}
-	wait(NULL);
+	wait(&status);
+	signal(SIGINT, sig_handler);
+	if (WIFSIGNALED(status))
+    {
+        if (WTERMSIG(status) == SIGINT)
+        {
+            write(2, "\n", 1);
+			return (130);
+        }
+    }
 	close(fd);
 	red->filename = ft_strdup(filename);
 	return (0);
@@ -85,7 +96,7 @@ int	handle_heredoc(t_command *cmd)
 		{
 			if (red->type == TK_HEREDOC)
 			{
-				if (single_heredoc(red) == 1)
+				if (single_heredoc(red) != 0)
 				{
 					return (0);//error
 				}

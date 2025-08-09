@@ -73,14 +73,15 @@ void get_path(t_env_struct *env_struct)
 	}
 }
 
-void env(t_env_struct *env_struct)
+void env(char **env)
 {
-	t_env *tmp;
-	tmp = env_struct->env;
-	while(tmp)
+	int	i;
+
+	i = 0;
+	while(env[i])
 	{
-		printf("%s=%s\n", tmp->var, tmp->value);
-		tmp = tmp->next;
+		printf("%s\n", env[i]);
+		i++;
 	}
 }
 int is_builtin(char *cmd)
@@ -111,7 +112,7 @@ void execute_builtin(t_command *liste, t_env_struct *env_struct)
         }
     }
     else if (strcmp(liste->argv[0], "env") == 0)
-        env(env_struct);
+        env(env_struct->envv);
     else if (strcmp(liste->argv[0], "export") == 0)
     {
         if (liste->args_nbr == 1)
@@ -131,6 +132,7 @@ void execute_builtin(t_command *liste, t_env_struct *env_struct)
 
 void fct(t_command *liste, t_env_struct *env_struct)
 {
+	int status;
 	if (liste->next != NULL)
     {
         pipe_time(liste, env_struct);
@@ -147,11 +149,31 @@ void fct(t_command *liste, t_env_struct *env_struct)
         		execute_builtin(liste, env_struct);
     		else
     		{
+				if(liste->argv[0][0] == '/')
+				{
+					printf("%s: No such file or directory\n", liste->argv[0]);
+					exit(127);//shouldn't exit but exit status is 127
+				}
         		pid_t pid = fork();
         		if (pid == 0)
             		ft_execute_command(liste, env_struct);
         		else if (pid > 0)
-            			wait(NULL);
+            	{
+					signal(SIGINT, SIG_IGN);
+					wait(&status);
+					signal(SIGINT, sig_handler);
+					if (WIFSIGNALED(status))
+					{
+						if (WTERMSIG(status) == SIGINT)
+						{
+							write(2, "\n", 1);
+						}
+						else if (WTERMSIG(status) == SIGQUIT)
+						{
+							write(2, "Quit\n", 5);
+						}
+					}
+				}
         		else
             		perror("fork");
 			}
