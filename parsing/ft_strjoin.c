@@ -6,11 +6,11 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:44:20 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/09 03:26:32 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 00:45:38 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "parsing.h"
 
 static char	*ft_strcpy1(char *dest, const char *src)
 {

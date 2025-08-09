@@ -3,13 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        #+#  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-06-29 09:38:09 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/07/08 22:40:44 by nbenhssi         ###   ########.fr       */
+/*   Created: 2025/06/29 09:38:09 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/10 00:33:13 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "minishell.h"
+
+#include "execution.h"
 
 void	ft_export(t_env	*env)
 {

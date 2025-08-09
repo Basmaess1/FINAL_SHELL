@@ -14,21 +14,21 @@
 
 void free_commands(t_command *cmd)
 {
-    int i;
+	int i;
 
-    while (cmd)
-    {
-        i = 0;
-        if (cmd->argv)
-        {
-            while (cmd->argv[i])
-                free(cmd->argv[i++]);
-            free(cmd->argv);
-        }
-        t_command *tmp = cmd;
-        cmd = cmd->next;
-        free(tmp);
-    }
+	while (cmd)
+	{
+		i = 0;
+		if (cmd->argv)
+		{
+			while (cmd->argv[i])
+				free(cmd->argv[i++]);
+			free(cmd->argv);
+		}
+		t_command *tmp = cmd;
+		cmd = cmd->next;
+		free(tmp);
+	}
 }
 
 void	free_tokens(t_token *tokens)

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        #+#  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-06-29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/07/08 22:40:18 by nbenhssi         ###   ########.fr       */
+/*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/10 00:33:01 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 long long ft_atoi(char *str, int *flag)
 {

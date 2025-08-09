@@ -6,11 +6,11 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:00:58 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/09 03:00:59 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 00:33:22 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "execution.h"
 
 void create_node(t_env **l, char *str)
 {

@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/09 06:21:23 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 00:57:20 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,21 @@ typedef struct s_command
 /*Tokenization*/
 t_token *tokenize(const char *input);
 int token_status(int set);
+/*operators*/
+int	ft_isspace(char c);
+int is_redirection(t_token_type type);
+int is_operator(const char *s);
+t_token_type get_operator_type(const char *s);
+/*tokens_utils*/
+size_t get_word_len(const char *input, size_t i);
+size_t get_quote_len(const char *input, size_t i, char quote);
 /* print */
 void print_tokens(t_token *head);
 void print_commands(t_command *cmd);
 void print_redirs(t_redir *redir);
+/*print_errors*/
+void put_error(const char *msg);
+int syntax_error(const char *msg, const char *token);
 /*libft*/
 char	*ft_strdup(const char *s);
 size_t	ft_strlen(const char *s);
@@ -73,6 +84,8 @@ char	*ft_strjoin(char const *s1, char const *s2);
 /*free*/
 void free_commands(t_command *cmd);
 void free_tokens(t_token *tokens);
+/*removes_quotes*/
+char	*remove_quotes(const char *str);
 /* Parser */
 t_command	*parse_tokens(t_token *tokens, int exit_status);
 t_command *init_command(void);
@@ -82,11 +95,7 @@ void add_command_to_list(t_command **head, t_command **curr, t_command *cmd);
 /*helpers_lists*/
 t_redir *add_redirection(t_redir **redir_list, t_token_type type, char *filename);
 t_token *add_token(t_token **last, char *value, t_token_type type);
-int syntax_error(const char *msg, const char *token);
-/*print_errors*/
-void put_error(const char *msg);
 /*syntax_errors*/
-int is_redirection(t_token_type type);
 int check_syntax(t_token *token);
 /*expand*/
 char	*ft_itoa(int n);

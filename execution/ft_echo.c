@@ -1,4 +1,4 @@
-#include "minishell.h"
+#include "execution.h"
 
 int check_n(t_command *liste, int *flag)
 {
