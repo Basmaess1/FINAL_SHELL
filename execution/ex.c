@@ -149,9 +149,7 @@ void fct(t_command *liste, t_env_struct *env_struct)
     		{
         		pid_t pid = fork();
         		if (pid == 0)
-        		{
             		ft_execute_command(liste, env_struct);
-        		}
         		else if (pid > 0)
             			wait(NULL);
         		else

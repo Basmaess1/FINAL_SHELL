@@ -29,7 +29,7 @@ void ft_unset(t_command *liste, t_env_struct *env_struct)
 {
     int i;
 
-    i = 1
+    i = 1;
     while (i < liste->args_nbr)
     {
         if (is_valid_name(liste->argv[i]))

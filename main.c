@@ -3,111 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.42.fr>          +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/04 22:16:16 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/09 06:52:29 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int ft_strlen1(const char *s, int flag)
-{
-	int j;
-	int size;
-
-	j = 0;
-	size = 0;
-	while(s[j] && s[j] != '=')
-		j++;
-	if (flag == 1)
-	{
-		if (s[j] == '=')
-			j++;
-		while(s[j])
-		{
-			size++;
-			j++;
-		}
-	}
-	else
-		size = j;
-	return (size);
-}
-
-char *ft_strdup1(const char *s, int flag)
-{
-	char *str;
-	int i;
-	int start;
-
-	i = 0;
-	start = 0;
-	str = (char *)malloc(sizeof(char) * (ft_strlen1(s, flag) + 1));
-	if (!str)
-		return (NULL);
-	if (flag == 0)
-	{
-		while (s[i] && s[i] != '=')
-		{
-			str[i] = s[i];
-			i++;
-		}
-	}
-	else
-	{
-		while(s[start] && s[start] != '=')
-			start++;
-		if (s[start] == '=')
-			start++;
-		while (s[start])
-		{
-			str[i] = s[start];
-			i++;
-			start++;
-		}
-	}
-	str[i] = '\0';
-	return (str);
-}
-
-void create_node(t_env **l, char *str)
-{
-	t_env *tmp;
-	t_env *new_node;
-	tmp = *l;
-
-	new_node = malloc(sizeof(t_env));
-	new_node->var = ft_strdup1(str, 0);
-	new_node->value = ft_strdup1(str, 1);
-	new_node->next = NULL;
-	if (*l == NULL)
-	{
-		*l = new_node;
-		return;
-	}
-	while (tmp->next)
-	{
-		tmp = tmp->next;
-	}
-	tmp->next = new_node;
-}
-
-t_env *env_to_liste(char **env)
-{
-	int i;
-	t_env *env_liste;
-
-	i = 0;
-	env_liste = NULL;
-	while(env[i])
-	{
-		create_node(&env_liste, env[i]);
-		i++;
-	}
-	return (env_liste);
-}
 ////////////
 void sig_handler(int sig)
 {
@@ -119,17 +23,10 @@ void sig_handler(int sig)
 	token_status(130);//bdl jaafar
 }
 
-void replace_last_node(t_env *l)
+void	ft_signal(void)
 {
-	t_env *tmp = l;
-	if (!tmp)
-		return;
-	while (tmp->next)
-		tmp = tmp->next;
-	free(tmp->var);
-	free(tmp->value);
-	tmp->var = strdup("_");
-	tmp->value = strdup("/usr/bin/env");
+	signal(SIGINT, sig_handler);
+	signal(SIGQUIT, SIG_IGN);
 }
 
 char **copy_of_env(char **env)
@@ -187,13 +84,12 @@ int main(int ac, char **av, char **env)
 	// replace_last_node(cmds->env);
     while (1)
     {
-		signal(SIGINT, sig_handler);
-		signal(SIGQUIT, SIG_IGN); 
+		ft_signal();
 		line = readline("minishell$ ");
         if (!line)
 			break ;
         if (*line)
-		add_history(line);
+			add_history(line);
         tokens = tokenize(line);
         free(line);
         if (!tokens)
@@ -225,7 +121,8 @@ int main(int ac, char **av, char **env)
         // print_commands(cmds);
         free_tokens(tokens);
         free_commands(cmds);
-        // exit_status = 0;
+        exit_status = 0;
     }
-    return token_status(0);
+	printf("exit\n");
+    return (exit_status);
 }

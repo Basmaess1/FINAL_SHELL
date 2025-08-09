@@ -77,7 +77,7 @@ int handle_input_redirection(t_command *cmd)
     t_redir *redir;
     int fd;
 
-    fd = -1
+    fd = -1;
     redir = cmd->in_redir;
     while (redir)
     {

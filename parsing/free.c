@@ -1,32 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   free.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/09 02:50:02 by bessabri          #+#    #+#             */
+/*   Updated: 2025/08/09 02:50:02 by bessabri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
-// void free_commands(t_command *cmd)
-// {
-//     t_command *next;
-//     int i;
-    
-//     t_redir *r, *rn;
-//     while (cmd)
-//     {
-//         next = cmd->next;
-//         i = 0;
-//         while (cmd->argv && cmd->argv[i])
-//         {
-//             free(cmd->argv[i]);
-//             i++;
-//         }
-//         free(cmd->argv);
-//         r = cmd->redirs;
-//         while (r)
-//         {
-//             rn = r->next;
-//             free(r->filename);
-//             free(r);
-//             r = rn;
-//         }
-//         free(cmd);
-//         cmd = next;
-//     }
-// }
 
 void free_commands(t_command *cmd)
 {
@@ -46,6 +30,7 @@ void free_commands(t_command *cmd)
         free(tmp);
     }
 }
+
 void	free_tokens(t_token *tokens)
 {
 	t_token	*tmp;
@@ -59,9 +44,5 @@ void	free_tokens(t_token *tokens)
 		tokens = tmp;
 	}
 }
-void cleanup_heredoc_files(void)
-{
-    if (unlink(".heredoc_tmp") < 0)
-        perror("unlink heredoc tmp file");
-}
+
 

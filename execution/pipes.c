@@ -8,7 +8,7 @@ void pipe_time(t_command *liste, t_env_struct *env_struct)
     pid_t pid;
     int status = 0;
 
-    signal(SIGINT, SIG_IGN);
+    // signal(SIGINT, SIG_IGN);//don't ignore sigint please
     while (current)
     {
         if (current->next)
