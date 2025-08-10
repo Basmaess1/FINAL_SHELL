@@ -73,13 +73,6 @@ int main(int ac, char **av, char **env)
 	cmds = malloc(sizeof(t_command));
     env_struct = malloc(sizeof(t_env_struct));
 	env_struct->env = env_to_liste(env);
-    //  while(cmds->env)
-    // {
-    //     printf("%s\n", cmds->env->var);
-    //     printf("%s\n", cmds->env->value);
-    //     cmds->env = cmds->env->next;
-    // }
-    // exit(1);
 	env_struct->envv = copy_of_env(env);
 	// replace_last_node(cmds->env);
     while (1)
@@ -119,11 +112,11 @@ int main(int ac, char **av, char **env)
        		free_commands(cmds);
 			continue ;
 		}
-        fct(cmds, env_struct);
+        exit_status = fct(cmds, env_struct);
         //print_commands(cmds);
         free_tokens(tokens);
         free_commands(cmds);
-        exit_status = token_status(0);
+        //exit_status = token_status(0);
     }
 	printf("exit\n");
     return (exit_status);

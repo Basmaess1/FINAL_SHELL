@@ -58,7 +58,6 @@ long long ft_atoi(char *str, int *flag)
 	return (nbr * signe);
 }
 
-
 void exit_fct(t_command *liste)
 {
 	int	flag;
@@ -93,32 +92,10 @@ void exit_fct(t_command *liste)
             }
             j++;      
         }
-	// 	if (liste->args_nbr > 2)
-	// 	{
-	// 		write(2, "minishell: exit: too many arguments\n", 36);
-	// 		return ;
-	// 	}
-	// 	else
-	// 	{
-	// 		exit_val = ft_atoi(liste->argv[1], &flag);
-	// 		if (flag == 1)
-	// 		{
-    //             write(2, "minishell: exit: ", 17);
-    //             write(2, liste->argv[1], ft_strlen(liste->argv[1]));
-    //             write(2, ": numeric argument required\n", 28);
-	// 			exit(2);
-	// 		}
-	// 		else
-	// 		{
-	// 			write(2, "exit\n", 5);
-	// 			exit(exit_val);
-	// 		}
-	// 	}
-	// }
     }
     else
 	{
 		write(2, "exit\n", 5);
-		exit(0); // status d last cmd 
+		exit(0); // status d last cmd
 	 }
 }

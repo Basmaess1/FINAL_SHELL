@@ -94,9 +94,10 @@ int is_builtin(char *cmd)
             strcmp(cmd, "exit") == 0);
 }
 
-void execute_builtin(t_command *liste, t_env_struct *env_struct)
+int execute_builtin(t_command *liste, t_env_struct *env_struct)
 {
     char *path;
+	int exit_status = 0;
 
     if (strcmp(liste->argv[0], "echo") == 0)
         ft_echo(liste);
@@ -125,38 +126,43 @@ void execute_builtin(t_command *liste, t_env_struct *env_struct)
     else if (strcmp(liste->argv[0], "unset") == 0)
         ft_unset(liste, env_struct);
     else if (strcmp(liste->argv[0], "cd") == 0 && liste->argv[1])
-        cd(liste, env_struct);
+				cd(liste, env_struct);
     else if (strcmp(liste->argv[0], "exit") == 0)
-        exit_fct(liste);
+        		exit_fct(liste);
+	return(exit_status);
 }
 
-void fct(t_command *liste, t_env_struct *env_struct)
+int	fct(t_command *liste, t_env_struct *env_struct)
 {
 	int status;
+	int exit_status = 0;
+
 	if (liste->next != NULL)
     {
-        pipe_time(liste, env_struct);
+        exit_status = pipe_time(liste, env_struct);
     }
     else
 	{
 		if (has_redirections(liste))
         {
-            execute_single_with_redirections(liste, env_struct);
+           exit_status = execute_single_with_redirections(liste, env_struct);
         }
 		else
 		{
 			if (is_builtin(liste->argv[0]))
-        		execute_builtin(liste, env_struct);
+        		exit_status = execute_builtin(liste, env_struct);
     		else
     		{
 				if(liste->argv[0][0] == '/')
 				{
 					printf("%s: No such file or directory\n", liste->argv[0]);
-					exit(127);//shouldn't exit but exit status is 127
+					return (127);
 				}
         		pid_t pid = fork();
         		if (pid == 0)
-            		ft_execute_command(liste, env_struct);
+				{
+            		exit_status = ft_execute_command(liste, env_struct);
+				}
         		else if (pid > 0)
             	{
 					signal(SIGINT, SIG_IGN);
@@ -179,4 +185,5 @@ void fct(t_command *liste, t_env_struct *env_struct)
 			}
 		}
     }
+	return(exit_status);
 }

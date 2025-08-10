@@ -1,6 +1,6 @@
 #include "execution.h"
 
-void pipe_time(t_command *liste, t_env_struct *env_struct)
+int pipe_time(t_command *liste, t_env_struct *env_struct)
 {
     t_command *current = liste;
     int prev_fd = -1;
@@ -15,14 +15,14 @@ void pipe_time(t_command *liste, t_env_struct *env_struct)
             if (pipe(fd) == -1)
             {
                 perror("pipe");
-                exit(1);
+                return (1);
             }
         }
         pid = fork();
         if (pid == -1)
         {
             perror("fork");
-            exit(1);
+            return (1);
         }
         signal(SIGINT, SIG_DFL);
         signal(SIGQUIT, SIG_DFL);
@@ -42,17 +42,17 @@ void pipe_time(t_command *liste, t_env_struct *env_struct)
             if (current->in_redir)
             {
                 if (handle_input_redirection(current) == -1)
-                    exit(1);
+                    return (1);
             }
             if (current->out_redir)
             {
                 if (handle_output_redirection(current) == -1)
-                    exit(1);
+                    return (1);
             }
             if (is_builtin(current->argv[0]))
             {
                 execute_builtin(current, env_struct);
-                exit(0);
+                return (0);
             }
             else
                 ft_execute_command(current, env_struct);
@@ -85,4 +85,5 @@ void pipe_time(t_command *liste, t_env_struct *env_struct)
             write(2, "Quit\n", 5);
         }
     }
+    return(0);
 }

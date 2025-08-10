@@ -18,7 +18,6 @@ void handle_quoted(const char *input, size_t *i, t_token **last, t_token **head)
 	char *value;
 	size_t len;
 	int quote_type;
-	char *quote_name;
 	t_token *new;
 
 	quote = input[(*i)++];
@@ -79,7 +78,6 @@ void handle_word(const char *input, size_t *i, t_token **last, t_token **head)
 	size_t len;
 	char *value;
 	size_t start = *i;
-	char *quote_name;
 	int has_quotes = 0;
 
 	len = get_word_len(input, *i);

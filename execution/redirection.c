@@ -143,7 +143,7 @@ int handle_output_redirection(t_command *cmd)
     return 0;
 }
 
-void execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
+int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 {
     pid_t pid;
     int status;
@@ -152,22 +152,23 @@ void execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
     if (pid == -1)
     {
         perror("fork");
-        return;
+        return (1);
     }
     if (pid == 0)
     {
         if (handle_input_redirection(cmd) == -1)
-            exit(1);
+            return(1);
         if (handle_output_redirection(cmd) == -1)
-            exit(1);
+            return(1);
         if (is_builtin(cmd->argv[0]))
         {
             execute_builtin(cmd, env_struct);
-            exit(0);
+            return(0);
         }
         else
             ft_execute_command(cmd, env_struct);
     }
     else
         waitpid(pid, &status, 0);
+    return (0);
 }

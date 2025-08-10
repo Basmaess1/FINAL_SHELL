@@ -33,7 +33,7 @@ char	**ft_split(const char *s, char c);
 int ft_strlen1(const char *s, int flag);
 char *ft_strdup1(const char *s, int flag);
 /*pipe*/
-void	pipe_time(t_command *liste, t_env_struct *t);
+int	pipe_time(t_command *liste, t_env_struct *t);
 /*ft_echo*/
 int check_n(t_command *liste, int *flag);
 void    ft_echo(t_command *liste);
@@ -48,14 +48,14 @@ void	ft_export1(t_command *liste, t_env_struct *t);
 /*ft_unset*/
 void	ft_unset(t_command *liste, t_env_struct *t);
 /*ex*/
-void	fct(t_command *liste, t_env_struct *t);
+int		fct(t_command *liste, t_env_struct *t);
 int		is_builtin(char *cmd);
-void	execute_builtin(t_command *liste, t_env_struct *env_struct);
+int		execute_builtin(t_command *liste, t_env_struct *env_struct);
 /*execute*/
 char	*ft_strcat(char *dest, char *src);
-void    ft_execute_command(t_command *liste, t_env_struct *env);
+int    	ft_execute_command(t_command *liste, t_env_struct *env);
 /*redirection*/
-void	execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct);
+int		execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct);
 int		has_redirections(t_command *cmd);
 int 	handle_output_redirection(t_command *cmd);
 int 	handle_input_redirection(t_command *cmd);
