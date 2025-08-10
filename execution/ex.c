@@ -161,25 +161,32 @@ int	fct(t_command *liste, t_env_struct *env_struct)
         		pid_t pid = fork();
         		if (pid == 0)
 				{
-            		status = ft_execute_command(liste, env_struct);
+            		ft_execute_command(liste, env_struct);
 				}
         		else if (pid > 0)
             	{
 					signal(SIGINT, SIG_IGN);
 					wait(&status);
-					signal(SIGINT, sig_handler);
-					if (WIFSIGNALED(status))
+					// signal(SIGINT, sig_handler);
+					if (WIFEXITED(status))
+					{
+						return (WEXITSTATUS(status));
+					}
+					else if (WIFSIGNALED(status))
 					{
 						if (WTERMSIG(status) == SIGINT)
 						{
 							write(2, "\n", 1);
+							
 						}
 						else if (WTERMSIG(status) == SIGQUIT)
 						{
 							write(2, "Quit\n", 5);
-
 						}
+						return (128 + WTERMSIG(status));
 					}
+					else
+						return (1);
 				}
         		else
             		perror("fork");

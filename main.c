@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-
+static int g_status;
 ////////////
 void sig_handler(int sig)
 {
@@ -20,14 +20,9 @@ void sig_handler(int sig)
 	write(2, "\n", 1);
 	rl_replace_line("", 1);
 	rl_redisplay();
-	token_status(130);//bdl jaafar
+	g_status = 130;
 }
 
-void	ft_signal(void)
-{
-	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, SIG_IGN);
-}
 
 char **copy_of_env(char **env)
 {
@@ -77,13 +72,19 @@ int main(int ac, char **av, char **env)
 	// replace_last_node(cmds->env);
     while (1)
     {
-		ft_signal();
+		signal(SIGINT, sig_handler);
+		signal(SIGQUIT, SIG_IGN);
 		line = readline("minishell$ ");
         if (!line)
 			break ;
 		if (!*line)
 			continue;
-        if (*line)
+		if(g_status ==130)
+		{
+			exit_status = token_status(g_status);
+			g_status= 0;
+		}
+		if (*line)
 			add_history(line);
         tokens = tokenize(line);
         free(line);
@@ -113,6 +114,7 @@ int main(int ac, char **av, char **env)
 			continue ;
 		}
         exit_status = fct(cmds, env_struct);
+		//printf("%d\n", exit_status);
         //print_commands(cmds);
         free_tokens(tokens);
         free_commands(cmds);
