@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:20:33 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 00:56:35 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 11:46:08 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 t_command	*init_command(void)
 {
 	t_command	*cmd;
-	
+
 	cmd = malloc(sizeof(t_command));
 	if (!cmd)
 		return (NULL);
@@ -91,7 +91,7 @@ t_command	*parse_tokens(t_token *tokens, int exit_status)
 	t_command	*head;
 	t_command	*curr;
 	t_command	*cmd;
-	
+
 	head = NULL;
 	curr = NULL;
 	while (tokens && tokens->type != TK_END)
@@ -99,14 +99,11 @@ t_command	*parse_tokens(t_token *tokens, int exit_status)
 		cmd = init_command();
 		if (!cmd)
 			return (NULL);
-		
 		tokens = parse_single_command(cmd, tokens, exit_status);
 		add_command_to_list(&head, &curr, cmd);
-		
 		if (tokens && tokens->type == TK_PIPE)
 			tokens = tokens->next;
 	}
-	
 	return (head);
 }
 
@@ -115,7 +112,6 @@ t_command	*parse_tokens(t_token *tokens, int exit_status)
 //     int argc;
 //     char *remove;
 //     char *expanded;
-
 //     argc = 0;
 //     cmd->args_nbr = 0;
 //     while (tokens && tokens->type != TK_PIPE && tokens->type != TK_END)
@@ -127,7 +123,6 @@ t_command	*parse_tokens(t_token *tokens, int exit_status)
 //                 expanded = expand_var(remove, exit_status);
 //             else
 //                 expanded = expand_var(tokens->value, exit_status);
-
 //             if (remove)
 //             {
 //                 cmd->argv[argc++] = expanded;
@@ -138,10 +133,8 @@ t_command	*parse_tokens(t_token *tokens, int exit_status)
 //                 cmd->argv[argc++] = expanded;
 //                 cmd->args_nbr++;
 //             }
-
 //             if (remove)
 //                 free(remove);
-
 //             tokens = tokens->next;
 //         }
 //         else if (tokens->type == TK_GREAT || tokens->type == TK_DGREAT ||
@@ -157,17 +150,14 @@ t_command	*parse_tokens(t_token *tokens, int exit_status)
 //     cmd->argv[argc] = NULL;
 //     return (tokens);
 // }
-
 // t_command *parse_tokens(t_token *tokens)
 // {
 // 	t_command *head; 
 // 	t_command *curr;
 //     t_command *cmd;
 //     int argc;
-	
 //     curr = NULL;
 //     head = NULL;
-
 // 	while (tokens && tokens->type != TK_END)
 // 	{
 // 		cmd = malloc(sizeof(t_command));
