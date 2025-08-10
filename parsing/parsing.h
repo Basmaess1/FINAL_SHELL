@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 01:00:21 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 09:53:19 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,10 @@ int	ft_isspace(char c);
 int is_redirection(t_token_type type);
 int is_operator(const char *s);
 t_token_type get_operator_type(const char *s);
+/*handle*/
+void handle_quoted(const char *input, size_t *i, t_token **last, t_token **head);
+void handle_operator(const char *input, size_t *i, t_token **last, t_token **head);
+void handle_word(const char *input, size_t *i, t_token **last, t_token **head);
 /*tokens_utils*/
 size_t get_word_len(const char *input, size_t i);
 size_t get_quote_len(const char *input, size_t i, char quote);
@@ -71,6 +75,8 @@ char *process_mixed_word(const char *input, size_t start, size_t len);
 void print_tokens(t_token *head);
 void print_commands(t_command *cmd);
 void print_redirs(t_redir *redir);
+/*syntax_errors*/
+int check_syntax(t_token *token);
 /*print_errors*/
 void put_error(const char *msg);
 int syntax_error(const char *msg, const char *token);
@@ -96,8 +102,6 @@ void add_command_to_list(t_command **head, t_command **curr, t_command *cmd);
 /*helpers_lists*/
 t_redir *add_redirection(t_redir **redir_list, t_token_type type, char *filename);
 t_token *add_token(t_token **last, char *value, t_token_type type);
-/*syntax_errors*/
-int check_syntax(t_token *token);
 /*expand*/
 char	*ft_itoa(int n);
 char *expand_var(const char *arg, int exit_status);

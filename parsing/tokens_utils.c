@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 00:36:54 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 00:53:04 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 09:50:15 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ char *process_mixed_word(const char *input, size_t start, size_t len)
 {
 	char *result = malloc(len + 1);
 	if (!result)
-		return NULL;
+		return (NULL);
 	
 	size_t result_pos = 0;
 	size_t i = start;

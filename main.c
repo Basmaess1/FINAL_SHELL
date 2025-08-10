@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/09 06:52:29 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 09:56:43 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int main(int ac, char **av, char **env)
         free(line);
         if (!tokens)
         {
-			exit_status = tokens_status(2);
+			exit_status = token_status(2);
             continue;
         }
         if (check_syntax(tokens))

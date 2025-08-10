@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 06:25:51 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 00:54:28 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 10:01:04 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,7 @@ int check_syntax(t_token *token)
 				if (token->next && token->next->value)
 					val = token->next->value;
 				else
-					val = "newline";
-				fprintf(stderr, "minishell: syntax error near unexpected token `%s`\n", val);
+				ft_putstr_fd("minishell: syntax error near unexpected token `newline`\n", 2);
 				return (1);
 			}
 		}
@@ -54,8 +53,7 @@ int check_syntax(t_token *token)
 				if (token->next->value)
 					val = token->next->value;
 				else
-					val = "newline";
-				fprintf(stderr, "minishell: syntax error near unexpected token `%s`\n", val);
+				ft_putstr_fd("minishell: syntax error near unexpected token `newline`\n", 2);
 				return (1);
 			}
 		}
