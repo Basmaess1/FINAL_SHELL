@@ -135,33 +135,33 @@ int execute_builtin(t_command *liste, t_env_struct *env_struct)
 int	fct(t_command *liste, t_env_struct *env_struct)
 {
 	int status;
-	int exit_status = 0;
 
+	status = 0;
 	if (liste->next != NULL)
     {
-        exit_status = pipe_time(liste, env_struct);
+        status = pipe_time(liste, env_struct);
     }
     else
 	{
 		if (has_redirections(liste))
         {
-           exit_status = execute_single_with_redirections(liste, env_struct);
+           status = execute_single_with_redirections(liste, env_struct);
         }
 		else
 		{
 			if (is_builtin(liste->argv[0]))
-        		exit_status = execute_builtin(liste, env_struct);
+        		status = execute_builtin(liste, env_struct);
     		else
     		{
 				if(liste->argv[0][0] == '/')
 				{
 					printf("%s: No such file or directory\n", liste->argv[0]);
-					return (127);
+					return (126);
 				}
         		pid_t pid = fork();
         		if (pid == 0)
 				{
-            		exit_status = ft_execute_command(liste, env_struct);
+            		status = ft_execute_command(liste, env_struct);
 				}
         		else if (pid > 0)
             	{
@@ -177,6 +177,7 @@ int	fct(t_command *liste, t_env_struct *env_struct)
 						else if (WTERMSIG(status) == SIGQUIT)
 						{
 							write(2, "Quit\n", 5);
+
 						}
 					}
 				}
@@ -185,5 +186,5 @@ int	fct(t_command *liste, t_env_struct *env_struct)
 			}
 		}
     }
-	return(exit_status);
+	return(status);
 }

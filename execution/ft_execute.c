@@ -24,18 +24,18 @@ int ft_execute_command(t_command *liste, t_env_struct *env_struct)
     signal(SIGINT, SIG_DFL);
     cmd_path = malloc(strlen("/bin/") + strlen(liste->argv[0]) + 1);
     if (!cmd_path)
-        return(EXIT_FAILURE);
+        exit(EXIT_FAILURE);
     strcpy(cmd_path, "/bin/");
     strcat(cmd_path, liste->argv[0]);
     execve(cmd_path, liste->argv, env_struct->envv);
     free(cmd_path);
     cmd_path = malloc(strlen("/usr/bin/") + strlen(liste->argv[0]) + 1);
     if (!cmd_path)
-        return(EXIT_FAILURE);
+        exit(EXIT_FAILURE);
     strcpy(cmd_path, "/usr/bin/");
     strcat(cmd_path, liste->argv[0]);
     execve(cmd_path, liste->argv, env_struct->envv);
     free(cmd_path);
     printf("%s: command not found\n", liste->argv[0]);
-    return(127);
+    exit(127);
 }
