@@ -40,7 +40,7 @@ void    ft_echo(t_command *liste);
 /*ft_exit*/
 void	exit_fct(t_command *liste);
 /*ft_export*/
-void	ft_export(t_env	*env);
+void	ft_export(t_command *liste, t_env_struct *env_struct);
 int		is_valid_name(char *args);
 char    **rebuild_envv(t_env *env);
 void    free_envv(char **envv);
@@ -60,4 +60,10 @@ int		has_redirections(t_command *cmd);
 int 	handle_output_redirection(t_command *cmd);
 int 	handle_input_redirection(t_command *cmd);
 
+void cd(t_command *liste, t_env_struct *env_struct);
+void get_path(t_env_struct *env_struct);
+char **rebuild_envv(t_env *env);
+void	ft_export1(t_command *liste, t_env_struct *env_struct);
+char *extract_var_name(char *arg);
+char *extract_var_value(char *arg);
 #endif

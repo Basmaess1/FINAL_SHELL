@@ -96,6 +96,6 @@ void exit_fct(t_command *liste)
     else
 	{
 		write(2, "exit\n", 5);
-		exit(0); // status d last cmd
+		exit(0);
 	 }
 }

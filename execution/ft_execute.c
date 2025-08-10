@@ -17,11 +17,40 @@ char *ft_strcat(char *dest, char *src)
 	return dest;
 }
 
+// char *get_path(t_command *liste, char **env)
+// {
+//     int i;
+//     int j;
+//     char **str;
+//     struct stat fileStat;
+
+//     i = 0;
+//     j = 0;
+//     while(env[i])
+//     {
+//         strncmp("PATH=", env[i], 5);
+//         i++;
+//     }
+//     if(!env[i])
+//         return (NULL);
+//     str = ft_split(env[i--], ':');
+//     while(str[i])
+//     {
+//         if (stat(str[i], &fileStat)== -1)
+//         {
+//             perror("stat");
+//             return NULL;
+//         }
+//     }
+// }
+
 int ft_execute_command(t_command *liste, t_env_struct *env_struct)
 {
-    char *cmd_path;
+    char    *cmd_path;
+
     signal(SIGQUIT, SIG_DFL);
     signal(SIGINT, SIG_DFL);
+    //cmd_path = get_path(liste, env_struct->envv);
     cmd_path = malloc(strlen("/bin/") + strlen(liste->argv[0]) + 1);
     if (!cmd_path)
         exit(EXIT_FAILURE);

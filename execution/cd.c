@@ -1,0 +1,51 @@
+#include "execution.h"
+// ft_strcmp
+// ft_strcpy
+
+void ft_setenv(char *cwd, t_env_struct *env_struct)
+{
+	t_env *env;
+	char *old_path;
+
+	env = env_struct->env;
+	old_path = NULL;
+	while(env)
+	{
+		if (strcmp(env->var, "PWD") == 0)
+		{
+			old_path = ft_strdup(env->value);
+			free(env->value);
+			env->value = strdup(cwd);
+			break ;
+		}
+		env = env->next;
+	}
+	if(old_path)
+	{
+		env = env_struct->env;
+		while(env)
+		{
+			if(strcmp(env->var, "OLDPWD") == 0)
+			{
+				free(env->value);
+				env->value = old_path;
+				break ;
+			}
+			env = env->next;
+		}
+	}
+}
+
+void cd(t_command *liste, t_env_struct *env_struct)
+{
+	char *cwd;
+
+	if(chdir(liste->argv[1]) == -1)
+	{
+		perror("chdir");
+		return ;
+	}
+	cwd = getcwd(NULL, 0);
+	ft_setenv(cwd, env_struct);
+	free(cwd);
+}
