@@ -12,9 +12,10 @@
 
 #include "parsing.h"
 
-void free_commands(t_command *cmd)
+void	free_commands(t_command *cmd)
 {
-	int i;
+	int			i;
+	t_command	*tmp;
 
 	while (cmd)
 	{
@@ -25,7 +26,7 @@ void free_commands(t_command *cmd)
 				free(cmd->argv[i++]);
 			free(cmd->argv);
 		}
-		t_command *tmp = cmd;
+		tmp = cmd;
 		cmd = cmd->next;
 		free(tmp);
 	}
@@ -44,5 +45,3 @@ void	free_tokens(t_token *tokens)
 		tokens = tmp;
 	}
 }
-
-
