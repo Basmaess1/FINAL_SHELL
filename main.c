@@ -96,13 +96,13 @@ int main(int ac, char **av, char **env)
         free(line);
         if (!tokens)
         {
-			exit_status = 2;
+			exit_status = tokens_status(2);
             continue;
         }
         if (check_syntax(tokens))
         {
 			free_tokens(tokens);
-            exit_status = 2;
+            exit_status = token_status(2);
             continue;
         }
         // print_tokens(tokens);
@@ -110,7 +110,7 @@ int main(int ac, char **av, char **env)
         if (!cmds)
         {
 			free_tokens(tokens);
-            exit_status = 2;
+            exit_status = token_status(2);
             continue;
         }
 		if (!handle_heredoc(cmds))
@@ -123,7 +123,7 @@ int main(int ac, char **av, char **env)
         //print_commands(cmds);
         free_tokens(tokens);
         free_commands(cmds);
-        exit_status = 0;
+        exit_status = token_status(0);
     }
 	printf("exit\n");
     return (exit_status);
