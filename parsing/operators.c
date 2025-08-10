@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 00:34:55 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 00:58:06 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/10 11:43:57 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,12 @@ int	ft_isspace(char c)
 		|| c == '\r');
 }
 
-int is_operator(const char *s)
+int	is_operator(const char *s)
 {
 	return (*s == '|' || *s == '<' || *s == '>');
 }
 
-t_token_type get_operator_type(const char *s)
+t_token_type	get_operator_type(const char *s)
 {
 	if (s[0] == '|' && s[1] == '|')
 		return (-1);
@@ -40,7 +40,8 @@ t_token_type get_operator_type(const char *s)
 	return (TK_END);
 }
 
-int is_redirection(t_token_type type)
+int	is_redirection(t_token_type type)
 {
-	return (type == TK_GREAT || type == TK_LESS || type == TK_DGREAT || type == TK_HEREDOC);
+	return (type == TK_GREAT || type == TK_LESS
+		|| type == TK_DGREAT || type == TK_HEREDOC);
 }
