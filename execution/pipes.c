@@ -173,7 +173,7 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 				char *cmd_path = get_pathh(current);
 				if (!cmd_path)
 				{
-					fprintf(stderr, "%s: command not found\n", current->argv[0]);
+					printf("%s: command not found\n", current->argv[0]);
 					exit(127);
 				}
 				if (execve(cmd_path, current->argv, env_struct->envv) == -1)

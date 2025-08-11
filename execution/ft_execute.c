@@ -60,16 +60,16 @@ char *get_pathh(t_command *liste)
         if (stat(liste->argv[0], &fileStat) == -1)
         {
             if (errno == ENOENT)
-                fprintf(stderr, "%s: No such file or directory\n", liste->argv[0]);
+                printf("%s: No such file or directory\n", liste->argv[0]);
             else if (errno == ENOTDIR)
-                fprintf(stderr, "%s: Not a directory\n", liste->argv[0]);
+                printf("%s: Not a directory\n", liste->argv[0]);
             else
                 perror("stat");
             return NULL;
         }
         if (S_ISDIR(fileStat.st_mode))
         {
-            fprintf(stderr, "%s: is a directory\n", liste->argv[0]);
+            printf("%s: is a directory\n", liste->argv[0]);
             return NULL;
         }
         if (access(liste->argv[0], X_OK) == -1)
