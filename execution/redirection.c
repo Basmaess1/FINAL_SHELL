@@ -157,7 +157,6 @@ int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
     if (is_builtin(cmd->argv[0]))
     {
         execute_builtin(cmd, env_struct);
-        // return(0);
     }
     else
         ft_execute_command(cmd, env_struct);

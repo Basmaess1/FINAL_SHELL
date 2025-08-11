@@ -58,9 +58,16 @@ t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 	cmd->args_nbr = 0;
 	while (tokens && tokens->type != TK_PIPE && tokens->type != TK_END)
 	{
-		if (tokens->type == TK_WORD)
+		if (tokens->type == TK_WORD )
 		{
-			expanded = expand_var(tokens->value, exit_status);
+			if (tokens->quote_type == 1)
+			{
+				expanded = ft_strdup(tokens->value);
+			}
+			else
+			{
+				expanded = expand_var(tokens->value, exit_status);
+			}
 			cmd->argv[argc++] = expanded;
 			cmd->args_nbr++;
 			tokens = tokens->next;
@@ -71,11 +78,40 @@ t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 			tokens = handle_redirection(cmd, tokens);
 		}
 		else
+		{
 			tokens = tokens->next;
+		}
 	}
 	cmd->argv[argc] = NULL;
 	return (tokens);
 }
+// t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
+// {
+// 	int		argc;
+// 	char	*expanded;
+
+// 	argc = 0;
+// 	cmd->args_nbr = 0;
+// 	while (tokens && tokens->type != TK_PIPE && tokens->type != TK_END)
+// 	{
+// 		if (tokens->type == TK_WORD)
+// 		{
+// 			expanded = expand_var(tokens->value, exit_status);
+// 			cmd->argv[argc++] = expanded;
+// 			cmd->args_nbr++;
+// 			tokens = tokens->next;
+// 		}
+// 		else if (tokens->type == TK_GREAT || tokens->type == TK_DGREAT
+// 			|| tokens->type == TK_LESS || tokens->type == TK_HEREDOC)
+// 		{
+// 			tokens = handle_redirection(cmd, tokens);
+// 		}
+// 		else
+// 			tokens = tokens->next;
+// 	}
+// 	cmd->argv[argc] = NULL;
+// 	return (tokens);
+// }
 
 void	add_command_to_list(t_command **head, t_command **curr, t_command *cmd)
 {
