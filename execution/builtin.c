@@ -16,29 +16,29 @@ int is_builtin(char *cmd)
 {
 	if (!cmd)
 		return 0;
-	return (strcmp(cmd, "echo") == 0 || strcmp(cmd, "cd") == 0 || 
-			strcmp(cmd, "pwd") == 0 || strcmp(cmd, "export") == 0 || 
-			strcmp(cmd, "unset") == 0 || strcmp(cmd, "env") == 0 || 
-			strcmp(cmd, "exit") == 0);
+	return (ft_strcmp(cmd, "echo") == 0 || ft_strcmp(cmd, "cd") == 0 || 
+			ft_strcmp(cmd, "pwd") == 0 || ft_strcmp(cmd, "export") == 0 || 
+			ft_strcmp(cmd, "unset") == 0 || ft_strcmp(cmd, "env") == 0 || 
+			ft_strcmp(cmd, "exit") == 0);
 }
 
 int execute_builtin(t_command *liste, t_env_struct *env_struct)
 {
 	int exit_status = 0;
 
-	if (strcmp(liste->argv[0], "echo") == 0)
+	if (ft_strcmp(liste->argv[0], "echo") == 0)
 		ft_echo(liste);
-	else if (strcmp(liste->argv[0], "pwd") == 0)
+	else if (ft_strcmp(liste->argv[0], "pwd") == 0)
 		get_path(env_struct);
-	else if (strcmp(liste->argv[0], "env") == 0)
+	else if (ft_strcmp(liste->argv[0], "env") == 0)
 		env(env_struct->envv);
-	else if (strcmp(liste->argv[0], "export") == 0)
+	else if (ft_strcmp(liste->argv[0], "export") == 0)
 		ft_export(liste, env_struct);
-	else if (strcmp(liste->argv[0], "unset") == 0)
+	else if (ft_strcmp(liste->argv[0], "unset") == 0)
 		ft_unset(liste, env_struct);
-	else if (strcmp(liste->argv[0], "cd") == 0 && liste->argv[1])
+	else if (ft_strcmp(liste->argv[0], "cd") == 0 && liste->argv[1])
 				cd(liste, env_struct);
-	else if (strcmp(liste->argv[0], "exit") == 0)
+	else if (ft_strcmp(liste->argv[0], "exit") == 0)
 				exit_fct(liste);
 	return(exit_status);
 }

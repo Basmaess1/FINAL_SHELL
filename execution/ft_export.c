@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:09 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/10 00:33:13 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/11 23:15:51 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,9 @@ char *extract_var_name(char *arg)
 	int j = 0;
 	while (arg[i] && arg[i] != '=')
 		i++;
-	char *name = malloc(i + 1);
-	if (!name)
-		return NULL;
+	char *name = ft_malloc(i + 1);
+	// if (!name)
+	// 	return NULL;
 	// printf("size = %d\narg = %s\n")
 	while(j < i)
 	{

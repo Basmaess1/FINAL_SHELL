@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/10 09:56:43 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/11 23:28:38 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,20 +33,22 @@ char **copy_of_env(char **env)
 	i = 0;
 	while (env[i])
 		i++;
-	s = malloc(sizeof(char *) * (i + 1));
+	s = ft_malloc(sizeof(char *) * (i + 1));
 	i = 0;
 	while(env[i])
 	{
-		s[i] = strdup(env[i]);
+		s[i] = ft_strdup(env[i]);
 		if (!s[i])
 		{
 			j = 0;
 			while (j < i)
 			{
-				free(s[j]);
+				// free(s[j]);
+                s[j] = NULL;
 				j++;
 			}
-			free(s);
+			// free(s);
+            s = NULL;
 			return NULL;
 		}
 		i++;
@@ -59,9 +61,9 @@ t_env_struct *init_env_struct(char **env)
 {
     t_env_struct *env_struct;
     
-    env_struct = malloc(sizeof(t_env_struct));
-    if (!env_struct)
-        return (NULL);
+    env_struct = ft_malloc(sizeof(t_env_struct));
+    // if (!env_struct)
+    //     return (NULL);
     env_struct->env = env_to_liste(env);
     env_struct->envv = copy_of_env(env);
     return (env_struct);
@@ -89,30 +91,36 @@ int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
 {
     t_token *tokens;
     t_command *cmds;
-    
+
     tokens = tokenize(line);
     if (!tokens)
         return (token_status(2));
     if (check_syntax(tokens))
     {
-        free_tokens(tokens);
+        // free_tokens(tokens);
+        tokens = NULL;
         return (token_status(2));
     }
     cmds = parse_tokens(tokens, exit_status);
     if (!cmds)
     {
-        free_tokens(tokens);
+        // free_tokens(tokens);
+        tokens = NULL;
         return (token_status(2));
     }
     if (!handle_heredoc(cmds))
     {
-        free_tokens(tokens);
-        free_commands(cmds);
+        // free_tokens(tokens);
+        // free_commands(cmds);
+        tokens = NULL;
+        cmds = NULL;
         return (exit_status);
     }
     exit_status = fct(cmds, env_struct);
-    free_tokens(tokens);
-    free_commands(cmds);
+    // free_tokens(tokens);
+    // free_commands(cmds);
+    tokens = NULL;
+    cmds = NULL;
     return (exit_status);
 }
 
@@ -120,7 +128,7 @@ int shell_loop(t_env_struct *env_struct)
 {
     char *line;
     int exit_status;
-	
+
 	exit_status = 0;
     while (1)
     {
@@ -145,18 +153,19 @@ int main(int ac, char **av, char **env)
 {
     t_env_struct *env_struct;
     int exit_status;
-    
+
     (void)av;
     (void)ac;
-    
+
     env_struct = init_env_struct(env);
-    if (!env_struct)
-        return (1);
+    // if (!env_struct)
+    //     return (1);
     exit_status = shell_loop(env_struct);
     printf("exit\n");
-    free(env_struct->env);
-    free(env_struct->envv);
-    free(env_struct);
+    // free(env_struct->env);
+    // free(env_struct->envv);
+    // free(env_struct);
+    ft_free_all();
     return (exit_status);
 }
 

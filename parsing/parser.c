@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:20:33 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 11:46:08 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 00:19:46 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,15 @@ t_command	*init_command(void)
 {
 	t_command	*cmd;
 
-	cmd = malloc(sizeof(t_command));
-	if (!cmd)
-		return (NULL);
-	cmd->argv = malloc(sizeof(char *) * 256);
-	if (!cmd->argv)
-	{
-		free(cmd);
-		return (NULL);
-	}
+	cmd = ft_malloc(sizeof(t_command));
+	// if (!cmd)
+	// 	return (NULL);
+	cmd->argv = ft_malloc(sizeof(char *) * 256);
+	// if (!cmd->argv)
+	// {
+	// 	free(cmd);
+	// 	return (NULL);
+	// }
 	cmd->in_redir = NULL;
 	cmd->out_redir = NULL;
 	cmd->next = NULL;
@@ -45,7 +45,8 @@ t_token	*handle_redirection(t_command *cmd, t_token *tokens)
 		add_redirection(&cmd->in_redir, redir_type, tokens->value);
 	else
 		add_redirection(&cmd->out_redir, redir_type, tokens->value);
-	free(remove);
+	// free(remove);
+	remove = NULL;
 	return (tokens->next);
 }
 
@@ -61,13 +62,9 @@ t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 		if (tokens->type == TK_WORD )
 		{
 			if (tokens->quote_type == 1)
-			{
 				expanded = ft_strdup(tokens->value);
-			}
 			else
-			{
 				expanded = expand_var(tokens->value, exit_status);
-			}
 			cmd->argv[argc++] = expanded;
 			cmd->args_nbr++;
 			tokens = tokens->next;
@@ -78,40 +75,11 @@ t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 			tokens = handle_redirection(cmd, tokens);
 		}
 		else
-		{
 			tokens = tokens->next;
-		}
 	}
 	cmd->argv[argc] = NULL;
 	return (tokens);
 }
-// t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
-// {
-// 	int		argc;
-// 	char	*expanded;
-
-// 	argc = 0;
-// 	cmd->args_nbr = 0;
-// 	while (tokens && tokens->type != TK_PIPE && tokens->type != TK_END)
-// 	{
-// 		if (tokens->type == TK_WORD)
-// 		{
-// 			expanded = expand_var(tokens->value, exit_status);
-// 			cmd->argv[argc++] = expanded;
-// 			cmd->args_nbr++;
-// 			tokens = tokens->next;
-// 		}
-// 		else if (tokens->type == TK_GREAT || tokens->type == TK_DGREAT
-// 			|| tokens->type == TK_LESS || tokens->type == TK_HEREDOC)
-// 		{
-// 			tokens = handle_redirection(cmd, tokens);
-// 		}
-// 		else
-// 			tokens = tokens->next;
-// 	}
-// 	cmd->argv[argc] = NULL;
-// 	return (tokens);
-// }
 
 void	add_command_to_list(t_command **head, t_command **curr, t_command *cmd)
 {

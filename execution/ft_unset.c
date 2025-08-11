@@ -9,15 +9,18 @@ void ft_unset_var(t_env **env, char *var_name)
     prev = NULL;
     while (current)
     {
-        if (strcmp(current->var, var_name) == 0)
+        if (ft_strcmp(current->var, var_name) == 0)
         {
             if (prev == NULL)
                 *env = current->next;
             else
                 prev->next = current->next;
-            free(current->var);
-            free(current->value);
-            free(current);
+            // free(current->var);
+            // free(current->value);
+            // free(current);
+            current->var = NULL;
+            current->value = NULL;
+            current = NULL;
             return;
         }
         prev = current;
@@ -35,7 +38,8 @@ void ft_unset(t_command *liste, t_env_struct *env_struct)
         if (is_valid_name(liste->argv[i]))
         {
             ft_unset_var(&env_struct->env, liste->argv[i]);
-            free_envv(env_struct->envv);
+            // free_envv(env_struct->envv);
+            env_struct->envv = NULL;
             env_struct->envv = rebuild_envv(env_struct->env);
         }
         else

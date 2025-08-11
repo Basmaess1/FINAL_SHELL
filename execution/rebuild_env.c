@@ -9,24 +9,26 @@ char **rebuild_envv(t_env *env)
 		count++;
 		tmp = tmp->next;
 	}
-	char **envv = malloc(sizeof(char *) * (count + 1));
-	if (!envv)
-		return NULL;
+	char **envv = ft_malloc(sizeof(char *) * (count + 1));
+	// if (!envv)
+	// 	return NULL;
 	int i = 0;
 	tmp = env;
 	while (tmp)
 	{
 		int len = strlen(tmp->var) + strlen(tmp->value) + 2;
-		char *line = malloc(len);
+		char *line = ft_malloc(len);
 		if (!line)
 		{
 			int j=0;
 			while(j < i)
 			{
-				free(envv[j]);
+				// free(envv[j]);
+				envv[j] = NULL;
 				j++;
 			}
-			free(envv);
+			// free(envv);
+			envv = NULL;
 			return NULL;
 		}
 		strcpy(line, tmp->var);

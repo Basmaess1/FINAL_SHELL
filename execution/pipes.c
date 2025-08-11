@@ -117,6 +117,7 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 				return (1);
 			}
 		}
+		signal(SIGINT, SIG_IGN);
 		pid = fork();
 		if (pid == -1)
 		{
@@ -139,6 +140,7 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 				if (dup2(prev_fd, STDIN_FILENO) == -1)
 				{
 					perror("dup2 input");
+					ft_free_all();
 					exit(1);
 				}
 				close(prev_fd);
@@ -149,6 +151,7 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 				if (dup2(fd[1], STDOUT_FILENO) == -1)
 				{
 					perror("dup2 output");
+					ft_free_all();
 					exit(1);
 				}
 				close(fd[1]);
@@ -156,16 +159,28 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 			if (current->in_redir)
 			{
 				if (handle_input_redirection(current) == -1)
+				{
+					ft_free_all();
 					exit(1);
+				}
 			}
 			if (current->out_redir)
 			{
 				if (handle_output_redirection(current) == -1)
+				{
+					ft_free_all();
 					exit(1);
+				}
+			}
+			if (!current->argv)
+			{
+				ft_free_all();
+				exit(0);
 			}
 			if (is_builtin(current->argv[0]))
 			{
 				int builtin_status = execute_builtin(current, env_struct);
+				ft_free_all();
 				exit(builtin_status);
 			}
 			else
@@ -174,18 +189,22 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 				if (!cmd_path)
 				{
 					printf("%s: command not found\n", current->argv[0]);
+					ft_free_all();
 					exit(127);
 				}
 				if (execve(cmd_path, current->argv, env_struct->envv) == -1)
 				{
 					perror("execve");
-					free(cmd_path);
+					// free(cmd_path);
+					cmd_path = NULL;
+					ft_free_all();
 					if (errno == EACCES)
 						exit(126);
 					else
 						exit(127);
 				}
-				free(cmd_path);
+				cmd_path = NULL;
+				ft_free_all();
 				exit(127);
 			}
 		}

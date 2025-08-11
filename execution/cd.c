@@ -11,11 +11,12 @@ void ft_setenv(char *cwd, t_env_struct *env_struct)
 	old_path = NULL;
 	while(env)
 	{
-		if (strcmp(env->var, "PWD") == 0)
+		if (ft_strcmp(env->var, "PWD") == 0)
 		{
 			old_path = ft_strdup(env->value);
-			free(env->value);
-			env->value = strdup(cwd);
+			// free(env->value);
+			env->value = NULL;
+			env->value = ft_strdup(cwd);
 			break ;
 		}
 		env = env->next;
@@ -25,9 +26,10 @@ void ft_setenv(char *cwd, t_env_struct *env_struct)
 		env = env_struct->env;
 		while(env)
 		{
-			if(strcmp(env->var, "OLDPWD") == 0)
+			if(ft_strcmp(env->var, "OLDPWD") == 0)
 			{
-				free(env->value);
+				// free(env->value);
+				env->value = NULL;
 				env->value = old_path;
 				break ;
 			}

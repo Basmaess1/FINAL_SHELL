@@ -40,11 +40,11 @@ void    ft_echo(t_command *liste)
     i = check_n(l, &flag);
     while (i < l->args_nbr)
     {
-        printf("%s", l->argv[i]);
+        write(1, l->argv[i], ft_strlen(l->argv[i]));
         if (i + 1 < l->args_nbr)
-            printf(" ");
+            write(1, " ", 1);
         i++;
     }
     if (flag == 0)
-        printf("\n");
+        write(1, "\n", 1);
 }

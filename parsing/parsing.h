@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 10:48:41 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/11 22:18:16 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,18 @@ typedef struct s_command
 	struct s_command	*next;
 }	t_command;
 
+/* struct garbage collector*/
+typedef	struct s_gc
+{
+	void	*ptr;
+	struct s_gc *next;
+	
+} t_gc;
+
+/*garbage collector*/
+t_gc    *get_head(void);
+void    *ft_malloc(size_t size);
+void	ft_free_all(void);
 /*Tokenization*/
 t_token			*tokenize(const char *input);
 int				token_status(int set);
@@ -111,6 +123,7 @@ void			add_command_to_list(t_command **head, t_command **curr,
 t_redir			*add_redirection(t_redir **redir_list, t_token_type type,
 					char *filename);
 t_token			*add_token(t_token **last, char *value, t_token_type type);
+void	ft_lstadd_back(t_gc *new);
 /*expand*/
 char			*ft_itoa(int n);
 char			*expand_var(const char *arg, int exit_status);

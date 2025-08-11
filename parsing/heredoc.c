@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:20:13 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/09 03:54:06 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/11 23:59:16 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,8 @@ int	single_heredoc(t_redir *red)
 	signal(SIGINT, SIG_IGN);
 	if (pid == 0)
 	{
-		signal(SIGINT, SIG_DFL);
+		signal(SIGINT, SIG_DFL); // saybi handler d heredoc dyalk 
+		// kat exiti b 130 w kat ft_free_all() f wst mno
 		while (1)
 		{
 			str = readline("heredoc<<  ");
@@ -66,6 +67,7 @@ int	single_heredoc(t_redir *red)
 		}
 		close(fd);
 		// free
+		ft_free_all();
 		exit(0);//success
 	}
 	wait(&status);

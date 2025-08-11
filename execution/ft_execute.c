@@ -77,7 +77,7 @@ char *get_pathh(t_command *liste)
             perror(liste->argv[0]);
             return NULL;
         }
-        return strdup(liste->argv[0]);
+        return ft_strdup(liste->argv[0]);
     }
     path_env = getenv("PATH");
     if (!path_env)
@@ -92,26 +92,32 @@ char *get_pathh(t_command *liste)
 		temp = ft_strjoin(str[i], "/");
 		if (!temp)
 		{
-			ft_free_split(str);
+			// ft_free_split(str);
+            str = NULL;
 			return NULL;
 		}
         join = ft_strjoin(temp, liste->argv[0]);
-        free(temp);
+        // free(temp);
+        temp = NULL;
         if (!join)
         {
-            ft_free_split(str);
+            // ft_free_split(str);
+            str = NULL;
             return NULL;
         }
         if (stat(join, &fileStat) == 0 && !S_ISDIR(fileStat.st_mode) &&
             access(join, X_OK) == 0)
         {
-			ft_free_split(str);
+			// ft_free_split(str);
+            str = NULL;
             return (join);
         }
-        free(join);
+        // free(join);
+        join = NULL;
 		i++;
 	}
-    ft_free_split(str);
+    // ft_free_split(str);
+    str = NULL;
     return NULL;
 }
 
@@ -127,15 +133,18 @@ int ft_execute_command(t_command *liste, t_env_struct *env_struct)
 		printf("%s: command not found\n", liste->argv[0]);
 		return 127;
 	}
+	signal(SIGINT, SIG_IGN);
     pid = fork();
 	if (pid == 0)
 	{
-		// signal(SIGQUIT, SIG_DFL);
-		// signal(SIGINT, SIG_DFL);
+		signal(SIGQUIT, SIG_DFL);
+		signal(SIGINT, SIG_DFL);
         if (execve(cmd_path, liste->argv, env_struct->envv) == -1)
         {
             perror("execve");
-            free(cmd_path);
+            // free(cmd_path);
+            // cmd_path = NULL;
+            ft_free_all();
             if(errno == EACCES)
                 exit(126);
             else
@@ -144,7 +153,8 @@ int ft_execute_command(t_command *liste, t_env_struct *env_struct)
 	}
 	else if (pid > 0)
 	{
-        free(cmd_path);
+        // free(cmd_path);
+        cmd_path = NULL;
 		waitpid(pid, &status, 0);
 		if (WIFEXITED(status))
 		{
@@ -167,7 +177,8 @@ int ft_execute_command(t_command *liste, t_env_struct *env_struct)
     }
     else
     {
-        free(cmd_path);
+        // free(cmd_path);
+        cmd_path = NULL;
         perror("fork");
         return (1);
     }

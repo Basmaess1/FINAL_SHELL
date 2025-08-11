@@ -1,14 +1,14 @@
 #include "execution.h"
 
-void free_envv(char **envv)
-{
-	int i = 0;
-	if (!envv)
-		return;
-	while (envv[i])
-		free(envv[i++]);
-	free(envv);
-}
+// void free_envv(char **envv)
+// {
+// 	int i = 0;
+// 	if (!envv)
+// 		return;
+// 	while (envv[i])
+// 		free(envv[i++]);
+// 	free(envv);
+// }
 
 int is_valid_name(char *args)
 {
@@ -42,20 +42,21 @@ void add_back(char *var_name, char *value, t_env **env)
             if (value)
             {
                 if (tmp->value)
-                    free(tmp->value);
-                tmp->value = strdup(value);
+                    tmp->value = NULL;
+                    // free(tmp->value);
+                tmp->value = ft_strdup(value);
             }
             return ;
         }
         last = tmp;
         tmp = tmp->next;
     }
-    new_env = malloc(sizeof(t_env));
-	if (!new_env)
-        return ;
-    new_env->var = strdup(var_name);
+    new_env = ft_malloc(sizeof(t_env));
+	// if (!new_env)
+    //     return ;
+    new_env->var = ft_strdup(var_name);
 	if (value)
-    	new_env->value = strdup(value);
+    	new_env->value = ft_strdup(value);
 	else
 	{
 		new_env->value = NULL;
@@ -81,13 +82,15 @@ void	ft_export1(t_command *liste, t_env_struct *env_struct)
         {
             var_value = extract_var_value(liste->argv[i]);
             add_back(var_name, var_value, &env_struct->env);
-			//free_envv(env_struct->envv);
+			// free_envv(env_struct->envv);
+            // env_struct->envv = NULL;
 			if(var_value)
 			{
 				env_struct->envv = rebuild_envv(env_struct->env);
 			}
             if (var_value)
-				free(var_value);
+                var_value = NULL;
+                // free(var_value);
         }
         else
         {
@@ -96,6 +99,7 @@ void	ft_export1(t_command *liste, t_env_struct *env_struct)
 		i++;
 	}
 	if (var_name)
-		free(var_name);
+        var_name = NULL;
+		// free(var_name);
 	// printf("%s\n", var_value);
 }

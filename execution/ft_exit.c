@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/10 00:33:01 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/11 23:52:56 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,7 @@ void exit_fct(t_command *liste)
                 write(2, "minishell: exit: ", 17);
                 write(2, liste->argv[1], ft_strlen(liste->argv[1]));
                 write(2, ": numeric argument required\n", 28);
+                ft_free_all();
 			    exit(2);
 		    }
             if (str[1] || liste->args_nbr > 2)
@@ -88,6 +89,7 @@ void exit_fct(t_command *liste)
             else
             {
                 write(2, "exit\n", 5);
+                ft_free_all();
 	        	exit(exit_val);
             }
             j++;      
@@ -96,6 +98,7 @@ void exit_fct(t_command *liste)
     else
 	{
 		write(2, "exit\n", 5);
+        ft_free_all();
 		exit(0);
 	 }
 }
