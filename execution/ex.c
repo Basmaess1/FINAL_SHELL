@@ -23,12 +23,7 @@ int	fct(t_command *liste, t_env_struct *env_struct)
 				status = execute_builtin(liste, env_struct);
 			else
 			{
-				if(liste->argv[0][0] == '/')
-				{
-					printf("%s: No such file or directory\n", liste->argv[0]);
-					return (126);
-				}
-				ft_execute_command(liste, env_struct);
+				status = ft_execute_command(liste, env_struct);
 			}
 		}
 			return(status);

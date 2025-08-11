@@ -1,5 +1,99 @@
 #include "execution.h"
 
+// int pipe_time(t_command *liste, t_env_struct *env_struct)
+// {
+// 	t_command *current;
+// 	int prev_fd;
+// 	int fd[2];
+// 	pid_t pid;
+// 	int status;
+
+// 	current = liste;
+// 	prev_fd = -1;
+// 	status = 0;
+// 	while (current)
+// 	{
+// 		if (current->next)
+// 		{
+// 			if (pipe(fd) == -1)
+// 			{
+// 				perror("pipe");
+// 				return (1);
+// 			}
+// 		}
+// 		pid = fork();
+// 		if (pid == -1)
+// 		{
+// 			perror("fork");
+// 			return (1);
+// 		}
+// 		signal(SIGINT, SIG_DFL);
+// 		signal(SIGQUIT, SIG_DFL);
+// 		if (pid == 0)
+// 		{
+// 			if (prev_fd != -1)
+// 			{
+// 				dup2(prev_fd, STDIN_FILENO);
+// 				close(prev_fd);
+// 			}
+// 			if (current->next)
+// 			{
+// 				close(fd[0]);
+// 				dup2(fd[1], STDOUT_FILENO);
+// 				close(fd[1]);
+// 			}
+// 			if (current->in_redir)
+// 			{
+// 				if (handle_input_redirection(current) == -1)
+// 					return (1);
+// 			}
+// 			if (current->out_redir)
+// 			{
+// 				if (handle_output_redirection(current) == -1)
+// 					return (1);
+// 			}
+// 			if (is_builtin(current->argv[0]))
+// 			{
+// 				execute_builtin(current, env_struct);
+// 				return (0);
+// 			}
+// 			else
+// 				ft_execute_command(current, env_struct);
+// 		}
+// 		else
+// 		{
+// 			if (prev_fd != -1)
+// 				close(prev_fd);
+// 			if (current->next)
+// 			{
+// 				close(fd[1]);
+// 				prev_fd = fd[0];
+// 			}
+// 		}
+// 		current = current->next;
+// 	}
+// 	if (prev_fd != -1)
+// 		close(prev_fd);
+// 	signal(SIGINT, SIG_IGN);
+// 	while (wait(&status) > 0);
+// 	signal(SIGINT, sig_handler);
+// 	if (WIFSIGNALED(status))
+// 	{
+// 		if (WTERMSIG(status) == SIGINT)
+// 		{
+// 			write(2, "\n", 1);
+// 		}
+// 		else if (WTERMSIG(status) == SIGQUIT)
+// 		{
+// 			write(2, "Quit\n", 5);
+// 		}
+// 	}
+// 	return(0);
+// }
+
+
+#include "execution.h"
+
 int pipe_time(t_command *liste, t_env_struct *env_struct)
 {
 	t_command *current;
@@ -7,10 +101,12 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 	int fd[2];
 	pid_t pid;
 	int status;
+	int last_status = 0;
 
 	current = liste;
 	prev_fd = -1;
 	status = 0;
+	
 	while (current)
 	{
 		if (current->next)
@@ -25,40 +121,73 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 		if (pid == -1)
 		{
 			perror("fork");
+			if (prev_fd != -1)
+				close(prev_fd);
+			if (current->next)
+			{
+				close(fd[0]);
+				close(fd[1]);
+			}
 			return (1);
 		}
-		signal(SIGINT, SIG_DFL);
-		signal(SIGQUIT, SIG_DFL);
 		if (pid == 0)
 		{
+			signal(SIGINT, SIG_DFL);
+			signal(SIGQUIT, SIG_DFL);
 			if (prev_fd != -1)
 			{
-				dup2(prev_fd, STDIN_FILENO);
+				if (dup2(prev_fd, STDIN_FILENO) == -1)
+				{
+					perror("dup2 input");
+					exit(1);
+				}
 				close(prev_fd);
 			}
 			if (current->next)
 			{
 				close(fd[0]);
-				dup2(fd[1], STDOUT_FILENO);
+				if (dup2(fd[1], STDOUT_FILENO) == -1)
+				{
+					perror("dup2 output");
+					exit(1);
+				}
 				close(fd[1]);
 			}
 			if (current->in_redir)
 			{
 				if (handle_input_redirection(current) == -1)
-					return (1);
+					exit(1);
 			}
 			if (current->out_redir)
 			{
 				if (handle_output_redirection(current) == -1)
-					return (1);
+					exit(1);
 			}
 			if (is_builtin(current->argv[0]))
 			{
-				execute_builtin(current, env_struct);
-				return (0);
+				int builtin_status = execute_builtin(current, env_struct);
+				exit(builtin_status);
 			}
 			else
-				ft_execute_command(current, env_struct);
+			{
+				char *cmd_path = get_pathh(current);
+				if (!cmd_path)
+				{
+					fprintf(stderr, "%s: command not found\n", current->argv[0]);
+					exit(127);
+				}
+				if (execve(cmd_path, current->argv, env_struct->envv) == -1)
+				{
+					perror("execve");
+					free(cmd_path);
+					if (errno == EACCES)
+						exit(126);
+					else
+						exit(127);
+				}
+				free(cmd_path);
+				exit(127);
+			}
 		}
 		else
 		{
@@ -74,19 +203,27 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 	}
 	if (prev_fd != -1)
 		close(prev_fd);
-	signal(SIGINT, SIG_IGN);
-	while (wait(&status) > 0);
-	signal(SIGINT, sig_handler);
-	if (WIFSIGNALED(status))
+	while (wait(&status) > 0)
 	{
-		if (WTERMSIG(status) == SIGINT)
+		last_status = status;
+	}
+	if (WIFEXITED(last_status))
+	{
+		return (WEXITSTATUS(last_status));
+	}
+	else if (WIFSIGNALED(last_status))
+	{
+		int sig = WTERMSIG(last_status);
+		if (sig == SIGINT)
 		{
 			write(2, "\n", 1);
 		}
-		else if (WTERMSIG(status) == SIGQUIT)
+		else if (sig == SIGQUIT)
 		{
-			write(2, "Quit\n", 5);
+			write(2, "Quit (core dumped)\n", 19);
 		}
+		return (128 + sig);
 	}
-	return(0);
+	
+	return (0);
 }

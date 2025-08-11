@@ -66,4 +66,7 @@ char **rebuild_envv(t_env *env);
 void	ft_export1(t_command *liste, t_env_struct *env_struct);
 char *extract_var_name(char *arg);
 char *extract_var_value(char *arg);
+
+
+char *get_pathh(t_command *liste);
 #endif

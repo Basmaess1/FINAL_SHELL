@@ -91,6 +91,7 @@ int check_syntax(t_token *token)
 {
 	const char *val;
 
+	(void)val;
 	if (!token)
 		return (0);
 	if (token->type == TK_PIPE) 
