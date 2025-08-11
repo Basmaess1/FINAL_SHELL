@@ -224,6 +224,5 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 		}
 		return (128 + sig);
 	}
-	
 	return (0);
 }
