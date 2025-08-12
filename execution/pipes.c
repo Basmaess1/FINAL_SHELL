@@ -184,7 +184,7 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 			}
 			else
 			{
-				char *cmd_path = get_pathh(current);
+				char *cmd_path = get_pathh(current, env_struct->envv, 0);
 				if (!cmd_path)
 				{
 					write(2, current->argv[0], ft_strlen(current->argv[0]));

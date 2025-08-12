@@ -1,0 +1,14 @@
+a
+b
+c
+execution
+main.c
+main.o
+Makefile
+minishell
+minishell.h
+parsing
+print.c
+print.o
+readline.supp
+test.c

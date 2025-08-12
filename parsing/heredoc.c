@@ -55,7 +55,7 @@ int	single_heredoc(t_redir *red)
 	signal(SIGINT, SIG_IGN);
 	if (pid == 0)
 	{
-		signal(SIGINT, SIG_DFL); // saybi handler d heredoc dyalk 
+		signal(SIGINT, sig_handler); // saybi handler d heredoc dyalk 
 		// kat exiti b 130 w kat ft_free_all() f wst mno
 		while (1)
 		{

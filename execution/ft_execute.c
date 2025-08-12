@@ -12,6 +12,21 @@
 
 #include "execution.h"
 
+char	*ft_getenv(char **env)
+{
+	int	i;
+
+	i = 0;
+	while(env[i])
+	{
+		if (strcmp(env[i], "PATH"))
+			return (env[i]);
+		i++;
+	}
+	return (NULL);
+}
+
+
 char	**ft_free_split(char **res)
 {
 	int	i;
@@ -60,7 +75,7 @@ int	search_for(char *cmd)
 	return (0);
 }
 
-char	*get_pathh(t_command *liste)
+char	*get_pathh(t_command *liste,char **env, int *flag)
 {
 	struct stat fileStat;
 	char *path_env;
@@ -74,6 +89,7 @@ char	*get_pathh(t_command *liste)
 	{
 		if (stat(liste->argv[0], &fileStat) == -1)
 		{
+			*flag = 1;
 			if (errno == ENOENT)
 				printf("%s: No such file or directory\n", liste->argv[0]);
 			else if (errno == ENOTDIR)
@@ -84,6 +100,7 @@ char	*get_pathh(t_command *liste)
 		}
 		if (S_ISDIR(fileStat.st_mode))
 		{
+			*flag = 1;
 			printf("%s: is a directory\n", liste->argv[0]);
 			return NULL;
 		}
@@ -94,7 +111,7 @@ char	*get_pathh(t_command *liste)
 		}
 		return ft_strdup(liste->argv[0]);
 	}
-	path_env = getenv("PATH");
+	path_env = ft_getenv(env);
 	if (!path_env)
 		return NULL;
 	str = ft_split(path_env, ':');
@@ -141,13 +158,16 @@ int ft_execute_command(t_command *liste, t_env_struct *env_struct)
 	char    *cmd_path;
 	int status = 0;
 	pid_t pid;
+	int flag =0;
 
-	cmd_path = get_pathh(liste);
-	if(!cmd_path)
+	cmd_path = get_pathh(liste, env_struct->envv, &flag);
+	if(!cmd_path && flag == 0)
 	{
 		printf("%s: command not found\n", liste->argv[0]);
 		return 127;
 	}
+	else
+		return 126;
 	signal(SIGINT, SIG_IGN);
 	pid = fork();
 	if (pid == 0)
