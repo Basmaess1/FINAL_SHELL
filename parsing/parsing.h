@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/11 22:18:16 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 10:42:53 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,9 @@ typedef enum e_token_type
 
 typedef struct s_token
 {
+	int				quote_type;
 	char			*value;
 	t_token_type	type;
-	int				quote_type;
 	struct s_token	*next;
 }	t_token;
 

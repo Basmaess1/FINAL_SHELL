@@ -31,21 +31,44 @@ void print_redirs(t_redir *r)
 void print_commands(t_command *cmd)
 {
     int i;
-
+    int cmd_num = 1;
     while (cmd)
     {
-        i = 0;
-        printf("Command:\n");
-        while (cmd->argv && cmd->argv[i])
-        {
-            printf("  argv[%d]: %s\n", i, cmd->argv[i]);
-            i++;
+        printf("Command #%d:\n", cmd_num++);
+        if (!cmd->argv || !cmd->argv[0])
+            printf("  (no argv)\n");
+        else {
+            i = 0;
+            while (cmd->argv[i])
+            {
+                printf("  argv[%d]: %s\n", i, cmd->argv[i]);
+                i++;
+            }
         }
         print_redirs(cmd->in_redir);
         print_redirs(cmd->out_redir);
         cmd = cmd->next;
     }
 }
+
+// void print_commands(t_command *cmd)
+// {
+//     int i;
+
+//     while (cmd)
+//     {
+//         i = 0;
+//         printf("Command:\n");
+//         while (cmd->argv && cmd->argv[i])
+//         {
+//             printf("  argv[%d]: %s\n", i, cmd->argv[i]);
+//             i++;
+//         }
+//         print_redirs(cmd->in_redir);
+//         print_redirs(cmd->out_redir);
+//         cmd = cmd->next;
+//     }
+// }
 
 // void print_commands(t_command *cmd)
 // {

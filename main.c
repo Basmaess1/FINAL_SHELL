@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/11 23:28:38 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 12:20:43 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,7 @@ int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
     tokens = tokenize(line);
     if (!tokens)
         return (token_status(2));
+    // print_tokens(tokens);
     if (check_syntax(tokens))
     {
         // free_tokens(tokens);
@@ -106,8 +107,9 @@ int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
     {
         // free_tokens(tokens);
         tokens = NULL;
-        return (token_status(2));
+        return (token_status(exit_status));
     }
+    // print_commands(cmds);
     if (!handle_heredoc(cmds))
     {
         // free_tokens(tokens);
@@ -144,8 +146,8 @@ int shell_loop(t_env_struct *env_struct)
         exit_status = handle_global_status(exit_status);
         add_history(line);
         exit_status = process_input_line(line, env_struct, exit_status);
-        free(line);
     }
+    free(line);
     return (exit_status);
 }
 

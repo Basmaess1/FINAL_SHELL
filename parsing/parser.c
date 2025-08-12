@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:20:33 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/12 00:19:46 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 11:50:04 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,16 @@ t_token	*handle_redirection(t_command *cmd, t_token *tokens)
 	return (tokens->next);
 }
 
+void	add_command_to_list(t_command **head, t_command **curr, t_command *cmd)
+{
+	if (!*head)
+		*head = cmd;
+	else
+		(*curr)->next = cmd;
+	*curr = cmd;
+}
+
+
 t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 {
 	int		argc;
@@ -81,14 +91,6 @@ t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 	return (tokens);
 }
 
-void	add_command_to_list(t_command **head, t_command **curr, t_command *cmd)
-{
-	if (!*head)
-		*head = cmd;
-	else
-		(*curr)->next = cmd;
-	*curr = cmd;
-}
 
 t_command	*parse_tokens(t_token *tokens, int exit_status)
 {
@@ -100,6 +102,7 @@ t_command	*parse_tokens(t_token *tokens, int exit_status)
 	curr = NULL;
 	while (tokens && tokens->type != TK_END)
 	{
+		// printf("kxssksamaknaskaskask");
 		cmd = init_command();
 		if (!cmd)
 			return (NULL);

@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 21:08:24 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/11 23:19:12 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 02:05:35 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ t_gc    *get_head(void)
 
 void    *ft_malloc(size_t size)
 {
-	t_gc *node;
-	void    *addr;
+	t_gc	*node;
+	void	*addr;
 	node = malloc(sizeof(t_gc));
 	addr = malloc(size);
 	if ((!node) || (!addr))
