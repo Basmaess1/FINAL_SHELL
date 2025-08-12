@@ -12,12 +12,12 @@
 
 #include "execution.h"
 
-void create_node(t_env **l, char *str)
+void	create_node(t_env **l, char *str)
 {
-	t_env *tmp;
-	t_env *new_node;
-	tmp = *l;
+	t_env	*tmp;
+	t_env	*new_node;
 
+	tmp = *l;
 	new_node = ft_malloc(sizeof(t_env));
 	new_node->var = ft_strdup1(str, 0);
 	new_node->value = ft_strdup1(str, 1);
@@ -34,10 +34,10 @@ void create_node(t_env **l, char *str)
 	tmp->next = new_node;
 }
 
-t_env *env_to_liste(char **env)
+t_env	*env_to_liste(char **env)
 {
-	int i;
-	t_env *env_liste;
+	int		i;
+	t_env	*env_liste;
 
 	i = 0;
 	env_liste = NULL;
@@ -49,9 +49,11 @@ t_env *env_to_liste(char **env)
 	return (env_liste);
 }
 
-void replace_last_node(t_env *l)
+void	replace_last_node(t_env *l)
 {
-	t_env *tmp = l;
+	t_env *tmp;
+
+	tmp = l;
 	if (!tmp)
 		return;
 	while (tmp->next)
