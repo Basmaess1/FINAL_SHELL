@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:48:30 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/12 01:57:47 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 12:38:24 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,10 @@ char	*ft_strdup(const char *s)
 	char	*d;
 	int		i;
 
+	if (!s)
+		return (NULL);
 	i = 0;
 	d = ft_malloc(sizeof(char) * (ft_strlen(s) + 1));
-	// if (!d)
-	// {
-	// 	return (0);
-	// }
 	while (s[i])
 	{
 		d[i] = s[i];
@@ -52,8 +50,6 @@ char	*ft_strndup(const char *s, size_t n)
 	if (!s)
 		return (NULL);
 	dup = ft_malloc(n + 1);
-	// if (!dup)
-	// 	return (NULL);
 	i = 0;
 	while (i < n && s[i])
 	{
