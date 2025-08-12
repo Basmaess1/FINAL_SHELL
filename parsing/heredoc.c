@@ -66,9 +66,8 @@ int	single_heredoc(t_redir *red)
 			write(fd, "\n", 1);
 		}
 		close(fd);
-		// free
 		ft_free_all();
-		exit(0);//success
+		exit(0);
 	}
 	wait(&status);
 	signal(SIGINT, sig_handler);

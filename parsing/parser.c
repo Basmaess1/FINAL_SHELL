@@ -45,7 +45,7 @@ t_token	*handle_redirection(t_command *cmd, t_token *tokens)
 		add_redirection(&cmd->in_redir, redir_type, tokens->value);
 	else
 		add_redirection(&cmd->out_redir, redir_type, tokens->value);
-	// free(remove);
+	free(remove);
 	remove = NULL;
 	return (tokens->next);
 }
@@ -58,8 +58,6 @@ void	add_command_to_list(t_command **head, t_command **curr, t_command *cmd)
 		(*curr)->next = cmd;
 	*curr = cmd;
 }
-
-
 t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 {
 	int		argc;
@@ -91,7 +89,6 @@ t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 	return (tokens);
 }
 
-
 t_command	*parse_tokens(t_token *tokens, int exit_status)
 {
 	t_command	*head;
@@ -102,7 +99,6 @@ t_command	*parse_tokens(t_token *tokens, int exit_status)
 	curr = NULL;
 	while (tokens && tokens->type != TK_END)
 	{
-		// printf("kxssksamaknaskaskask");
 		cmd = init_command();
 		if (!cmd)
 			return (NULL);

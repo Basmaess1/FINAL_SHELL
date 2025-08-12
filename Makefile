@@ -1,6 +1,5 @@
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror -g
-INCLUDES    = -I.
 LIBS        = -lreadline -ltinfo
 
 NAME        = minishell 
@@ -15,10 +14,10 @@ OBJS        = $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(INCLUDES) $(OBJS) -o $(NAME) $(LIBS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS)
 
 %.o: %.c minishell.h
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 run:
 	@make re
