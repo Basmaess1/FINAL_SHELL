@@ -106,7 +106,6 @@ int pipe_time(t_command *liste, t_env_struct *env_struct)
 	current = liste;
 	prev_fd = -1;
 	status = 0;
-	
 	while (current)
 	{
 		if (current->next)

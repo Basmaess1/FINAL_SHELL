@@ -12,43 +12,46 @@
 
 #include "execution.h"
 
-void	ft_export(t_command *liste, t_env_struct *env_struct)
+int	ft_export(t_command *liste, t_env_struct *env_struct)
 {
-	t_env *tmp;
+	t_env	*tmp;
+	int		exit_status;
 
+	exit_status = 0;
 	if (liste->args_nbr > 1)
-		ft_export1(liste, env_struct);
+		exit_status = ft_export1(liste, env_struct);
 	else
 	{
 		tmp = env_struct->env;
-    	while(tmp)
-    	{
-			if(tmp->value)
-        		printf("declare -x %s=\"%s\"\n", tmp->var, tmp->value);
+		while (tmp)
+		{
+			if (tmp->value)
+				printf("declare -x %s=\"%s\"\n", tmp->var, tmp->value);
 			else
 				printf("declare -x %s\n", tmp->var);
-        	tmp = tmp->next;
-    	}
+			tmp = tmp->next;
+		}
 	}
+	return (exit_status);
 }
 
-char *extract_var_name(char *arg)
+char	*extract_var_name(char *arg)
 {
-	int i = 0;
-	int j = 0;
+	int	i;
+	int	j;
+
+	i = 0;
+	j = 0;
 	while (arg[i] && arg[i] != '=')
 		i++;
 	char *name = ft_malloc(i + 1);
-	// if (!name)
-	// 	return NULL;
-	// printf("size = %d\narg = %s\n")
-	while(j < i)
+	while (j < i)
 	{
 		name[j] = arg[j];
 		j++;
 	}
 	name[j] = '\0';
-	return name;
+	return (name);
 }
 
 char	*ft_strrchr(const char *s, int c)
@@ -67,9 +70,11 @@ char	*ft_strrchr(const char *s, int c)
 	return (NULL);
 }
 
-char *extract_var_value(char *arg)
+char	*extract_var_value(char *arg)
 {
-	char *equal = strchr(arg, '=');
+	char	*equal;
+
+	equal = strchr(arg, '=');
 	if (!equal)
 		return NULL;
 	return (strdup(equal + 1));
