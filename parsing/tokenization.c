@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:20:42 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 09:51:19 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 20:43:47 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ t_token *tokenize(const char *input)
 	}
 	if (token_status(-1) == 2)
 	{
-		free_tokens(head);
+		// free_tokens(head);
 		return (NULL);
 	}
 	add_token(&last, NULL, TK_END);

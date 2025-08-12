@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/12 10:42:53 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 20:50:40 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,9 +93,6 @@ void			print_commands(t_command *cmd);
 void			print_redirs(t_redir *redir);
 /*syntax_errors*/
 int				check_syntax(t_token *token);
-/*print_errors*/
-void			put_error(const char *msg);
-int				syntax_error(const char *msg, const char *token);
 /*libft*/
 char			*ft_strdup(const char *s);
 size_t			ft_strlen(const char *s);
@@ -104,9 +101,6 @@ int				ft_strcmp(const char *s1, const char *s2);
 void			ft_putstr_fd(char *s, int fd);
 /*ft_strjoin*/
 char			*ft_strjoin(char const *s1, char const *s2);
-/*free*/
-void			free_commands(t_command *cmd);
-void			free_tokens(t_token *tokens);
 /*removes_quotes*/
 void			*ft_memcpy(void *dest, const void *src, size_t n);
 char			*remove_quotes(const char *str);

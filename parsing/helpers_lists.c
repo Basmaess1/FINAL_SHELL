@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:42:24 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/12 10:05:22 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 20:47:23 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,6 @@ t_token	*add_token(t_token **last, char *value, t_token_type type)
 	t_token	*new;
 
 	new = ft_malloc(sizeof(t_token));
-	// if (!new)
-	// 	return (NULL);
 	new->value = value;
 	new->type = type;
 	new->quote_type = 0;

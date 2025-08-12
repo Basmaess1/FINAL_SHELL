@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/12 12:20:43 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 20:41:23 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,9 @@ char **copy_of_env(char **env)
 			j = 0;
 			while (j < i)
 			{
-				// free(s[j]);
                 s[j] = NULL;
 				j++;
 			}
-			// free(s);
             s = NULL;
 			return NULL;
 		}
@@ -62,8 +60,6 @@ t_env_struct *init_env_struct(char **env)
     t_env_struct *env_struct;
     
     env_struct = ft_malloc(sizeof(t_env_struct));
-    // if (!env_struct)
-    //     return (NULL);
     env_struct->env = env_to_liste(env);
     env_struct->envv = copy_of_env(env);
     return (env_struct);
@@ -98,29 +94,23 @@ int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
     // print_tokens(tokens);
     if (check_syntax(tokens))
     {
-        // free_tokens(tokens);
         tokens = NULL;
         return (token_status(2));
     }
     cmds = parse_tokens(tokens, exit_status);
     if (!cmds)
     {
-        // free_tokens(tokens);
         tokens = NULL;
         return (token_status(exit_status));
     }
     // print_commands(cmds);
     if (!handle_heredoc(cmds))
     {
-        // free_tokens(tokens);
-        // free_commands(cmds);
         tokens = NULL;
         cmds = NULL;
         return (exit_status);
     }
     exit_status = fct(cmds, env_struct);
-    // free_tokens(tokens);
-    // free_commands(cmds);
     tokens = NULL;
     cmds = NULL;
     return (exit_status);

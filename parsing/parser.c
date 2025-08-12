@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:20:33 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/12 11:50:04 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/12 20:43:33 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,7 @@ t_command	*init_command(void)
 	t_command	*cmd;
 
 	cmd = ft_malloc(sizeof(t_command));
-	// if (!cmd)
-	// 	return (NULL);
 	cmd->argv = ft_malloc(sizeof(char *) * 256);
-	// if (!cmd->argv)
-	// {
-	// 	free(cmd);
-	// 	return (NULL);
-	// }
 	cmd->in_redir = NULL;
 	cmd->out_redir = NULL;
 	cmd->next = NULL;
@@ -45,7 +38,6 @@ t_token	*handle_redirection(t_command *cmd, t_token *tokens)
 		add_redirection(&cmd->in_redir, redir_type, tokens->value);
 	else
 		add_redirection(&cmd->out_redir, redir_type, tokens->value);
-	free(remove);
 	remove = NULL;
 	return (tokens->next);
 }
