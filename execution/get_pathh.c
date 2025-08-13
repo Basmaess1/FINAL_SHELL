@@ -63,13 +63,13 @@ static char	*test_path_combination(char *dir, char *cmd)
 	if (!temp)
 		return (NULL);
 	join = ft_strjoin(temp, cmd);
-	free(temp);
+	temp = NULL;
 	if (!join)
 		return (NULL);
 	if (stat(join, &filestat) == 0 && !S_ISDIR(filestat.st_mode)
 		&& access(join, X_OK) == 0)
 		return (join);
-	free(join);
+	join = NULL;
 	return (NULL);
 }
 

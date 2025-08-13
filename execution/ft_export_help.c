@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:31:45 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 11:43:13 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/13 14:36:55 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static t_env	*find_or_create_env(char *var_name, t_env **env)
 
 	tmp = *env;
 	last = NULL;
-	while (tmp && strcmp(tmp->var, var_name) != 0)
+	while (tmp && ft_strcmp(tmp->var, var_name) != 0)
 	{
 		last = tmp;
 		tmp = tmp->next;
@@ -67,7 +67,7 @@ void	add_back(char *var_name, char *value, t_env **env)
 	if (value)
 	{
 		if (env_node->value)
-			free(env_node->value);
+			env_node->value= NULL;
 		env_node->value = ft_strdup(value);
 	}
 }
@@ -81,15 +81,15 @@ static int	process_export_arg(char *arg, t_env_struct *env_struct)
 	if (!is_valid_name(var_name))
 	{
 		printf("export: '%s': not a valid identifier\n", arg);
-		free(var_name);
+		var_name = NULL;
 		return (1);
 	}
 	var_value = extract_var_value(arg);
 	add_back(var_name, var_value, &env_struct->env);
 	if (var_value)
 		env_struct->envv = rebuild_envv(env_struct->env);
-	free(var_name);
-	free(var_value);
+	var_name = NULL;
+	var_value = NULL;
 	return (0);
 }
 

@@ -6,12 +6,27 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 11:39:24 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/13 14:33:57 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
+char	*ft_strchr(const char *s, int c)
+{
+	int	i;
+
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] == (char)c)
+			return ((char *)(&s[i]));
+		i++;
+	}
+	if (s[i] == c)
+		return ((char *)(&s[i]));
+	return (NULL);
+}
 char	*ft_getenv(char **env)
 {
 	int	i;
@@ -19,23 +34,12 @@ char	*ft_getenv(char **env)
 	i = 0;
 	while (env[i])
 	{
-		if (strcmp(env[i], "PATH"))
-			return (env[i]);
+		if (strncmp(env[i], "PATH=", 5) == 0)
+		{
+			return (ft_strchr(env[i], env[i][5]));
+		}
 		i++;
 	}
-	return (NULL);
-}
-
-char	**ft_free_split(char **res)
-{
-	int	i;
-
-	i = 0;
-	if (!res)
-		return (NULL);
-	while (res[i])
-		free (res[i++]);
-	free(res);
 	return (NULL);
 }
 
@@ -76,6 +80,7 @@ int	search_for(char *cmd)
 
 static int	handle_cmd_path_error(char *cmd_path, int flag, char *cmd_name)
 {
+	(void)flag;
 	if (!cmd_path && flag == 0)
 	{
 		printf("%s: command not found\n", cmd_name);
