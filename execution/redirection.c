@@ -102,45 +102,48 @@ int handle_input_redirection(t_command *cmd)
     return 0;
 }
 
-int handle_output_redirection(t_command *cmd)
+static int	open_redirect_file(t_redir *redir)
 {
-    t_redir *redir;
-    int fd;
-    
-    redir = cmd->out_redir;
-    fd = -1;
-    while (redir)
-    {
-        if (redir->type == TK_GREAT)
-        {
-            if (fd != -1)
-                close(fd);
-            fd = open(redir->filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-            if (fd == -1)
-            {
-                perror(redir->filename);
-                return -1;
-            }
-        }
-        else if (redir->type == TK_DGREAT)
-        {
-            if (fd != -1)
-                close(fd);
-            fd = open(redir->filename, O_WRONLY | O_CREAT | O_APPEND, 0644);
-            if (fd == -1)
-            {
-                perror(redir->filename);
-                return -1;
-            }
-        }
-        redir = redir->next;
-    }
-    if (fd != -1)
-    {
-        dup2(fd, STDOUT_FILENO);
-        close(fd);
-    }
-    return 0;
+	int	fd;
+	int	flags;
+
+	flags = O_WRONLY | O_CREAT;
+	if (redir->type == TK_GREAT)
+		flags |= O_TRUNC;
+	else if (redir->type == TK_DGREAT)
+		flags |= O_APPEND;
+	else
+		return (-1);
+	fd = open(redir->filename, flags, 0644);
+	if (fd == -1)
+		perror(redir->filename);
+	return (fd);
+}
+
+int	handle_output_redirection(t_command *cmd)
+{
+	t_redir	*redir;
+	int		fd;
+	int		new_fd;
+
+	redir = cmd->out_redir;
+	fd = -1;
+	while (redir)
+	{
+		new_fd = open_redirect_file(redir);
+		if (new_fd == -1)
+			return (-1);
+		if (fd != -1)
+			close(fd);
+		fd = new_fd;
+		redir = redir->next;
+	}
+	if (fd != -1)
+	{
+		dup2(fd, STDOUT_FILENO);
+		close(fd);
+	}
+	return (0);
 }
 
 int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)

@@ -36,38 +36,36 @@ int ft_strlen1(const char *s, int flag)
 	return (size);
 }
 
-char *ft_strdup1(const char *s, int flag)
+static void	copy_string_part(char *dest, const char *src, int flag)
 {
-	char *str;
-	int i;
-	int start;
+	int	i;
+	int	start;
 
 	i = 0;
 	start = 0;
-	str = (char *)ft_malloc(sizeof(char) * (ft_strlen1(s, flag) + 1));
-	// if (!str)
-	// 	return (NULL);
-	if (flag == 0)
+	if (flag == 1)
 	{
-		while (s[i] && s[i] != '=')
-		{
-			str[i] = s[i];
-			i++;
-		}
+		while (src[start] && src[start] != '=')
+			start++;
+		if (src[start] == '=')
+			start++;
 	}
-	else
+	while (src[start] && (flag == 1 || src[start] != '='))
 	{
-		while(s[start] && s[start] != '=')
-			start++;
-		if (s[start] == '=')
-			start++;
-		while (s[start])
-		{
-			str[i] = s[start];
-			i++;
-			start++;
-		}
+		dest[i] = src[start];
+		i++;
+		start++;
 	}
-	str[i] = '\0';
+	dest[i] = '\0';
+}
+
+char	*ft_strdup1(const char *s, int flag)
+{
+	char	*str;
+
+	str = ft_malloc(sizeof(char) * (ft_strlen1(s, flag) + 1));
+	if (!str)
+		return (NULL);
+	copy_string_part(str, s, flag);
 	return (str);
 }

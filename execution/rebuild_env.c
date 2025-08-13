@@ -1,43 +1,54 @@
 #include "execution.h"
 
-char **rebuild_envv(t_env *env)
+static int	count_env_nodes(t_env *env)
 {
-	int count = 0;
-	t_env *tmp = env;
-	while (tmp)
+	int	count;
+
+	count = 0;
+	while (env)
 	{
 		count++;
-		tmp = tmp->next;
+		env = env->next;
 	}
-	char **envv = ft_malloc(sizeof(char *) * (count + 1));
-	// if (!envv)
-	// 	return NULL;
-	int i = 0;
-	tmp = env;
-	while (tmp)
+	return (count);
+}
+
+static char	*create_env_line(t_env *env_node)
+{
+	int		len;
+	char	*line;
+
+	len = ft_strlen(env_node->var) + 2;
+	if (env_node->value)
+		len += ft_strlen(env_node->value);
+	line = ft_malloc(len);
+	if (!line)
+		return (NULL);
+	ft_strcpy(line, env_node->var);
+	ft_strcat(line, "=");
+	if (env_node->value)
+		ft_strcat(line, env_node->value);
+	return (line);
+}
+
+char	**rebuild_envv(t_env *env)
+{
+	char	**envv;
+	char	*line;
+	int		i;
+
+	envv = ft_malloc(sizeof(char *) * (count_env_nodes(env) + 1));
+	if (!envv)
+		return (NULL);
+	i = 0;
+	while (env)
 	{
-		int len = strlen(tmp->var) + strlen(tmp->value) + 2;
-		char *line = ft_malloc(len);
+		line = create_env_line(env);
 		if (!line)
-		{
-			int j=0;
-			while(j < i)
-			{
-				// free(envv[j]);
-				envv[j] = NULL;
-				j++;
-			}
-			// free(envv);
-			envv = NULL;
-			return NULL;
-		}
-		strcpy(line, tmp->var);
-		strcat(line, "=");
-		if (tmp->value)
-			strcat(line, tmp->value);
+			return (NULL);
 		envv[i++] = line;
-		tmp = tmp->next;
+		env = env->next;
 	}
 	envv[i] = NULL;
-	return envv;
+	return (envv);
 }

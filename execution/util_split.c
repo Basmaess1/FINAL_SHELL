@@ -37,14 +37,6 @@ static int	lenword(const char *s, char c)
 	return (i);
 }
 
-// static char	**ft_free_split(char **res, int j)
-// {
-// 	while (j > 0)
-// 		free (res[--j]);
-// 	free(res);
-// 	return (NULL);
-// }
-
 int	skip_space(char *s, char c, int i)
 {
 	while (s[i] == c)
@@ -64,15 +56,11 @@ char	**ft_split(const char *s, char c)
 	if (!s)
 		return (NULL);
 	res = (char **)ft_malloc(sizeof(char *) * (ft_countwords((char *)s, c) + 1));
-	// if (!res)
-	// 	return (NULL);
 	while (j < ft_countwords((char *)s, c))
 	{
 		k = 0;
 		i = skip_space((char *)s, c, i);
 		res[j] = (char *)ft_malloc(lenword(s + i, c) + 1);
-		// if (!(res[j]))
-		// 	return (ft_free_split (res, j));
 		while (s[i] && s[i] != c)
 			res[j][k++] = s[i++];
 		res[j++][k] = '\0';

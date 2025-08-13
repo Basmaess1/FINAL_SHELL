@@ -31,70 +31,76 @@ int is_valid_name(char *args)
 	return (1);
 }
 
-void add_back(char *var_name, char *value, t_env **env)
+static t_env	*find_or_create_env(char *var_name, t_env **env)
 {
 	t_env	*tmp;
-	t_env	*new_env;
 	t_env	*last;
+	t_env	*new_env;
 
 	tmp = *env;
 	last = NULL;
-	while (tmp)
+	while (tmp && strcmp(tmp->var, var_name) != 0)
 	{
-		if (strcmp(tmp->var, var_name) == 0)
-		{
-			if (value)
-			{
-				if (tmp->value)
-					tmp->value = NULL;
-				tmp->value = ft_strdup(value);
-			}
-			return ;
-		}
 		last = tmp;
 		tmp = tmp->next;
 	}
+	if (tmp)
+		return (tmp);
 	new_env = ft_malloc(sizeof(t_env));
 	new_env->var = ft_strdup(var_name);
-	if (value)
-		new_env->value = ft_strdup(value);
-	else
-		new_env->value = NULL;
+	new_env->value = NULL;
 	new_env->next = NULL;
-	if (*env == NULL)
+	if (!*env)
 		*env = new_env;
 	else
 		last->next = new_env;
+	return (new_env);
+}
+
+void	add_back(char *var_name, char *value, t_env **env)
+{
+	t_env	*env_node;
+
+	env_node = find_or_create_env(var_name, env);
+	if (value)
+	{
+		if (env_node->value)
+			free(env_node->value);
+		env_node->value = ft_strdup(value);
+	}
+}
+
+static int	process_export_arg(char *arg, t_env_struct *env_struct)
+{
+	char	*var_name;
+	char	*var_value;
+
+	var_name = extract_var_name(arg);
+	if (!is_valid_name(var_name))
+	{
+		printf("export: '%s': not a valid identifier\n", arg);
+		free(var_name);
+		return (1);
+	}
+	var_value = extract_var_value(arg);
+	add_back(var_name, var_value, &env_struct->env);
+	if (var_value)
+		env_struct->envv = rebuild_envv(env_struct->env);
+	free(var_name);
+	free(var_value);
+	return (0);
 }
 
 int	ft_export1(t_command *liste, t_env_struct *env_struct)
 {
-	int i = 1;
-	char *var_name;
-	char *var_value;
+	int	i;
 
-	while(liste->argv[i])
+	i = 1;
+	while (liste->argv[i])
 	{
-		var_name = extract_var_name(liste->argv[i]);
-		if (is_valid_name(var_name))
-		{
-			var_value = extract_var_value(liste->argv[i]);
-			add_back(var_name, var_value, &env_struct->env);
-			if(var_value)
-			{
-				env_struct->envv = rebuild_envv(env_struct->env);
-			}
-			if (var_value)
-				var_value = NULL;
-		}
-		else
-		{
-			printf("export: '%s': not a valid identifier\n", liste->argv[i]);
+		if (process_export_arg(liste->argv[i], env_struct))
 			return (1);
-		}
 		i++;
 	}
-	if (var_name)
-		var_name = NULL;
 	return (0);
 }

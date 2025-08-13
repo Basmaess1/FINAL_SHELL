@@ -12,37 +12,41 @@
 
 #include "execution.h"
 
-void	ft_setenv(char *cwd, t_env_struct *env_struct)
+static t_env	*find_env_var(t_env *env, char *var_name)
 {
-	t_env	*env;
-	char	*old_path;
-
-	env = env_struct->env;
-	old_path = NULL;
 	while (env)
 	{
-		if (ft_strcmp(env->var, "PWD") == 0)
-		{
-			old_path = ft_strdup(env->value);
-			env->value = NULL;
-			env->value = ft_strdup(cwd);
-			break ;
-		}
+		if (ft_strcmp(env->var, var_name) == 0)
+			return (env);
 		env = env->next;
 	}
+	return (NULL);
+}
+
+static void	update_env_value(t_env *env_node, char *new_value)
+{
+	if (env_node->value)
+		free(env_node->value);
+	env_node->value = ft_strdup(new_value);
+}
+
+void	ft_setenv(char *cwd, t_env_struct *env_struct)
+{
+	t_env	*pwd_node;
+	t_env	*oldpwd_node;
+	char	*old_path;
+
+	pwd_node = find_env_var(env_struct->env, "PWD");
+	if (!pwd_node)
+		return ;
+	old_path = ft_strdup(pwd_node->value);
+	update_env_value(pwd_node, cwd);
 	if (old_path)
 	{
-		env = env_struct->env;
-		while (env)
-		{
-			if (ft_strcmp(env->var, "OLDPWD") == 0)
-			{
-				env->value = NULL;
-				env->value = old_path;
-				break ;
-			}
-			env = env->next;
-		}
+		oldpwd_node = find_env_var(env_struct->env, "OLDPWD");
+		if (oldpwd_node)
+			update_env_value(oldpwd_node, old_path);
+		free(old_path);
 	}
 }
 
