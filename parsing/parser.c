@@ -29,6 +29,7 @@ t_token	*handle_redirection(t_command *cmd, t_token *tokens)
 	t_token_type	redir_type;
 	char			*remove;
 
+	(void)remove;
 	redir_type = tokens->type;
 	tokens = tokens->next;
 	if (!tokens || tokens->type != TK_WORD)

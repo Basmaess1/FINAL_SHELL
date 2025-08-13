@@ -119,25 +119,57 @@ static void	manage_pipes(int *prev_fd, int *fd, int has_next)
 	}
 }
 
+// int	pipe_time(t_command *liste, t_env_struct *env_struct)
+// {
+// 	t_command	*current;
+// 	int			prev_fd;
+// 	int			fd[2];
+// 	int			status;
+
+// 	current = liste;
+// 	prev_fd = -1;
+// 	while (current)
+// 	{
+// 		if (current->next && pipe(fd) == -1)
+// 			return (perror("pipe"), 1);
+// 		if (fork_and_execute(current, env_struct, prev_fd, fd) == -1)
+// 			return (1);
+// 		manage_pipes(&prev_fd, fd, current->next != NULL);
+// 		current = current->next;
+// 	}
+// 	while (wait(&status) > 0)
+// 		;
+// 	return (handle_wait_status(status));
+// }
+
+
 int	pipe_time(t_command *liste, t_env_struct *env_struct)
 {
 	t_command	*current;
 	int			prev_fd;
 	int			fd[2];
 	int			status;
+	pid_t		last_pid;
+	pid_t		pid;
 
 	current = liste;
 	prev_fd = -1;
+	last_pid = -1;
+	
 	while (current)
 	{
 		if (current->next && pipe(fd) == -1)
 			return (perror("pipe"), 1);
-		if (fork_and_execute(current, env_struct, prev_fd, fd) == -1)
+		pid = fork_and_execute(current, env_struct, prev_fd, fd);
+		if (pid == -1)
 			return (1);
+		last_pid = pid;
+		
 		manage_pipes(&prev_fd, fd, current->next != NULL);
 		current = current->next;
 	}
-	while (wait(&status) > 0)
+	waitpid(last_pid, &status, 0);
+	while (waitpid(-1, NULL, WNOHANG) > 0)
 		;
 	return (handle_wait_status(status));
 }
