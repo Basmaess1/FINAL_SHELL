@@ -48,15 +48,13 @@ static void	execute_command(t_command *cmd, t_env_struct *env_struct)
 		ft_free_all();
 		exit(127);
 	}
-	if (execve(cmd_path, cmd->argv, env_struct->envv) == -1)
-	{
-		perror("execve");
-		ft_free_all();
-		if (errno == EACCES)
-			exit(126);
-		else
-			exit(127);
-	}
+	execve(cmd_path, cmd->argv, env_struct->envv);
+	perror(cmd_path);
+	ft_free_all();
+	if (errno == EACCES)
+		exit(126);
+	else
+		exit(127);
 }
 
 static void	child_process(t_command *cmd, t_env_struct *env_struct,

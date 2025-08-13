@@ -6,12 +6,12 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/12 20:41:23 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/13 15:55:45 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-static int g_status;
+int g_status = 0;
 
 void sig_handler(int sig)
 {
@@ -22,7 +22,6 @@ void sig_handler(int sig)
 	rl_redisplay();
 	g_status = 130;
 }
-
 
 char **copy_of_env(char **env)
 {
@@ -110,6 +109,9 @@ int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
         cmds = NULL;
         return (exit_status);
     }
+    if (!cmds->argv || !cmds->argv[0])
+        return (exit_status);
+    // print_commands(cmds);
     exit_status = fct(cmds, env_struct);
     tokens = NULL;
     cmds = NULL;

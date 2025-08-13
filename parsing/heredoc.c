@@ -6,11 +6,27 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:20:13 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/11 23:59:16 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/13 16:33:43 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
+
+int	*static_fd()
+{
+	static int	fd;
+
+	return (&fd);
+}
+
+void	signal_heredoc(int sig)
+{
+	(void)sig;
+	write(2, "\n", 1);
+	close(*static_fd());
+	ft_free_all();
+	exit(130);
+}
 
 int	ft_isalnum(int c)
 {
@@ -49,14 +65,15 @@ int	single_heredoc(t_redir *red)
 	int 	status;
 
 	int (fd), (pid);
+	status = 0;
 	filename = random_fct();
 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
-	pid = fork();
+	*static_fd() = fd;
 	signal(SIGINT, SIG_IGN);
+	pid = fork();
 	if (pid == 0)
 	{
-		signal(SIGINT, sig_handler); // saybi handler d heredoc dyalk 
-		// kat exiti b 130 w kat ft_free_all() f wst mno
+		signal(SIGINT, signal_heredoc);
 		while (1)
 		{
 			str = readline("heredoc<<  ");
@@ -69,18 +86,18 @@ int	single_heredoc(t_redir *red)
 		ft_free_all();
 		exit(0);
 	}
-	wait(&status);
-	signal(SIGINT, sig_handler);
-	if (WIFSIGNALED(status))
-    {
-        if (WTERMSIG(status) == SIGINT)
-        {
-            write(2, "\n", 1);
+	wait(&status);//just one child
+	if (WIFSIGNALED(status))//ctrc 130
+	{
+		if (WTERMSIG(status) == SIGINT)
 			return (130);
-        }
-    }
-	close(fd);
-	red->filename = ft_strdup(filename);
+	}
+	else if (WIFEXITED(status))//normal 0
+	{
+		close(fd);
+		red->filename = ft_strdup(filename);
+		return (WEXITSTATUS(status));//0
+	}
 	return (0);
 }
 
@@ -97,10 +114,8 @@ int	handle_heredoc(t_command *cmd)
 		{
 			if (red->type == TK_HEREDOC)
 			{
-				if (single_heredoc(red) != 0)
-				{
-					return (0);//error
-				}
+				if (single_heredoc(red) == 130)
+					return (0);
 			}
 			red = red->next;
 		}

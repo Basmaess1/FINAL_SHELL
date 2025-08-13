@@ -81,7 +81,7 @@ int handle_input_redirection(t_command *cmd)
 	redir = cmd->in_redir;
 	while (redir)
 	{
-		if (redir->type == TK_LESS)
+		if (redir->type == TK_LESS || redir->type == TK_HEREDOC)
 		{
 			if (fd != -1)
 				close(fd);
@@ -91,6 +91,8 @@ int handle_input_redirection(t_command *cmd)
 				perror(redir->filename);
 				return -1;
 			}
+			if (redir->type == TK_HEREDOC)
+				unlink(redir->filename);
 		}
 		redir = redir->next;
 	}
@@ -148,7 +150,6 @@ int	handle_output_redirection(t_command *cmd)
 
 int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 {
-
 	int fd[2];
 
 	fd[0] = dup(STDOUT_FILENO);
@@ -165,5 +166,7 @@ int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 		ft_execute_command(cmd, env_struct);
 	dup2(fd[0], STDOUT_FILENO);
 	dup2(fd[1], STDIN_FILENO);
+	close(fd[0]);
+	close(fd[1]);
 	return (0);
 }

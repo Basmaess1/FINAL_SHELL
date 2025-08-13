@@ -18,5 +18,7 @@
 # include "parsing/parsing.h"
 # include "execution/execution.h"
 
+extern int g_status;
+
 void sig_handler(int sig);
 #endif

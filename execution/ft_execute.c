@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_execute.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 14:33:57 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/13 15:06:38 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,11 +148,11 @@ int	ft_execute_command(t_command *liste, t_env_struct *env_struct)
 		execute_child_process(cmd_path, liste->argv, env_struct->envv);
 	else if (pid > 0)
 	{
-		return (free(cmd_path), wait_for_child(pid));
+		return (cmd_path = NULL, wait_for_child(pid));
 	}
 	else
 	{
-		free(cmd_path);
+		cmd_path = NULL;
 		perror("fork");
 		return (1);
 	}
