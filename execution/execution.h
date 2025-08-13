@@ -71,7 +71,7 @@ int		has_redirections(t_command *cmd);
 int		handle_output_redirection(t_command *cmd);
 int		handle_input_redirection(t_command *cmd);
 
-void	cd(t_command *liste, t_env_struct *env_struct);
+int	cd(t_command *liste, t_env_struct *env_struct);
 void	get_path(t_env_struct *env_struct);
 char	**rebuild_envv(t_env *env);
 int		ft_export1(t_command *liste, t_env_struct *env_struct);

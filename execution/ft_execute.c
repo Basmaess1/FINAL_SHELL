@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_execute.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 15:06:38 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/14 00:05:46 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ static int	handle_cmd_path_error(char *cmd_path, int flag, char *cmd_name)
 		return (127);
 	}
 	else if (!cmd_path)
-		return (126);
+		return (127);
 	return (0);
 }
 

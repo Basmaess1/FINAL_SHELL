@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 11:40:17 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/13 21:15:00 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ long long	ft_atoi(char *str, int *flag)
 		signe = -1;
 	while (str[i] >= '0' && str[i] <= '9')
 	{
+		if(str[i] < '0' || str[i] > '9')
+			return (*flag = 0, 1);
 		digit = str[i] - '0';
 		if (check_overflow(nbr, digit, signe))
 			return (*flag = 1, 0);
@@ -51,7 +53,9 @@ static void	exit_error(char *arg, int code)
 	write(2, "minishell: exit: ", 17);
 	write(2, arg, ft_strlen(arg));
 	if (code == 2)
+	{
 		write(2, ": numeric argument required\n", 28);
+	}
 	else
 		write(2, "too many arguments\n", 19);
 	if (code == 2)

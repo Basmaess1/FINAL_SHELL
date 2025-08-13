@@ -19,8 +19,9 @@ static void	handle_stat_error(char *cmd, int *flag)
 		printf("%s: No such file or directory\n", cmd);
 	else if (errno == ENOTDIR)
 		printf("%s: Not a directory\n", cmd);
-	else
-		perror("stat");
+	else if (errno == EACCES)
+        printf("%s: Permission denied\n", cmd);
+	perror("stat");
 }
 
 static int	is_directory_error(char *cmd, struct stat *filestat, int *flag)

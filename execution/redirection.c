@@ -158,7 +158,9 @@ int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 		return(1);
 	if (handle_output_redirection(cmd) == -1)
 		return(1);
-	if (is_builtin(cmd->argv[0]))
+	if (!cmd->argv || !cmd->argv[0])
+		;
+	else if (is_builtin(cmd->argv[0]))
 	{
 		execute_builtin(cmd, env_struct);
 	}
