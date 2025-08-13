@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   execution.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/12 23:26:26 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/12 23:26:26 by nbenhssi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef EXECUTION_H
 #define EXECUTION_H
 
@@ -24,26 +36,26 @@ typedef struct s_env_struct{
 typedef struct s_command t_command;
 
 /*lists*/
-void create_node(t_env **l, char *str);
-t_env *env_to_liste(char **env);
-void replace_last_node(t_env *l);
+void	create_node(t_env **l, char *str);
+t_env	*env_to_liste(char **env);
+void	replace_last_node(t_env *l);
 /*util_split*/
 char	**ft_split(const char *s, char c);
 /*utils*/
-int ft_strlen1(const char *s, int flag);
-char *ft_strdup1(const char *s, int flag);
+int		ft_strlen1(const char *s, int flag);
+char	*ft_strdup1(const char *s, int flag);
 /*pipe*/
-int	pipe_time(t_command *liste, t_env_struct *t);
+int		pipe_time(t_command *liste, t_env_struct *t);
 /*ft_echo*/
-int check_n(t_command *liste, int *flag);
-void    ft_echo(t_command *liste);
+int		check_n(t_command *liste, int *flag);
+void	ft_echo(t_command *liste);
 /*ft_exit*/
 void	exit_fct(t_command *liste);
 /*ft_export*/
-int	ft_export(t_command *liste, t_env_struct *env_struct);
+int		ft_export(t_command *liste, t_env_struct *env_struct);
 int		is_valid_name(char *args);
-char    **rebuild_envv(t_env *env);
-void    free_envv(char **envv);
+char	**rebuild_envv(t_env *env);
+void	free_envv(char **envv);
 /*ft_unset*/
 void	ft_unset(t_command *liste, t_env_struct *t);
 /*ex*/
@@ -52,20 +64,22 @@ int		is_builtin(char *cmd);
 int		execute_builtin(t_command *liste, t_env_struct *env_struct);
 /*execute*/
 char	*ft_strcat(char *dest, char *src);
-int    	ft_execute_command(t_command *liste, t_env_struct *env);
+int		ft_execute_command(t_command *liste, t_env_struct *env);
 /*redirection*/
 int		execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct);
 int		has_redirections(t_command *cmd);
-int 	handle_output_redirection(t_command *cmd);
-int 	handle_input_redirection(t_command *cmd);
+int		handle_output_redirection(t_command *cmd);
+int		handle_input_redirection(t_command *cmd);
 
-void cd(t_command *liste, t_env_struct *env_struct);
-void get_path(t_env_struct *env_struct);
-char **rebuild_envv(t_env *env);
-int	ft_export1(t_command *liste, t_env_struct *env_struct);
-char *extract_var_name(char *arg);
-char *extract_var_value(char *arg);
-
-
+void	cd(t_command *liste, t_env_struct *env_struct);
+void	get_path(t_env_struct *env_struct);
+char	**rebuild_envv(t_env *env);
+int		ft_export1(t_command *liste, t_env_struct *env_struct);
+char	*extract_var_name(char *arg);
+char	*extract_var_value(char *arg);
 char	*get_pathh(t_command *liste,char **env, int *flag);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
+int	search_for(char *cmd);
+char	*ft_getenv(char **env);
+
 #endif

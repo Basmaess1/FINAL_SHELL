@@ -73,12 +73,10 @@ static char	*search_in_path(char **path_dirs, char *cmd)
 		result = test_path_combination(path_dirs[i], cmd);
 		if (result)
 		{
-			free_split(path_dirs);
 			return (result);
 		}
 		i++;
 	}
-	free_split(path_dirs);
 	return (NULL);
 }
 

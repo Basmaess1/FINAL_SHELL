@@ -24,8 +24,8 @@ static char	*create_env_line(t_env *env_node)
 	line = ft_malloc(len);
 	if (!line)
 		return (NULL);
-	ft_strcpy(line, env_node->var);
-	ft_strcat(line, "=");
+	strcpy(line, env_node->var);
+	strcat(line, "=");
 	if (env_node->value)
 		ft_strcat(line, env_node->value);
 	return (line);

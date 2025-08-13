@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_execute.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        #+#  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-08-12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025-08-12 00:27:25 by nbenhssi         ###   ########.fr       */
+/*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/13 11:28:34 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,4 +153,5 @@ int	ft_execute_command(t_command *liste, t_env_struct *env_struct)
 		perror("fork");
 		return (1);
 	}
+	return (0);
 }
