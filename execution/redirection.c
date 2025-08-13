@@ -2,104 +2,104 @@
 
 t_redir *create_redirection(t_token_type type, char *file)
 {
-    t_redir *redir;
+	t_redir *redir;
 
-    redir = malloc(sizeof(t_redir));
-    if (!redir)
-        return NULL;
-    redir->type = type;
-    redir->filename = strdup(file);
-    if (!redir->filename)
-    {
-        free(redir);
-        return NULL;
-    }
-    redir->next = NULL;
-    return redir;
+	redir = malloc(sizeof(t_redir));
+	if (!redir)
+		return NULL;
+	redir->type = type;
+	redir->filename = strdup(file);
+	if (!redir->filename)
+	{
+		free(redir);
+		return NULL;
+	}
+	redir->next = NULL;
+	return redir;
 }
 
 void add_input_redirection(t_command *cmd, t_redir *redir)
 {
-    if (!cmd || !redir)
-        return;
-    
-    if (!cmd->in_redir)
-    {
-        cmd->in_redir = redir;
-    }
-    else
-    {
-        t_redir *current = cmd->in_redir;
-        while (current->next)
-            current = current->next;
-        current->next = redir;
-    }
+	if (!cmd || !redir)
+		return;
+	
+	if (!cmd->in_redir)
+	{
+		cmd->in_redir = redir;
+	}
+	else
+	{
+		t_redir *current = cmd->in_redir;
+		while (current->next)
+			current = current->next;
+		current->next = redir;
+	}
 }
 
 void add_output_redirection(t_command *cmd, t_redir *redir)
 {
-    if (!cmd || !redir)
-        return;
-    if (!cmd->out_redir)
-    {
-        cmd->out_redir = redir;
-    }
-    else
-    {
-        t_redir *current = cmd->out_redir;
-        while (current->next)
-            current = current->next;
-        current->next = redir;
-    }
+	if (!cmd || !redir)
+		return;
+	if (!cmd->out_redir)
+	{
+		cmd->out_redir = redir;
+	}
+	else
+	{
+		t_redir *current = cmd->out_redir;
+		while (current->next)
+			current = current->next;
+		current->next = redir;
+	}
 }
 
 void free_redirections(t_redir *redir)
 {
-    t_redir *current = redir;
-    t_redir *next;
-    
-    while (current)
-    {
-        next = current->next;
-        free(current->filename);
-        free(current);
-        current = next;
-    }
+	t_redir *current = redir;
+	t_redir *next;
+	
+	while (current)
+	{
+		next = current->next;
+		free(current->filename);
+		free(current);
+		current = next;
+	}
 }
 
 int has_redirections(t_command *cmd)
 {
-    return (cmd && (cmd->in_redir != NULL || cmd->out_redir != NULL));
+	return (cmd && (cmd->in_redir != NULL || cmd->out_redir != NULL));
 }
 
 int handle_input_redirection(t_command *cmd)
 {
-    t_redir *redir;
-    int fd;
+	t_redir *redir;
+	int fd;
 
-    fd = -1;
-    redir = cmd->in_redir;
-    while (redir)
-    {
-        if (redir->type == TK_LESS)
-        {
-            if (fd != -1)
-                close(fd);
-            fd = open(redir->filename, O_RDONLY);
-            if (fd == -1)
-            {
-                perror(redir->filename);
-                return -1;
-            }
-        }
-        redir = redir->next;
-    }
-    if (fd != -1)
-    {
-        dup2(fd, STDIN_FILENO);
-        close(fd);
-    }
-    return 0;
+	fd = -1;
+	redir = cmd->in_redir;
+	while (redir)
+	{
+		if (redir->type == TK_LESS)
+		{
+			if (fd != -1)
+				close(fd);
+			fd = open(redir->filename, O_RDONLY);
+			if (fd == -1)
+			{
+				perror(redir->filename);
+				return -1;
+			}
+		}
+		redir = redir->next;
+	}
+	if (fd != -1)
+	{
+		dup2(fd, STDIN_FILENO);
+		close(fd);
+	}
+	return 0;
 }
 
 static int	open_redirect_file(t_redir *redir)
@@ -149,21 +149,21 @@ int	handle_output_redirection(t_command *cmd)
 int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 {
 
-    int fd[2];
+	int fd[2];
 
-    fd[0] = dup(STDOUT_FILENO);
-    fd[1] = dup(STDIN_FILENO);
-    if (handle_input_redirection(cmd) == -1)
-        return(1);
-    if (handle_output_redirection(cmd) == -1)
-        return(1);
-    if (is_builtin(cmd->argv[0]))
-    {
-        execute_builtin(cmd, env_struct);
-    }
-    else
-        ft_execute_command(cmd, env_struct);
-    dup2(fd[0], STDOUT_FILENO);
-    dup2(fd[1], STDIN_FILENO);
-    return (0);
+	fd[0] = dup(STDOUT_FILENO);
+	fd[1] = dup(STDIN_FILENO);
+	if (handle_input_redirection(cmd) == -1)
+		return(1);
+	if (handle_output_redirection(cmd) == -1)
+		return(1);
+	if (is_builtin(cmd->argv[0]))
+	{
+		execute_builtin(cmd, env_struct);
+	}
+	else
+		ft_execute_command(cmd, env_struct);
+	dup2(fd[0], STDOUT_FILENO);
+	dup2(fd[1], STDIN_FILENO);
+	return (0);
 }

@@ -3,29 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:39:18 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/11 23:21:28 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/13 11:54:18 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-int ft_strlen1(const char *s, int flag)
+int	ft_strlen1(const char *s, int flag)
 {
-	int j;
-	int size;
+	int	j;
+	int	size;
 
 	j = 0;
 	size = 0;
-	while(s[j] && s[j] != '=')
+	while (s[j] && s[j] != '=')
 		j++;
 	if (flag == 1)
 	{
 		if (s[j] == '=')
 			j++;
-		while(s[j])
+		while (s[j])
 		{
 			size++;
 			j++;

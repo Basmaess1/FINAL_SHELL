@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 11:28:34 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/13 11:39:24 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ char	*ft_getenv(char **env)
 	int	i;
 
 	i = 0;
-	while(env[i])
+	while (env[i])
 	{
 		if (strcmp(env[i], "PATH"))
 			return (env[i]);
@@ -25,7 +25,6 @@ char	*ft_getenv(char **env)
 	}
 	return (NULL);
 }
-
 
 char	**ft_free_split(char **res)
 {
@@ -56,14 +55,14 @@ char	*ft_strcat(char *dest, char *src)
 		j++;
 	}
 	dest[i] = '\0';
-	return dest;
+	return (dest);
 }
 
 int	search_for(char *cmd)
 {
 	int	i;
 
-	i =0;
+	i = 0;
 	if (!cmd)
 		return (0);
 	while (cmd[i])
@@ -144,8 +143,7 @@ int	ft_execute_command(t_command *liste, t_env_struct *env_struct)
 		execute_child_process(cmd_path, liste->argv, env_struct->envv);
 	else if (pid > 0)
 	{
-		free(cmd_path);
-		return (wait_for_child(pid));
+		return (free(cmd_path), wait_for_child(pid));
 	}
 	else
 	{

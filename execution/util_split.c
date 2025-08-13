@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   util_split.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/13 11:53:20 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/13 11:53:36 by nbenhssi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "execution.h"
 
 static int	ft_countwords(char *s, char c)
@@ -55,7 +67,8 @@ char	**ft_split(const char *s, char c)
 	j = 0;
 	if (!s)
 		return (NULL);
-	res = (char **)ft_malloc(sizeof(char *) * (ft_countwords((char *)s, c) + 1));
+	res = (char **)ft_malloc(sizeof(char *)
+			* (ft_countwords((char *)s, c) + 1));
 	while (j < ft_countwords((char *)s, c))
 	{
 		k = 0;

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   pipes.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/13 11:49:22 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/13 11:49:22 by nbenhssi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "execution.h"
 
 static void	setup_child_pipes(int prev_fd, int *fd, int has_next)
@@ -40,11 +52,14 @@ static void	execute_command(t_command *cmd, t_env_struct *env_struct)
 	{
 		perror("execve");
 		ft_free_all();
-		exit((errno == EACCES) ? 126 : 127);
+		if (errno == EACCES)
+			exit(126);
+		else
+			exit(127);
 	}
 }
 
-static void	child_process(t_command *cmd, t_env_struct *env_struct, 
+static void	child_process(t_command *cmd, t_env_struct *env_struct,
 						int prev_fd, int *fd)
 {
 	signal(SIGINT, SIG_DFL);
@@ -81,8 +96,8 @@ static int	handle_wait_status(int status)
 	return (0);
 }
 
-static int	fork_and_execute(t_command *cmd, t_env_struct *env_struct, 
-						int prev_fd, int *fd)
+static int	fork_and_execute(t_command *cmd, t_env_struct *env_struct,
+								int prev_fd, int *fd)
 {
 	pid_t	pid;
 

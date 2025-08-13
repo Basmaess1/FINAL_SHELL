@@ -3,28 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_help.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        #+#  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-08-12 00:31:45 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025-08-12 00:31:45 by nbenhssi         ###   ########.fr       */
+/*   Created: 2025/08/12 00:31:45 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/13 11:43:13 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-int is_valid_name(char *args)
+int	is_valid_name(char *args)
 {
 	int	i;
 
-	if(args[0] == '_' && args[1] == '\0')
+	if (args[0] == '_' && args[1] == '\0')
 		return (1);
-	if (!(args[0] == '_' || (args[0] >= 'A' && args[0] <= 'Z') || (args[0] >= 'a' && args[0] <= 'z')))
+	if (!(args[0] == '_' || (args[0] >= 'A' && args[0] <= 'Z')
+			|| (args[0] >= 'a' && args[0] <= 'z')))
 		return (0);
 	i = 1;
 	while (args[i] && args[i] != '=')
 	{
-		if (!(args[i] == '_' || (args[i] >= 'A' && args[i] <= 'Z') || 
-			  (args[i] >= 'a' && args[i] <= 'z') || (args[i] >= '0' && args[i] <= '9')))
+		if (!(args[i] == '_' || (args[i] >= 'A' && args[i] <= 'Z')
+				|| (args[i] >= 'a' && args[i] <= 'z')
+				|| (args[i] >= '0' && args[i] <= '9')))
 			return (0);
 		i++;
 	}

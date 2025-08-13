@@ -3,23 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/11 23:52:56 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/13 11:40:17 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-
 static int	check_overflow(long long nbr, int digit, int signe)
 {
 	if (signe == 1)
-		return (nbr > LLONG_MAX / 10 || 
-			(nbr == LLONG_MAX / 10 && digit > LLONG_MAX % 10));
-	return (nbr > -(LLONG_MIN / 10) || 
-		(nbr == -(LLONG_MIN / 10) && digit > -(LLONG_MIN % 10)));
+		return (nbr > LLONG_MAX / 10
+			|| (nbr == LLONG_MAX / 10 && digit > LLONG_MAX % 10));
+	return (nbr > -(LLONG_MIN / 10)
+		|| (nbr == -(LLONG_MIN / 10) && digit > -(LLONG_MIN % 10)));
 }
 
 long long	ft_atoi(char *str, int *flag)

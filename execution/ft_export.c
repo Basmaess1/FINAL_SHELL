@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        #+#  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-08-12 19:58:30 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025-08-12 19:58:30 by nbenhssi         ###   ########.fr       */
+/*   Created: 2025/08/12 19:58:30 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/13 11:45:13 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,14 +37,15 @@ int	ft_export(t_command *liste, t_env_struct *env_struct)
 
 char	*extract_var_name(char *arg)
 {
-	int	i;
-	int	j;
+	int		i;
+	int		j;
+	char	*name;
 
 	i = 0;
 	j = 0;
 	while (arg[i] && arg[i] != '=')
 		i++;
-	char *name = ft_malloc(i + 1);
+	name = ft_malloc(i + 1);
 	while (j < i)
 	{
 		name[j] = arg[j];
@@ -76,6 +77,6 @@ char	*extract_var_value(char *arg)
 
 	equal = strchr(arg, '=');
 	if (!equal)
-		return NULL;
+		return (NULL);
 	return (strdup(equal + 1));
 }

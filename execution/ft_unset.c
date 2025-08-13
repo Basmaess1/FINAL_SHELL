@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        #+#  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-08-12 00:35:50 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025-08-12 00:35:50 by nbenhssi         ###   ########.fr       */
+/*   Created: 2025/08/12 00:35:50 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/13 11:45:58 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	ft_unset_var(t_env **env, char *var_name)
 			current->var = NULL;
 			current->value = NULL;
 			current = NULL;
-			return;
+			return ;
 		}
 		prev = current;
 		current = current->next;
@@ -39,7 +39,7 @@ void	ft_unset_var(t_env **env, char *var_name)
 
 void	ft_unset(t_command *liste, t_env_struct *env_struct)
 {
-	int i;
+	int	i;
 
 	i = 1;
 	while (i < liste->args_nbr)
@@ -52,10 +52,8 @@ void	ft_unset(t_command *liste, t_env_struct *env_struct)
 		}
 		else
 		{
-			// check if in the bash same
 			printf("unset: '%s': not a valid identifier\n", liste->argv[i]);
 		}
 		i++;
 	}
 }
-
