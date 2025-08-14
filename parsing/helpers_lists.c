@@ -19,8 +19,6 @@ t_redir	*add_redirection(t_redir **redir_list,
 	t_redir	*cur;
 
 	new = ft_malloc(sizeof(t_redir));
-	if (!new)
-		return (NULL);
 	new->type = type;
 	new->filename = ft_strdup(filename);
 	new->next = NULL;
