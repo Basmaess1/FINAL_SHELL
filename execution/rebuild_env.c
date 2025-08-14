@@ -64,3 +64,44 @@ char	**rebuild_envv(t_env *env)
 	envv[i] = NULL;
 	return (envv);
 }
+
+char **copy_of_env(char **env)
+{
+	char **s;
+	int i;
+	int j;
+
+	i = 0;
+	while (env[i])
+		i++;
+	s = ft_malloc(sizeof(char *) * (i + 1));
+	i = 0;
+	while(env[i])
+	{
+		s[i] = ft_strdup(env[i]);
+		if (!s[i])
+		{
+			j = 0;
+			while (j < i)
+			{
+                s[j] = NULL;
+				j++;
+			}
+            s = NULL;
+			return NULL;
+		}
+		i++;
+	}
+	s[i] = NULL;
+	return (s);
+}
+
+t_env_struct *init_env_struct(char **env)
+{
+    t_env_struct *env_struct;
+    
+    env_struct = ft_malloc(sizeof(t_env_struct));
+    env_struct->env = env_to_liste(env);
+    env_struct->envv = copy_of_env(env);
+    return (env_struct);
+}

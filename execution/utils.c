@@ -69,3 +69,9 @@ char	*ft_strdup1(const char *s, int flag)
 	copy_string_part(str, s, flag);
 	return (str);
 }
+
+void setup_signals(void)
+{
+    signal(SIGINT, sig_handler);
+    signal(SIGQUIT, SIG_IGN);
+}

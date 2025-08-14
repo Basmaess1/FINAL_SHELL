@@ -57,15 +57,3 @@ void	ft_free_all(void)
 		curr = tmp;
 	}
 }
-// int main()
-// {
-// 	char *str;
-// 	str = ft_malloc(12);
-// 	str = "basma\n";
-// 	int i =0;
-// 	while (i < 10)
-// 	{
-// 		printf("%s\n",str);
-// 		i++;
-// 	}
-// }

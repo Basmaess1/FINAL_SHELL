@@ -51,6 +51,7 @@ void	add_command_to_list(t_command **head, t_command **curr, t_command *cmd)
 		(*curr)->next = cmd;
 	*curr = cmd;
 }
+
 t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 {
 	int		argc;
@@ -70,8 +71,9 @@ t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 			cmd->args_nbr++;
 			tokens = tokens->next;
 		}
-		else if (tokens->type == TK_GREAT || tokens->type == TK_DGREAT
-			|| tokens->type == TK_LESS || tokens->type == TK_HEREDOC)
+		// else if (tokens->type == TK_GREAT || tokens->type == TK_DGREAT
+		// 	|| tokens->type == TK_LESS || tokens->type == TK_HEREDOC)
+		else if (is_redirection(tokens->type))
 		{
 			tokens = handle_redirection(cmd, tokens);
 		}

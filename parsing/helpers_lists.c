@@ -50,6 +50,7 @@ t_token	*add_token(t_token **last, char *value, t_token_type type)
 	*last = new;
 	return (new);
 }
+
 void	ft_lstadd_back(t_gc *new)
 {
 	t_gc	*last;

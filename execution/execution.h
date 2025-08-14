@@ -34,7 +34,10 @@ typedef struct s_env_struct{
 
 /* Command struct */
 typedef struct s_command t_command;
-
+/*rebuild_env*/
+char	**rebuild_envv(t_env *env);
+char **copy_of_env(char **env);
+t_env_struct *init_env_struct(char **env);
 /*lists*/
 void	create_node(t_env **l, char *str);
 t_env	*env_to_liste(char **env);
@@ -44,6 +47,7 @@ char	**ft_split(const char *s, char c);
 /*utils*/
 int		ft_strlen1(const char *s, int flag);
 char	*ft_strdup1(const char *s, int flag);
+void setup_signals(void);
 /*pipe*/
 int		pipe_time(t_command *liste, t_env_struct *t);
 /*ft_echo*/
@@ -54,7 +58,6 @@ void	exit_fct(t_command *liste);
 /*ft_export*/
 int		ft_export(t_command *liste, t_env_struct *env_struct);
 int		is_valid_name(char *args);
-char	**rebuild_envv(t_env *env);
 void	free_envv(char **envv);
 /*ft_unset*/
 void	ft_unset(t_command *liste, t_env_struct *t);

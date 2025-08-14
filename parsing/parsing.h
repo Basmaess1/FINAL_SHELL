@@ -33,7 +33,6 @@ typedef struct s_token
 	t_token_type	type;
 	struct s_token	*next;
 }	t_token;
-
 /* Redirection struct */
 typedef struct s_redir
 {
@@ -41,10 +40,9 @@ typedef struct s_redir
 	char				*filename;
 	struct s_redir		*next;
 }	t_redir;
-
+/*Envi struct*/
 typedef struct s_env				t_env;
 typedef struct s_env_struct			t_env_struct;
-
 /* Command struct */
 typedef struct s_command
 {
@@ -54,7 +52,6 @@ typedef struct s_command
 	int					args_nbr;
 	struct s_command	*next;
 }	t_command;
-
 /* garbage collector struct */
 typedef	struct s_gc
 {
@@ -62,7 +59,6 @@ typedef	struct s_gc
 	struct s_gc *next;
 	
 }	t_gc;
-
 /*garbage collector*/
 t_gc   			*get_head(void);
 void			*ft_malloc(size_t size);
@@ -75,11 +71,14 @@ int				ft_isspace(char c);
 int				is_redirection(t_token_type type);
 int				is_operator(const char *s);
 t_token_type	get_operator_type(const char *s);
-/*handle*/
+int				ft_isalnum(int c);
+/*handle_quotes*/
 void			handle_quoted(const char *input, size_t *i,
 					t_token **last, t_token **head);
+/*handle_operator*/
 void			handle_operator(const char *input, size_t *i,
 					t_token **last, t_token **head);
+/*handle_word*/
 void			handle_word(const char *input, size_t *i,
 					t_token **last, t_token **head);
 /*tokens_utils*/
@@ -122,10 +121,11 @@ void			ft_lstadd_back(t_gc *new);
 char			*ft_itoa(int n);
 char			*expand_var(const char *arg, int exit_status);
 /*heredoc*/
-int				ft_isalnum(int c);
 int				handle_heredoc(t_command *cmd);
 int				single_heredoc(t_redir *red);
 char			*random_fct(void);
-void			ft_signal(void);
-void	signal_heredoc(int sig);
+// void			ft_signal(void);
+void			signal_heredoc(int sig);
+/*heredoc_util*/
+
 #endif

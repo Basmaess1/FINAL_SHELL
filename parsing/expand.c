@@ -28,14 +28,12 @@ static int	len(int n)
 	}
 	return (count);
 }
-
 static char	*handle_zero(char *str)
 {
 	str[0] = '0';
 	str[1] = '\0';
 	return (str);
 }
-
 char	*ft_itoa(int n)
 {
 	char	*str;
@@ -62,7 +60,6 @@ char	*ft_itoa(int n)
 	}
 	return (str);
 }
-
 char	*expand_var(const char *arg, int exit_status)
 {
 	if (ft_strcmp(arg, "$?") == 0)
