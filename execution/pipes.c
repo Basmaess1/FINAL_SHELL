@@ -125,9 +125,9 @@ int	pipe_time(t_command *liste, t_env_struct *env_struct)
 	int			prev_fd;
 	int			fd[2];
 	int			status;
-	pid_t		last_pid;
-	int		pid;
+	int		pid[10];
 	int i= 0;
+	int k =0;
 
 	current = liste;
 	prev_fd = -1;
@@ -135,19 +135,17 @@ int	pipe_time(t_command *liste, t_env_struct *env_struct)
 	{
 		if (current->next && pipe(fd) == -1)
 			return (perror("pipe"), 1);
-		pid = fork_and_execute(current, env_struct, prev_fd, fd) == -1;
-		if (pid == -1)
+		pid[i]= fork_and_execute(current, env_struct, prev_fd, fd) == -1;
+		if (pid[i] == -1)
 			return (1);
 		manage_pipes(&prev_fd, fd, current->next != NULL);
-		last_pid = pid;
 		current = current->next;
 		i++;
 	}
-	waitpid(last_pid, &status, 0);
-	while (i > 0)
+	while (k < i)
 	{
-		wait(NULL);
-		i--;
+		waitpid(pid[i], &status, 0);
+		k++;
 	}
 	return (handle_wait_status(status));
 }
