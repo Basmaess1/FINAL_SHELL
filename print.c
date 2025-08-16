@@ -24,6 +24,7 @@ void print_tokens(t_token *head)
     }
 }
 
+
 void print_redirs(t_redir *r)
 {
     while (r)

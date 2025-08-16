@@ -142,7 +142,7 @@ int	pipe_time(t_command *liste, t_env_struct *env_struct)
 	t_command	*current;
 	int			fd[2];
 	int			*pid;
-	int k=0;
+	// int k=0;
 	
 	int (i), last_pid, status, prev_fd;
 	i = 0;
@@ -161,13 +161,17 @@ int	pipe_time(t_command *liste, t_env_struct *env_struct)
 		current = current->next;
 		i++;
 	}
-	while (k <= i)
-	{
-		waitpid(pid[i], &status, 0);
-		k++;
-	}
 	waitpid(last_pid, &status, 0);
+	while (wait(NULL) > 0)
+		;
 	return (handle_wait_status(status));
+	// while (k <= i)
+	// {
+	// 	waitpid(pid[i], &status, 0);
+	// 	k++;
+	// }
+	// waitpid(last_pid, &status, 0);
+	// return (handle_wait_status(status));
 }
 
 // int	pipe_time(t_command *liste, t_env_struct *env_struct)

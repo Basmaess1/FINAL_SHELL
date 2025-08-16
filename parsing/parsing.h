@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/15 13:56:56 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/16 20:48:27 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ typedef struct s_command
 	int					args_nbr;
 	struct s_command	*next;
 }	t_command;
+
 /* garbage collector struct */
 typedef struct s_gc
 {
