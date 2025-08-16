@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:58:30 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:23:10 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:29:31 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ char	*extract_var_value(char *arg)
 {
 	char	*equal;
 
-	equal = ft_strchr(arg, '='); //ft_str
+	equal = strchr(arg, '='); //ft_str
 	if (!equal)
 		return (NULL);
 	return (ft_strdup(equal + 1));
