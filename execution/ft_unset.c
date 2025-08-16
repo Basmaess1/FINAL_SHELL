@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:35:50 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 11:45:58 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 00:37:43 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	ft_unset_var(t_env **env, char *var_name)
 	}
 }
 
-void	ft_unset(t_command *liste, t_env_struct *env_struct)
+int	ft_unset(t_command *liste, t_env_struct *env_struct)
 {
 	int	i;
 
@@ -56,4 +56,5 @@ void	ft_unset(t_command *liste, t_env_struct *env_struct)
 		}
 		i++;
 	}
+	return (0);
 }

@@ -1,22 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   handle.c                                           :+:      :+:    :+:   */
+/*   handle_operator.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 09:50:55 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/10 10:04:14 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/15 14:03:12 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-void handle_operator(const char *input, size_t *i, t_token **last, t_token **head)
+void	handle_operator(const char *input, size_t *i, t_token **last,
+		t_token **head)
 {
-	t_token_type type;
-	size_t op_len;
-	char *value;
+	t_token_type	type;
+	size_t			op_len;
+	char			*value;
 
 	if (input[*i] == '|' && input[*i + 1] == '|')
 	{
@@ -35,4 +36,3 @@ void handle_operator(const char *input, size_t *i, t_token **last, t_token **hea
 		*head = *last;
 	*i += op_len;
 }
-

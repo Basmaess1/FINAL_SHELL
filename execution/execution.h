@@ -52,7 +52,7 @@ void setup_signals(void);
 int		pipe_time(t_command *liste, t_env_struct *t);
 /*ft_echo*/
 int		check_n(t_command *liste, int *flag);
-void	ft_echo(t_command *liste);
+int	ft_echo(t_command *liste);
 /*ft_exit*/
 void	exit_fct(t_command *liste);
 /*ft_export*/
@@ -60,7 +60,7 @@ int		ft_export(t_command *liste, t_env_struct *env_struct);
 int		is_valid_name(char *args);
 void	free_envv(char **envv);
 /*ft_unset*/
-void	ft_unset(t_command *liste, t_env_struct *t);
+int	ft_unset(t_command *liste, t_env_struct *t);
 /*ex*/
 int		fct(t_command *liste, t_env_struct *t);
 int		is_builtin(char *cmd);
@@ -74,8 +74,8 @@ int		has_redirections(t_command *cmd);
 int		handle_output_redirection(t_command *cmd);
 int		handle_input_redirection(t_command *cmd);
 
-int	cd(t_command *liste, t_env_struct *env_struct);
-void	get_path(t_env_struct *env_struct);
+int	ft_cd(t_command *liste, t_env_struct *env_struct);
+int	get_path(t_env_struct *env_struct);
 char	**rebuild_envv(t_env *env);
 int		ft_export1(t_command *liste, t_env_struct *env_struct);
 char	*extract_var_name(char *arg);

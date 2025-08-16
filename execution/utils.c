@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:39:18 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/13 11:54:18 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 10:02:00 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	ft_strlen1(const char *s, int flag)
 
 	j = 0;
 	size = 0;
-	while (s[j] && s[j] != '=')
+	while (s && s[j] && s[j] != '=')
 		j++;
 	if (flag == 1)
 	{
@@ -64,8 +64,6 @@ char	*ft_strdup1(const char *s, int flag)
 	char	*str;
 
 	str = ft_malloc(sizeof(char) * (ft_strlen1(s, flag) + 1));
-	if (!str)
-		return (NULL);
 	copy_string_part(str, s, flag);
 	return (str);
 }

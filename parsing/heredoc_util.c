@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   heredoc_util.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/15 13:45:26 by bessabri          #+#    #+#             */
+/*   Updated: 2025/08/15 18:07:14 by bessabri         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "parsing.h"
 
-int	*static_fd()
+int	*static_fd(void)
 {
 	static int	fd;
 
@@ -42,9 +54,8 @@ int	single_heredoc(t_redir *red)
 {
 	char	*str;
 	char	*filename;
-	int 	status;
 
-	int (fd), (pid);
+	int (fd), (pid), (status);
 	status = 0;
 	filename = random_fct();
 	fd = open(filename, O_CREAT | O_WRONLY, 0664);

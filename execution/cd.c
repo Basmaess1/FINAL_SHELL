@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 21:18:29 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/15 16:40:20 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:18:11 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static t_env	*find_env_var(t_env *env, char *var_name)
 static void	update_env_value(t_env *env_node, char *new_value)
 {
 	if (env_node->value)
-		free(env_node->value);
+		env_node->value = NULL;
 	env_node->value = ft_strdup(new_value);
 }
 
@@ -50,7 +50,7 @@ void	ft_setenv(char *cwd, t_env_struct *env_struct)
 	}
 }
 
-int	cd(t_command *liste, t_env_struct *env_struct)
+int	ft_cd(t_command *liste, t_env_struct *env_struct)
 {
 	char	*cwd;
 

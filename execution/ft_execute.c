@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_execute.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 04:49:10 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:19:36 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 	}
 	else if (!cmd_path)
 	{
-		printf("%s: Command not found\n", cmd_name);
+		printf("%s: command not found\n", cmd_name);
 		ft_free_all();
 		exit(127);
 		// if (errno == EACCES)
@@ -97,7 +97,7 @@ static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 		// 	printf("%s: Permission denied\n", cmd_name);
 		// 	exit(126);
 		// }
-		// else if (errno == ENOENT)
+		// else if (errno == ENOENT)c
 		// {
 		// 	printf("%s: No such file or directory\n", cmd_name);
 		// 	exit(127);

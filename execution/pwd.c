@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:51:58 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 11:52:11 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 00:39:45 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static void	print_pwd_from_env(t_env_struct *env_struct)
 	}
 }
 
-void	get_path(t_env_struct *env_struct)
+int	get_path(t_env_struct *env_struct)
 {
 	char	*path;
 
@@ -37,7 +37,12 @@ void	get_path(t_env_struct *env_struct)
 	{
 		printf("%s\n", path);
 		free(path);
+		return (0);
 	}
 	else
+	{
 		print_pwd_from_env(env_struct);
+		return (0);
+	}
+	return (1);
 }

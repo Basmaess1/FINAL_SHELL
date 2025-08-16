@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/13 16:16:31 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/15 13:56:56 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,14 +53,13 @@ typedef struct s_command
 	struct s_command	*next;
 }	t_command;
 /* garbage collector struct */
-typedef	struct s_gc
+typedef struct s_gc
 {
 	void		*ptr;
-	struct s_gc *next;
-	
+	struct s_gc	*next;
 }	t_gc;
 /*garbage collector*/
-t_gc   			*get_head(void);
+t_gc			*get_head(void);
 void			*ft_malloc(size_t size);
 void			ft_free_all(void);
 /*Tokenization*/

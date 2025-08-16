@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 03:12:24 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 10:28:46 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,10 @@ static void	exit_error(char *arg, int code)
 		write(2, ": numeric argument required\n", 28);
 	}
 	else
+	{
 		write(2, "too many arguments\n", 19);
+		exit(1);
+	}
 	if (code == 2)
 	{
 		ft_free_all();
@@ -87,7 +90,7 @@ static int	parse_exit_arg(char *arg)
 void	exit_fct(t_command *liste)
 {
 	int	exit_val;
-
+	write(1, "exit\n", 5);
 	if (liste->args_nbr == 1)
 	{
 		write(2, "exit\n", 5);
@@ -99,7 +102,6 @@ void	exit_fct(t_command *liste)
 	exit_val = parse_exit_arg(liste->argv[1]);
 	if (exit_val == -1)
 		return ;
-	write(2, "exit\n", 5);
 	ft_free_all();
 	exit(exit_val);
 }

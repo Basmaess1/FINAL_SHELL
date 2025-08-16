@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:20:37 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 23:45:50 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 00:44:08 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
 
-void	env(char **env)
+int	ft_env(char **env)
 {
 	int	i;
 
@@ -22,6 +22,7 @@ void	env(char **env)
 		printf("%s\n", env[i]);
 		i++;
 	}
+	return (0);
 }
 
 int	is_builtin(char *cmd)
@@ -40,17 +41,17 @@ int	execute_builtin(t_command *liste, t_env_struct *env_struct)
 
 	exit_status = 0;
 	if (ft_strcmp(liste->argv[0], "echo") == 0)
-		ft_echo(liste);
+		exit_status = ft_echo(liste);
 	else if (ft_strcmp(liste->argv[0], "pwd") == 0)
-		get_path(env_struct);
+		exit_status = get_path(env_struct);
 	else if (ft_strcmp(liste->argv[0], "env") == 0)
-		env(env_struct->envv);
+		exit_status = ft_env(env_struct->envv);
 	else if (ft_strcmp(liste->argv[0], "export") == 0)
 		exit_status = ft_export(liste, env_struct);
 	else if (ft_strcmp(liste->argv[0], "unset") == 0)
-		ft_unset(liste, env_struct);
+		exit_status = ft_unset(liste, env_struct);
 	else if (ft_strcmp(liste->argv[0], "cd") == 0 && liste->argv[1])
-		exit_status = cd(liste, env_struct);
+		exit_status = ft_cd(liste, env_struct);
 	else if (ft_strcmp(liste->argv[0], "exit") == 0)
 		exit_fct(liste);
 	return (exit_status);

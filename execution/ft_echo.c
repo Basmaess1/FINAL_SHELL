@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_echo.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:25:51 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 21:18:42 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 00:35:37 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	check_n(t_command *liste, int *flag)
 	return (i);
 }
 
-void	ft_echo(t_command *liste)
+int	ft_echo(t_command *liste)
 {
 	int			i;
 	int			flag;
@@ -59,4 +59,5 @@ void	ft_echo(t_command *liste)
 	}
 	if (flag == 0)
 		write(1, "\n", 1);
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:42:24 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/12 20:47:23 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/15 13:59:19 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ void	ft_lstadd_back(t_gc *new)
 {
 	t_gc	*last;
 	t_gc	*head;
-	head = get_head();
 
+	head = get_head();
 	if (!new)
 		return ;
 	if ((*head).next == NULL)

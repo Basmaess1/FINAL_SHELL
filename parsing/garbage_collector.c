@@ -6,22 +6,24 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 21:08:24 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/12 02:05:35 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/15 14:01:46 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-t_gc    *get_head(void)
+t_gc	*get_head(void)
 {
-	static t_gc head;
+	static t_gc	head;
+
 	return (&head);
 }
 
-void    *ft_malloc(size_t size)
+void	*ft_malloc(size_t size)
 {
 	t_gc	*node;
 	void	*addr;
+
 	node = malloc(sizeof(t_gc));
 	addr = malloc(size);
 	if ((!node) || (!addr))
@@ -44,7 +46,6 @@ void	ft_free_all(void)
 	t_gc	*head;
 	t_gc	*curr;
 	t_gc	*tmp;
-	
 
 	head = get_head();
 	curr = head->next;

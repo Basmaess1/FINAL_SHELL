@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:48:15 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/11 22:18:33 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/15 14:00:21 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,14 @@ static int	len(int n)
 	}
 	return (count);
 }
+
 static char	*handle_zero(char *str)
 {
 	str[0] = '0';
 	str[1] = '\0';
 	return (str);
 }
+
 char	*ft_itoa(int n)
 {
 	char	*str;
@@ -60,6 +62,7 @@ char	*ft_itoa(int n)
 	}
 	return (str);
 }
+
 char	*expand_var(const char *arg, int exit_status)
 {
 	if (ft_strcmp(arg, "$?") == 0)

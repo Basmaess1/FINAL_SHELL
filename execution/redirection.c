@@ -4,14 +4,12 @@ t_redir *create_redirection(t_token_type type, char *file)
 {
 	t_redir *redir;
 
-	redir = malloc(sizeof(t_redir));
-	if (!redir)
-		return NULL;
+	redir = ft_malloc(sizeof(t_redir));
 	redir->type = type;
-	redir->filename = strdup(file);
+	redir->filename = ft_strdup(file);
 	if (!redir->filename)
 	{
-		free(redir);
+		redir = NULL;
 		return NULL;
 	}
 	redir->next = NULL;
@@ -21,7 +19,7 @@ t_redir *create_redirection(t_token_type type, char *file)
 void add_input_redirection(t_command *cmd, t_redir *redir)
 {
 	if (!cmd || !redir)
-		return;
+		return ;
 	
 	if (!cmd->in_redir)
 	{
@@ -89,7 +87,7 @@ int handle_input_redirection(t_command *cmd)
 			if (fd == -1)
 			{
 				perror(redir->filename);
-				return -1;
+				return (-1);
 			}
 			if (redir->type == TK_HEREDOC)
 				unlink(redir->filename);
@@ -120,6 +118,7 @@ static int	open_redirect_file(t_redir *redir)
 	if (fd == -1)
 	{
 		perror(redir->filename);
+		return (-1);
 	}
 	return (fd);
 }
@@ -150,91 +149,29 @@ int	handle_output_redirection(t_command *cmd)
 	return (0);
 }
 
-
-
-void close_files(int *fd)
-{
-	dup2(fd[0], STDOUT_FILENO);
-	dup2(fd[1], STDIN_FILENO);
-	close(fd[0]);
-	close(fd[1]);
-}
 int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 {
 	int fd[2];
-	int exit_status= 0;
+	int	ret;
 
+	ret = 0;
 	fd[0] = dup(STDOUT_FILENO);
 	fd[1] = dup(STDIN_FILENO);
 	if (handle_input_redirection(cmd) == -1)
-	{
-		close_files(fd);
-		return (1);
-	}
+		return(1);
 	if (handle_output_redirection(cmd) == -1)
-	{
-		close_files(fd);
-		return (1);
-	}
+		return(1);
 	if (!cmd->argv || !cmd->argv[0])
 		;
 	else if (is_builtin(cmd->argv[0]))
 	{
-		exit_status= execute_builtin(cmd, env_struct);
+		execute_builtin(cmd, env_struct);
 	}
 	else
-	{
-		exit_status = ft_execute_command(cmd, env_struct);
-
-	}
-	close_files(fd);
-	return (exit_status);
+		ret = ft_execute_command(cmd, env_struct);
+	dup2(fd[0], STDOUT_FILENO);
+	dup2(fd[1], STDIN_FILENO);
+	close(fd[0]);
+	close(fd[1]);
+	return (ret);
 }
-
-
-// int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
-// {
-// 	int fd[2];
-// 	int exit_status = 0;
-
-// 	fd[0] = dup(STDOUT_FILENO);
-// 	fd[1] = dup(STDIN_FILENO);
-	
-// 	if (handle_input_redirection(cmd) == -1)
-// 	{
-// 		dup2(fd[0], STDOUT_FILENO);
-// 		dup2(fd[1], STDIN_FILENO);
-// 		close(fd[0]);
-// 		close(fd[1]);
-// 		return (1);
-// 	}
-	
-// 	if (handle_output_redirection(cmd) == -1)
-// 	{
-// 		dup2(fd[0], STDOUT_FILENO);
-// 		dup2(fd[1], STDIN_FILENO);
-// 		close(fd[0]);
-// 		close(fd[1]);
-// 		return (1);
-// 	}
-	
-// 	if (!cmd->argv || !cmd->argv[0])
-// 	{
-// 		// Empty command, do nothing
-// 	}
-// 	else if (is_builtin(cmd->argv[0]))
-// 	{
-// 		exit_status = execute_builtin(cmd, env_struct);
-// 	}
-// 	else
-// 	{
-// 		exit_status = ft_execute_command(cmd, env_struct);
-// 	}
-	
-// 	dup2(fd[0], STDOUT_FILENO);
-// 	dup2(fd[1], STDIN_FILENO);
-// 	close(fd[0]);
-// 	close(fd[1]);
-	
-// 	return (exit_status);
-// }

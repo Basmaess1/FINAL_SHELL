@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_help.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:31:45 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 14:36:55 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 00:59:32 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,9 @@ static int	process_export_arg(char *arg, t_env_struct *env_struct)
 	var_name = extract_var_name(arg);
 	if (!is_valid_name(var_name))
 	{
-		printf("export: '%s': not a valid identifier\n", arg);
+		ft_putstr_fd("export: `", 2);
+		ft_putstr_fd(arg, 2);
+		ft_putstr_fd("': not a valid identifier\n", 2);
 		var_name = NULL;
 		return (1);
 	}

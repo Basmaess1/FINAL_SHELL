@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lists.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 03:00:58 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/13 11:49:09 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 09:54:17 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,10 @@ void	replace_last_node(t_env *l)
 		return ;
 	while (tmp->next)
 		tmp = tmp->next;
-	free(tmp->var);
-	free(tmp->value);
-	tmp->var = strdup("_");
-	tmp->value = strdup("/usr/bin/env");
+	tmp->var = NULL;
+	tmp->value = NULL;
+	tmp->var = ft_strdup("_");
+	tmp->value = ft_strdup("/usr/bin/env");
 }
 
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
