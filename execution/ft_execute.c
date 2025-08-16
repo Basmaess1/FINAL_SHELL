@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_execute.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:27:23 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/16 17:30:31 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,18 +78,40 @@ int	search_for(char *cmd)
 	return (0);
 }
 
+// void	ft_putstr_fd(char *s, int fd)
+// {
+// 	int	i;
+
+// 	i = 0;
+// 	if (!s)
+// 	{
+// 		return ;
+// 	}
+// 	if (fd < 0)
+// 		return ;
+// 	while (s[i])
+// 	{
+// 		write(fd, &s[i], 1);
+// 		i++;
+// 	}
+// }
+
 static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 {
 	(void)cmd_path;
 	if (!ft_getenv(lst))
 	{
-		printf("%s: No such file or directory\n", cmd_name);//hado bdlehom  write ela 9bal dok test extra
+		write(2, "No such file or directory\n", 26);
+		write(2, cmd_name, ft_strlen(cmd_name));
+		//printf("%s: No such file or directory\n", cmd_name);//hado bdlehom  write ela 9bal dok test extra
 		ft_free_all();
 		exit(127);
 	}
-	else if (!cmd_path)
+	else if (!cmd_path && !(*cmd_name))
 	{
-		printf("%s: command not found\n", cmd_name);//hta hade
+		write(2, cmd_name, ft_strlen(cmd_name));
+		write(2, ": command not found\n", 21);
+		//printf("%s: command not found\n", cmd_name);//hta hade
 		ft_free_all();
 		exit(127);
 		// if (errno == EACCES)
@@ -113,13 +135,15 @@ static void	execute_child_process(char *cmd_path, char **argv, char **envv)
 	execve(cmd_path, argv, envv);
 	if (errno == EACCES)
 	{
-		printf("%s: Permission denied\n", argv[0]);
+		write(1, argv[0], ft_strlen(argv[0]));
+		write(1, ": ermission denied\n", 18);
 		ft_free_all();
 		exit(126);
 	}
 	else if (errno == ENOENT)
 	{
-		printf("%s: No such file or directory\n", argv[0]);
+		write(1, argv[0], ft_strlen(argv[0]));
+		write(1, "No such file or directory\n", 26);
 		ft_free_all();
 		exit(127);
 	}

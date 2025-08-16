@@ -16,28 +16,30 @@ static void	handle_stat_error(char *cmd)
 {
 	if (errno == ENOENT)
 	{
-		printf("%s: No such file or directory\n", cmd);
+		write(2, cmd, ft_strlen(cmd));
+		write(2, ": No such file or directory\n", 28);
 		exit(127);
 	}
 	else if (errno == ENOTDIR)
 	{
-		printf("%s: Not a directory\n", cmd);
+		write(2, cmd, ft_strlen(cmd));
+		write(2, ": Not a directory\n", 18);
 		exit(126);
 	}
 	else if (errno == EACCES)
 	{
-		printf("%s: Permission denied\n", cmd);
+		write(2, cmd, ft_strlen(cmd));
+		write(2, ": Permission denied\n", 20);
 		exit(126);
 	}
-	else
-		perror(cmd);
 }
 
 static int	is_directory_error(char *cmd, struct stat *filestat)
 {
 	if (S_ISDIR(filestat->st_mode))
 	{
-		printf("%s: is a directory\n", cmd);
+		write(2, cmd, ft_strlen(cmd));
+		write(2, ": is a directory\n", 17);
 		exit (126);
 	}
 	return (0);
@@ -57,7 +59,7 @@ static char	*validate_absolute_path(char *cmd)
 	if (access(cmd, X_OK) == -1)
 	{
 		perror(cmd);
-		return (NULL);
+		exit(126);
 	}
 	return (ft_strdup(cmd));
 }

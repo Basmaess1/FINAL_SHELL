@@ -89,7 +89,10 @@ static int	handle_wait_status(int status)
 	{
 		sig = WTERMSIG(status);
 		if (sig == SIGINT)
+		{
 			write(2, "\n", 1);
+			return (0);
+		}
 		else if (sig == SIGQUIT)
 			write(2, "Quit (core dumped)\n", 19);
 		return (128 + sig);
@@ -139,6 +142,7 @@ int	pipe_time(t_command *liste, t_env_struct *env_struct)
 	t_command	*current;
 	int			fd[2];
 	int			*pid;
+	int k=0;
 	
 	int (i), last_pid, status, prev_fd;
 	i = 0;
@@ -157,9 +161,12 @@ int	pipe_time(t_command *liste, t_env_struct *env_struct)
 		current = current->next;
 		i++;
 	}
+	while (k <= i)
+	{
+		waitpid(pid[i], &status, 0);
+		k++;
+	}
 	waitpid(last_pid, &status, 0);
-	while (wait(NULL) > 0)
-		;
 	return (handle_wait_status(status));
 }
 
