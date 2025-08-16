@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 21:18:29 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 23:45:23 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/15 16:40:20 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,5 +62,6 @@ int	cd(t_command *liste, t_env_struct *env_struct)
 	cwd = getcwd(NULL, 0);
 	ft_setenv(cwd, env_struct);
 	free(cwd);
+	env_struct->envv = rebuild_envv(env_struct->env);
 	return(0);
 }

@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 21:15:00 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 03:12:24 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,12 @@ long long	ft_atoi(char *str, int *flag)
 	i = 0;
 	nbr = 0;
 	signe = 1;
-	if (str[i] == '-' && ++i)
-		signe = -1;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			signe = -1;
+		i++;
+	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		if(str[i] < '0' || str[i] > '9')

@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/14 00:05:46 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 04:49:10 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ char	*ft_getenv(char **env)
 	{
 		if (strncmp(env[i], "PATH=", 5) == 0)
 		{
-			return (ft_strchr(env[i], env[i][5]));
+			return (&env[i][5]);
 		}
 		i++;
 	}
@@ -78,31 +78,56 @@ int	search_for(char *cmd)
 	return (0);
 }
 
-static int	handle_cmd_path_error(char *cmd_path, int flag, char *cmd_name)
+static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 {
-	(void)flag;
-	if (!cmd_path && flag == 0)
+	(void)cmd_path;
+	if (!ft_getenv(lst))
 	{
-		printf("%s: command not found\n", cmd_name);
-		return (127);
+		printf("%s: No such file or directory\n", cmd_name);
+		ft_free_all();
+		exit(127);
 	}
 	else if (!cmd_path)
-		return (127);
-	return (0);
+	{
+		printf("%s: Command not found\n", cmd_name);
+		ft_free_all();
+		exit(127);
+		// if (errno == EACCES)
+		// {
+		// 	printf("%s: Permission denied\n", cmd_name);
+		// 	exit(126);
+		// }
+		// else if (errno == ENOENT)
+		// {
+		// 	printf("%s: No such file or directory\n", cmd_name);
+		// 	exit(127);
+		// }
+	}
 }
+
 
 static void	execute_child_process(char *cmd_path, char **argv, char **envv)
 {
 	signal(SIGQUIT, SIG_DFL);
 	signal(SIGINT, SIG_DFL);
-	if (execve(cmd_path, argv, envv) == -1)
+	execve(cmd_path, argv, envv);
+	if (errno == EACCES)
 	{
-		perror("execve");
+		printf("%s: Permission denied\n", argv[0]);
 		ft_free_all();
-		if (errno == EACCES)
-			exit(126);
-		else
-			exit(127);
+		exit(126);
+	}
+	else if (errno == ENOENT)
+	{
+		printf("%s: No such file or directory\n", argv[0]);
+		ft_free_all();
+		exit(127);
+	}
+	else
+	{
+		perror(argv[0]);
+		ft_free_all();
+		exit(2);
 	}
 }
 
@@ -134,18 +159,19 @@ int	ft_execute_command(t_command *liste, t_env_struct *env_struct)
 {
 	char	*cmd_path;
 	pid_t	pid;
-	int		flag;
-	int		error_code;
+	// int		flag;
+	//int		error_code;
 
-	flag = 0;
-	cmd_path = get_pathh(liste, env_struct->envv, &flag);
-	error_code = handle_cmd_path_error(cmd_path, flag, liste->argv[0]);
-	if (error_code != 0)
-		return (error_code);
+	// if (error_code != 0)
+	// 	return (error_code);
 	signal(SIGINT, SIG_IGN);
 	pid = fork();
 	if (pid == 0)
+	{
+		cmd_path = get_pathh(liste, env_struct->envv);
+		handle_cmd_path_error(cmd_path, liste->argv[0], env_struct->envv);
 		execute_child_process(cmd_path, liste->argv, env_struct->envv);
+	}
 	else if (pid > 0)
 	{
 		return (cmd_path = NULL, wait_for_child(pid));

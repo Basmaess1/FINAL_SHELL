@@ -80,7 +80,7 @@ char	**rebuild_envv(t_env *env);
 int		ft_export1(t_command *liste, t_env_struct *env_struct);
 char	*extract_var_name(char *arg);
 char	*extract_var_value(char *arg);
-char	*get_pathh(t_command *liste,char **env, int *flag);
+char	*get_pathh(t_command *liste,char **env);
 int	ft_strncmp(const char *s1, const char *s2, size_t n);
 int	search_for(char *cmd);
 char	*ft_getenv(char **env);

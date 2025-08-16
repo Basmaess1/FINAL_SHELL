@@ -118,7 +118,9 @@ static int	open_redirect_file(t_redir *redir)
 		return (-1);
 	fd = open(redir->filename, flags, 0644);
 	if (fd == -1)
+	{
 		perror(redir->filename);
+	}
 	return (fd);
 }
 
@@ -148,27 +150,91 @@ int	handle_output_redirection(t_command *cmd)
 	return (0);
 }
 
-int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
-{
-	int fd[2];
 
-	fd[0] = dup(STDOUT_FILENO);
-	fd[1] = dup(STDIN_FILENO);
-	if (handle_input_redirection(cmd) == -1)
-		return(1);
-	if (handle_output_redirection(cmd) == -1)
-		return(1);
-	if (!cmd->argv || !cmd->argv[0])
-		;
-	else if (is_builtin(cmd->argv[0]))
-	{
-		execute_builtin(cmd, env_struct);
-	}
-	else
-		ft_execute_command(cmd, env_struct);
+
+void close_files(int *fd)
+{
 	dup2(fd[0], STDOUT_FILENO);
 	dup2(fd[1], STDIN_FILENO);
 	close(fd[0]);
 	close(fd[1]);
-	return (0);
 }
+int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
+{
+	int fd[2];
+	int exit_status= 0;
+
+	fd[0] = dup(STDOUT_FILENO);
+	fd[1] = dup(STDIN_FILENO);
+	if (handle_input_redirection(cmd) == -1)
+	{
+		close_files(fd);
+		return (1);
+	}
+	if (handle_output_redirection(cmd) == -1)
+	{
+		close_files(fd);
+		return (1);
+	}
+	if (!cmd->argv || !cmd->argv[0])
+		;
+	else if (is_builtin(cmd->argv[0]))
+	{
+		exit_status= execute_builtin(cmd, env_struct);
+	}
+	else
+	{
+		exit_status = ft_execute_command(cmd, env_struct);
+
+	}
+	close_files(fd);
+	return (exit_status);
+}
+
+
+// int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
+// {
+// 	int fd[2];
+// 	int exit_status = 0;
+
+// 	fd[0] = dup(STDOUT_FILENO);
+// 	fd[1] = dup(STDIN_FILENO);
+	
+// 	if (handle_input_redirection(cmd) == -1)
+// 	{
+// 		dup2(fd[0], STDOUT_FILENO);
+// 		dup2(fd[1], STDIN_FILENO);
+// 		close(fd[0]);
+// 		close(fd[1]);
+// 		return (1);
+// 	}
+	
+// 	if (handle_output_redirection(cmd) == -1)
+// 	{
+// 		dup2(fd[0], STDOUT_FILENO);
+// 		dup2(fd[1], STDIN_FILENO);
+// 		close(fd[0]);
+// 		close(fd[1]);
+// 		return (1);
+// 	}
+	
+// 	if (!cmd->argv || !cmd->argv[0])
+// 	{
+// 		// Empty command, do nothing
+// 	}
+// 	else if (is_builtin(cmd->argv[0]))
+// 	{
+// 		exit_status = execute_builtin(cmd, env_struct);
+// 	}
+// 	else
+// 	{
+// 		exit_status = ft_execute_command(cmd, env_struct);
+// 	}
+	
+// 	dup2(fd[0], STDOUT_FILENO);
+// 	dup2(fd[1], STDIN_FILENO);
+// 	close(fd[0]);
+// 	close(fd[1]);
+	
+// 	return (exit_status);
+// }

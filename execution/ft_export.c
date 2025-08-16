@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:58:30 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 11:45:13 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/15 19:28:08 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,8 @@ char	*extract_var_value(char *arg)
 {
 	char	*equal;
 
-	equal = strchr(arg, '=');
+	equal = strchr(arg, '='); //
 	if (!equal)
 		return (NULL);
-	return (strdup(equal + 1));
+	return (ft_strdup(equal + 1));
 }

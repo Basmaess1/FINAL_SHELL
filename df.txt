@@ -1,0 +1,15 @@
+df.txt
+d.txt
+execution
+execution.zip
+file.txt
+fo.txt
+main.c
+main.o
+Makefile
+minishell
+minishell.h
+parsing
+print.c
+print.o
+readline.supp
