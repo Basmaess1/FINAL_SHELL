@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:19:36 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:27:23 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,13 +83,13 @@ static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 	(void)cmd_path;
 	if (!ft_getenv(lst))
 	{
-		printf("%s: No such file or directory\n", cmd_name);
+		printf("%s: No such file or directory\n", cmd_name);//hado bdlehom  write ela 9bal dok test extra
 		ft_free_all();
 		exit(127);
 	}
 	else if (!cmd_path)
 	{
-		printf("%s: command not found\n", cmd_name);
+		printf("%s: command not found\n", cmd_name);//hta hade
 		ft_free_all();
 		exit(127);
 		// if (errno == EACCES)

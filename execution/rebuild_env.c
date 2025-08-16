@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rebuild_env.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:52:38 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/13 11:52:40 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:24:20 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,6 @@ char	**rebuild_envv(t_env *env)
 	int		i;
 
 	envv = ft_malloc(sizeof(char *) * (count_env_nodes(env) + 1));
-	if (!envv)
-		return (NULL);
 	i = 0;
 	while (env)
 	{

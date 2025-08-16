@@ -48,6 +48,7 @@ char	**ft_split(const char *s, char c);
 int		ft_strlen1(const char *s, int flag);
 char	*ft_strdup1(const char *s, int flag);
 void setup_signals(void);
+char	*ft_strchr(const char *s, int c);
 /*pipe*/
 int		pipe_time(t_command *liste, t_env_struct *t);
 /*ft_echo*/

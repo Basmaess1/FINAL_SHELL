@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:20:37 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 00:44:08 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/16 11:25:40 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	execute_builtin(t_command *liste, t_env_struct *env_struct)
 
 	exit_status = 0;
 	if (ft_strcmp(liste->argv[0], "echo") == 0)
-		exit_status = ft_echo(liste);
+		exit_status = ft_echo(liste);//zadt hna gher return
 	else if (ft_strcmp(liste->argv[0], "pwd") == 0)
 		exit_status = get_path(env_struct);
 	else if (ft_strcmp(liste->argv[0], "env") == 0)

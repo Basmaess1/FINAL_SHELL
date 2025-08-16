@@ -152,7 +152,7 @@ int	handle_output_redirection(t_command *cmd)
 int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 {
 	int fd[2];
-	int	ret;
+	int	ret;//zadt hade ela 9bal return dial redirection khass grep mea redirection treturn 2 machi 1
 
 	ret = 0;
 	fd[0] = dup(STDOUT_FILENO);
@@ -173,5 +173,5 @@ int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 	dup2(fd[1], STDIN_FILENO);
 	close(fd[0]);
 	close(fd[1]);
-	return (ret);
+	return (ret);//return ret machi 0
 }
