@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 17:59:30 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 22:55:12 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,6 @@ void	exit_fct(t_command *liste)
 	if (exit_val == -1)
 		return ;
 	ft_free_all();
-	write(1, "exit\n", 5);
+	write(2, "exit\n", 5);
 	exit(exit_val);
 }

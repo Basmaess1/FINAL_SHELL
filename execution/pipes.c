@@ -71,7 +71,7 @@ static int	wait_all_processes(int *pid, int num_procs, int last_pid)
 		i++;
 	}
 	if (interrupted)
-		write(1, "\n", 1);
+		write(2, "\n", 1);
 	return (final_status);
 }
 

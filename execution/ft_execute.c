@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 01:00:31 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 22:55:03 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,9 +68,9 @@ static int	handle_signal_termination(int status)
 
 	sig = WTERMSIG(status);
 	if (sig == SIGINT)
-		write(1, "\n", 1);
+		write(2, "\n", 1);
 	else if (sig == SIGQUIT)
-		write(1, "Quit (core dumped)\n", 19);
+		write(2, "Quit (core dumped)\n", 19);
 	return (128 + sig);
 }
 
