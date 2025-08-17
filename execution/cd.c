@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 21:18:29 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 00:20:11 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 22:07:50 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	ft_setenv(char *cwd, t_env_struct *env_struct)
 		oldpwd_node = find_env_var(env_struct->env, "OLDPWD");
 		if (oldpwd_node)
 			update_env_value(oldpwd_node, old_path);
-		free(old_path);
+		old_path = NULL;
 	}
 }
 
