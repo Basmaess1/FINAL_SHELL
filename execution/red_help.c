@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 01:08:45 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 01:16:08 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:06:57 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,10 +63,7 @@ int	inthandle_input_redirection(t_command *cmd)
 				close(fd);
 			fd = open(redir->filename, O_RDONLY);
 			if (fd == -1)
-			{
-				perror(redir->filename);
-				return (-1);
-			}
+				return (perror(redir->filename), -1);
 			if (redir->type == TK_HEREDOC)
 				unlink(redir->filename);
 		}

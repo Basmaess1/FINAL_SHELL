@@ -19,7 +19,6 @@ typedef struct s_token		t_token;
 
 typedef enum e_token_type	t_token_type;
 
-
 /* Redirection struct */
 typedef struct s_redir		t_redir;
 
@@ -97,5 +96,7 @@ void			execute_command(t_command *cmd, t_env_struct *env_struct);
 t_redir			*create_redirection(t_token_type type, char *file);
 void			free_redirections(t_redir *redir);
 int				inthandle_input_redirection(t_command *cmd);
+int				pipe_nbr(t_command *liste);
+char			*create_full_path(char *dir, char *cmd);
 
 #endif

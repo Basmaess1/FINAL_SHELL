@@ -12,31 +12,6 @@
 
 #include "execution.h"
 
-// static int	handle_wait_status(int status)
-// {
-// 	int	sig;
-
-// 	if (WIFEXITED(status))
-// 		return (WEXITSTATUS(status));
-// 	if (WIFSIGNALED(status))
-// 	{
-// 		sig = WTERMSIG(status);
-// 		if (sig == SIGINT)
-// 		{
-// 			write(1, "\n", 1);  // Change from fd 2 to fd 1 for consistency
-// 			return (130);        // Return 130 instead of 0
-// 		}
-// 		else if (sig == SIGQUIT)
-// 		{
-// 			write(1, "Quit (core dumped)\n", 19);  // Change from fd 2 to fd 1
-// 			return (131);        // Return 131 for SIGQUIT
-// 		}
-// 		return (128 + sig);
-// 	}
-// 	return (0);
-// }
-
-
 static int	fork_and_execute(t_command *cmd, t_env_struct *env_struct,
 								int prev_fd, int *fd)
 {
@@ -62,28 +37,18 @@ static void	manage_pipes(int *prev_fd, int *fd, int has_next)
 	}
 }
 
-int	pipe_nbr(t_command *liste)
+void	set(int	*interrupted, int *final_status, int flag)
 {
-	t_command	*l;
-	int			i;
-
-	l = liste;
-	i = 0;
-	while (l)
-	{
-		l = l->next;
-		i++;
-	}
-	return (i);
+	*interrupted = 1;
+	if (flag == 0)
+		*final_status = 130;
+	else
+		*final_status = 131;
 }
 
 static int	wait_all_processes(int *pid, int num_procs, int last_pid)
 {
-	int	status;
-	int	final_status = 0;
-	int	interrupted = 0;
-	int	i;
-
+	int (status), (final_status), (interrupted), (i), (sig);
 	i = 0;
 	while (i < num_procs)
 	{
@@ -91,17 +56,11 @@ static int	wait_all_processes(int *pid, int num_procs, int last_pid)
 		{
 			if (WIFSIGNALED(status))
 			{
-				int sig = WTERMSIG(status);
+				sig = WTERMSIG(status);
 				if (sig == SIGINT)
-				{
-					interrupted = 1;
-					final_status = 130;
-				}
+					set(&interrupted, &final_status, 0);
 				else if (sig == SIGQUIT)
-				{
-					interrupted = 1;
-					final_status = 131;
-				}
+					set(&interrupted, &final_status, 1);
 			}
 			else if (WIFEXITED(status) && pid[i] == last_pid && !interrupted)
 				final_status = WEXITSTATUS(status);
@@ -118,9 +77,9 @@ int	pipe_time(t_command *liste, t_env_struct *env_struct)
 	t_command	*current;
 	int			fd[2];
 	int			*pid;
-	int			i, last_pid, prev_fd;
 	int			num_procs;
 
+	int (i), (last_pid), (prev_fd);
 	i = 0;
 	current = liste;
 	num_procs = pipe_nbr(current);

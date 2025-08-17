@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 01:00:37 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 01:04:39 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:20:48 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,19 @@ char	*ft_strcat(char *dest, char *src)
 	}
 	dest[i] = '\0';
 	return (dest);
+}
+
+char	*create_full_path(char *dir, char *cmd)
+{
+	char	*temp;
+	char	*join;
+
+	temp = ft_strjoin(dir, "/");
+	if (!temp)
+		return (NULL);
+	join = ft_strjoin(temp, cmd);
+	temp = NULL;
+	return (join);
 }
 
 int	search_for(char *cmd)

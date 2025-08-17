@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 00:25:17 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 17:59:30 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,9 @@ static int	check_overflow(long long nbr, int digit, int signe)
 
 long long	ft_atoi(char *str, int *flag)
 {
-	int			i;
 	long long	nbr;
-	int			signe;
-	int			digit;
 
+	int (i), (digit), (signe);
 	i = 0;
 	nbr = 0;
 	signe = 1;

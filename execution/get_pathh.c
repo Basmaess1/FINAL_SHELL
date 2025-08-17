@@ -39,7 +39,7 @@ static int	is_directory_error(char *cmd, struct stat *filestat)
 	if (S_ISDIR(filestat->st_mode))
 	{
 		write(2, cmd, ft_strlen(cmd));
-		write(2, ": Is a directory\n", 17);
+		write(2, ": is a directory\n", 17);
 		exit (126);
 	}
 	return (0);
@@ -69,23 +69,17 @@ static char	*search_in_path(char **path_dirs, char *cmd)
 	int			i;
 	char		*tmp;
 	struct stat	filestat;
-	char		*temp;
 	char		*join;
 
 	tmp = NULL;
 	i = 0;
 	while (path_dirs[i])
 	{
-		join = NULL;
-		temp = ft_strjoin(path_dirs[i], "/");
-		if (!temp)
-			return (NULL);
-		join = ft_strjoin(temp, cmd);
-		temp = NULL;
+		join = create_full_path(path_dirs[i], cmd);
 		if (!join)
 			return (NULL);
-		if (stat(join, &filestat) == 0 && !S_ISDIR(filestat.st_mode)
-			&& access(join, F_OK) == 0)
+		if (stat(join, &filestat) == 0
+			&& !S_ISDIR(filestat.st_mode) && access(join, F_OK) == 0)
 		{
 			if (access(join, X_OK) == 0)
 				return (join);

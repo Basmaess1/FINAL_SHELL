@@ -48,10 +48,7 @@ int	handle_input_redirection(t_command *cmd)
 				close(fd);
 			fd = open(redir->filename, O_RDONLY);
 			if (fd == -1)
-			{
-				perror(redir->filename);
-				return (-1);
-			}
+				return (perror(redir->filename), -1);
 			if (redir->type == TK_HEREDOC)
 				unlink(redir->filename);
 		}
@@ -101,9 +98,7 @@ void	close_files(int *fd)
 
 int	execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 {
-	int	fd[2];
-	int	exit_status;
-
+	int (fd[2]), (exit_status);
 	exit_status = 0;
 	fd[0] = dup(STDOUT_FILENO);
 	fd[1] = dup(STDIN_FILENO);
@@ -127,6 +122,5 @@ int	execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 	{
 		exit_status = ft_execute_command(cmd, env_struct);
 	}
-	close_files(fd);
-	return (exit_status);
+	return ((close_files(fd)), exit_status);
 }

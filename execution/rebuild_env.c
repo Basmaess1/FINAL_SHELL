@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:52:38 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 00:38:02 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:02:08 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,9 +66,8 @@ char	**rebuild_envv(t_env *env)
 char	**copy_of_env(char **env)
 {
 	char	**s;
-	int		i;
-	int		j;
 
+	int (i), (j);
 	i = 0;
 	while (env[i])
 		i++;
@@ -90,8 +89,7 @@ char	**copy_of_env(char **env)
 		}
 		i++;
 	}
-	s[i] = NULL;
-	return (s);
+	return ((s[i] = NULL), s);
 }
 
 t_env_struct	*init_env_struct(char **env)

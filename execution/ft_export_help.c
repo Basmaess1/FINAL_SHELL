@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:31:45 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 00:24:13 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 17:34:48 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ static int	process_export_arg(char *arg, t_env_struct *env_struct)
 	var_name = extract_var_name(arg);
 	if (!is_valid_name(var_name))
 	{
-		ft_putstr_fd("export: `", 2);
+		ft_putstr_fd("export: ", 2);
 		ft_putstr_fd(arg, 2);
 		ft_putstr_fd("': not a valid identifier\n", 2);
 		var_name = NULL;

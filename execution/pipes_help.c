@@ -6,11 +6,26 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 01:05:43 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 01:07:24 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:30:54 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
+
+int	pipe_nbr(t_command *liste)
+{
+	t_command	*l;
+	int			i;
+
+	l = liste;
+	i = 0;
+	while (l)
+	{
+		l = l->next;
+		i++;
+	}
+	return (i);
+}
 
 void	setup_child_pipes(int prev_fd, int *fd, int has_next)
 {
@@ -25,6 +40,16 @@ void	setup_child_pipes(int prev_fd, int *fd, int has_next)
 		dup2(fd[1], STDOUT_FILENO);
 		close(fd[1]);
 	}
+}
+
+void	fail_execve(char	*cmd_path)
+{
+	perror(cmd_path);
+	ft_free_all();
+	if (errno == EACCES)
+		exit(126);
+	else
+		exit(127);
 }
 
 void	execute_command(t_command *cmd, t_env_struct *env_struct)
@@ -52,12 +77,7 @@ void	execute_command(t_command *cmd, t_env_struct *env_struct)
 		exit(127);
 	}
 	execve(cmd_path, cmd->argv, env_struct->envv);
-	perror(cmd_path);
-	ft_free_all();
-	if (errno == EACCES)
-		exit(126);
-	else
-		exit(127);
+	fail_execve(cmd_path);
 }
 
 void	child_process(t_command *cmd, t_env_struct *env_struct,
