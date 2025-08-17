@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 21:18:29 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 22:21:11 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 22:39:31 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	ft_cd(t_command *liste, t_env_struct *env_struct)
 	char	*cwd;
 
 	if (liste->args_nbr == 1)
-		return(0);
+		return (0);
 	if (liste->args_nbr > 2)
 	{
 		write(2, "cd: too many arguments\n", 23);

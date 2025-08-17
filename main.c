@@ -6,14 +6,15 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 22:06:06 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 22:45:38 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-int g_status = 0;
 
-void sig_handler(int sig)
+int	g_status = 0;
+
+void	sig_handler(int sig)
 {
 	(void)sig;
 	write(1, "\n", 1);
@@ -23,12 +24,10 @@ void sig_handler(int sig)
 	g_status = 130;
 }
 
-
-
-int handle_global_status(int current_exit_status)
+int	handle_global_status(int current_exit_status)
 {
-	int exit_status;
-	
+	int	exit_status;
+
 	exit_status = current_exit_status;
 	if (g_status == 130)
 	{
@@ -38,10 +37,10 @@ int handle_global_status(int current_exit_status)
 	return (exit_status);
 }
 
-int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
+int	process_input_line(char *line, t_env_struct *env_struct, int exit_status)
 {
-	t_token *tokens;
-	t_command *cmds;
+	t_token		*tokens;
+	t_command	*cmds;
 
 	tokens = tokenize(line);
 	if (!tokens)
@@ -64,15 +63,13 @@ int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
 		return (130);
 	}
 	exit_status = fct(cmds, env_struct);
-	tokens = NULL;
-	cmds = NULL;
-	return (exit_status);
+	return (tokens = NULL, cmds = NULL, exit_status);
 }
 
-int shell_loop(t_env_struct *env_struct)
+int	shell_loop(t_env_struct *env_struct)
 {
-	char *line;
-	int exit_status;
+	char	*line;
+	int		exit_status;
 
 	exit_status = 0;
 	while (1)
@@ -83,12 +80,12 @@ int shell_loop(t_env_struct *env_struct)
 		if (!line)
 		{
 			write(2, "exit\n", 5);
-			break;
+			break ;
 		}
 		if (!*line)
 		{
 			free(line);
-			continue;
+			continue ;
 		}
 		add_history(line);
 		exit_status = process_input_line(line, env_struct, exit_status);
@@ -97,19 +94,17 @@ int shell_loop(t_env_struct *env_struct)
 	return (exit_status);
 }
 
-int main(int ac, char **av, char **env)
+int	main(int ac, char **av, char **env)
 {
-	t_env_struct *env_struct;
-	int exit_status;
-	(void)av;
-	(void)ac;
+	t_env_struct	*env_struct;
+	int				exit_status;
 
+	(void)av;
+	if (ac != 1)
+		return (1);
 	env_struct = init_env_struct(env);
 	exit_status = shell_loop(env_struct);
 	g_status = exit_status;
 	ft_free_all();
 	return (g_status);
 }
-
-
-

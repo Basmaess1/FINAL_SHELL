@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 13:45:26 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/17 21:42:43 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 22:37:47 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ char	*random_fct(void)
 void	heredoc_child_process(int fd, char *delimiter)
 {
 	char	*str;
-	
+
 	signal(SIGINT, signal_heredoc);
 	while (1)
 	{
@@ -71,8 +71,8 @@ void	heredoc_child_process(int fd, char *delimiter)
 int	single_heredoc(t_redir *red)
 {
 	char	*filename;
-	
-	int		(fd), (pid), (status);
+
+	int (fd), (pid), (status);
 	status = 0;
 	filename = random_fct();
 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
@@ -80,13 +80,11 @@ int	single_heredoc(t_redir *red)
 		return (perror(filename), filename = NULL, 1);
 	*static_fd() = fd;
 	signal(SIGINT, SIG_IGN);
-	pid = fork();//we have to check for <0
+	pid = fork();
 	if (pid == -1)
 		return (perror("fork"), 0);
 	if (pid == 0)
-	{
 		heredoc_child_process(fd, red->filename);
-	}
 	wait(&status);
 	if (WIFSIGNALED(status))
 	{
@@ -94,10 +92,7 @@ int	single_heredoc(t_redir *red)
 			return (130);
 	}
 	else if (WIFEXITED(status))
-	{
-		close(fd);
-		red->filename = ft_strdup(filename);
-		return (WEXITSTATUS(status));
-	}
+		return (close(fd), red->filename = ft_strdup(filename),
+			WEXITSTATUS(status));
 	return (0);
 }

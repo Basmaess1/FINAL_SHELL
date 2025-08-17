@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 21:08:24 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/17 21:45:52 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 22:35:53 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,5 +57,5 @@ void	ft_free_all(void)
 		free(curr);
 		curr = tmp;
 	}
-	// head->next = NULL;
+	head->next = NULL;
 }
