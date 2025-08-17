@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:48:15 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/15 14:00:21 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:14:52 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,6 @@ char	*ft_itoa(int n)
 	num = n;
 	length = len(n);
 	str = (char *)ft_malloc((length + 1) * sizeof(char));
-	if (!str)
-		return (NULL);
 	str[length] = '\0';
 	if (num == 0)
 		return (handle_zero(str));

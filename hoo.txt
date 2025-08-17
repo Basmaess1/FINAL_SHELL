@@ -1,9 +1,0 @@
-Makefile
-execution
-hoo.txt
-main.c
-minishell.h
-parsing
-print.c
-readline.supp
-test.c

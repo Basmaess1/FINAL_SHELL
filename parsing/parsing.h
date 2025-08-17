@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/16 20:48:27 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:18:30 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,6 @@ char			*expand_var(const char *arg, int exit_status);
 int				handle_heredoc(t_command *cmd);
 int				single_heredoc(t_redir *red);
 char			*random_fct(void);
-// void			ft_signal(void);
 void			signal_heredoc(int sig);
 /*heredoc_util*/
 

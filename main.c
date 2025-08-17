@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 23:12:09 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:18:07 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
     tokens = tokenize(line);
     if (!tokens)
         return (token_status(2));
-    // print_tokens(tokens);
     if (check_syntax(tokens))
     {
         tokens = NULL;
@@ -58,7 +57,6 @@ int process_input_line(char *line, t_env_struct *env_struct, int exit_status)
         tokens = NULL;
         return (token_status(2));
     }
-    // print_commands(cmds);
     if (!handle_heredoc(cmds))
     {
         tokens = NULL;

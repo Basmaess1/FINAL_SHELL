@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 21:08:24 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/15 14:01:46 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:14:39 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,5 @@ void	ft_free_all(void)
 		free(curr);
 		curr = tmp;
 	}
+	// head->next = NULL;
 }

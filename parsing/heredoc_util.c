@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 13:45:26 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/15 18:07:14 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 18:08:39 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ char	*random_fct(void)
 
 	i = 0;
 	fd = open("/dev/random", O_RDONLY);
-	while (i < 9)
+	while (i < 8)
 	{
 		read(fd, &buffer, 1);
 		if (ft_isalnum(buffer))
@@ -71,32 +71,16 @@ void	heredoc_child_process(int fd, char *delimiter)
 int	single_heredoc(t_redir *red)
 {
 	char	*filename;
-	int		fd, pid, status;
 	
+	int		(fd), (pid), (status);
 	status = 0;
 	filename = random_fct();
-	if (!filename)
-	{
-		perror("heredoc: random_fct");
-		return (1);
-	}
 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
 	if (fd < 0)
-	{
-		perror("heredoc: open");
-		free(filename);
-		return (1);
-	}
+		return (perror("heredoc: open"),filename = NULL, 1);
 	*static_fd() = fd;
 	signal(SIGINT, SIG_IGN);
-	pid = fork();
-	if (pid < 0)
-	{
-		perror("heredoc: fork");
-		close(fd);
-		free(filename);
-		return (1);
-	}
+	pid = fork();//we have to check for <0
 	if (pid == 0)
 	{
 		heredoc_child_process(fd, red->filename);
@@ -115,44 +99,3 @@ int	single_heredoc(t_redir *red)
 	}
 	return (0);
 }
-// int	single_heredoc(t_redir *red)
-// {
-// 	char	*str;
-// 	char	*filename;
-
-// 	int (fd), (pid), (status);
-// 	status = 0;
-// 	filename = random_fct();
-// 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
-// 	*static_fd() = fd;
-// 	signal(SIGINT, SIG_IGN);
-// 	pid = fork();
-// 	if (pid == 0)
-// 	{
-// 		signal(SIGINT, signal_heredoc);
-// 		while (1)
-// 		{
-// 			str = readline(">");
-// 			if (!str || (ft_strcmp(str, red->filename) == 0))
-// 				break ;
-// 			write(fd, str, ft_strlen(str));
-// 			write(fd, "\n", 1);
-// 		}
-// 		close(fd);
-// 		ft_free_all();
-// 		exit(0);
-// 	}
-// 	wait(&status);//just one child
-// 	if (WIFSIGNALED(status))//ctrc 130
-// 	{
-// 		if (WTERMSIG(status) == SIGINT)
-// 			return (130);
-// 	}
-// 	else if (WIFEXITED(status))//normal 0
-// 	{
-// 		close(fd);
-// 		red->filename = ft_strdup(filename);
-// 		return (WEXITSTATUS(status));//0
-// 	}
-// 	return (0);
-// }

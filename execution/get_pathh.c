@@ -39,7 +39,7 @@ static int	is_directory_error(char *cmd, struct stat *filestat)
 	if (S_ISDIR(filestat->st_mode))
 	{
 		write(2, cmd, ft_strlen(cmd));
-		write(2, ": is a directory\n", 17);
+		write(2, ": Is a directory\n", 17);
 		exit (126);
 	}
 	return (0);
