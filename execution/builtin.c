@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:20:37 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 21:01:35 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/17 22:16:28 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	execute_builtin(t_command *liste, t_env_struct *env_struct)
 		exit_status = ft_export(liste, env_struct);
 	else if (ft_strcmp(liste->argv[0], "unset") == 0)
 		exit_status = ft_unset(liste, env_struct);
-	else if (ft_strcmp(liste->argv[0], "cd") == 0 && liste->argv[1])
+	else if (ft_strcmp(liste->argv[0], "cd") == 0)
 		exit_status = ft_cd(liste, env_struct);
 	else if (ft_strcmp(liste->argv[0], "exit") == 0)
 		exit_fct(liste);
