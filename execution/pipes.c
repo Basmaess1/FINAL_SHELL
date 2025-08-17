@@ -12,26 +12,30 @@
 
 #include "execution.h"
 
-static int	handle_wait_status(int status)
-{
-	int	sig;
+// static int	handle_wait_status(int status)
+// {
+// 	int	sig;
 
-	if (WIFEXITED(status))
-		return (WEXITSTATUS(status));
-	if (WIFSIGNALED(status))
-	{
-		sig = WTERMSIG(status);
-		if (sig == SIGINT)
-		{
-			write(2, "\n", 1);
-			return (0);
-		}
-		else if (sig == SIGQUIT)
-			write(2, "Quit (core dumped)\n", 19);
-		return (128 + sig);
-	}
-	return (0);
-}
+// 	if (WIFEXITED(status))
+// 		return (WEXITSTATUS(status));
+// 	if (WIFSIGNALED(status))
+// 	{
+// 		sig = WTERMSIG(status);
+// 		if (sig == SIGINT)
+// 		{
+// 			write(1, "\n", 1);  // Change from fd 2 to fd 1 for consistency
+// 			return (130);        // Return 130 instead of 0
+// 		}
+// 		else if (sig == SIGQUIT)
+// 		{
+// 			write(1, "Quit (core dumped)\n", 19);  // Change from fd 2 to fd 1
+// 			return (131);        // Return 131 for SIGQUIT
+// 		}
+// 		return (128 + sig);
+// 	}
+// 	return (0);
+// }
+
 
 static int	fork_and_execute(t_command *cmd, t_env_struct *env_struct,
 								int prev_fd, int *fd)
@@ -73,16 +77,54 @@ int	pipe_nbr(t_command *liste)
 	return (i);
 }
 
+static int	wait_all_processes(int *pid, int num_procs, int last_pid)
+{
+	int	status;
+	int	final_status = 0;
+	int	interrupted = 0;
+	int	i;
+
+	i = 0;
+	while (i < num_procs)
+	{
+		if (waitpid(pid[i], &status, 0) == pid[i])
+		{
+			if (WIFSIGNALED(status))
+			{
+				int sig = WTERMSIG(status);
+				if (sig == SIGINT)
+				{
+					interrupted = 1;
+					final_status = 130;
+				}
+				else if (sig == SIGQUIT)
+				{
+					interrupted = 1;
+					final_status = 131;
+				}
+			}
+			else if (WIFEXITED(status) && pid[i] == last_pid && !interrupted)
+				final_status = WEXITSTATUS(status);
+		}
+		i++;
+	}
+	if (interrupted)
+		write(1, "\n", 1);
+	return (final_status);
+}
+
 int	pipe_time(t_command *liste, t_env_struct *env_struct)
 {
 	t_command	*current;
 	int			fd[2];
 	int			*pid;
+	int			i, last_pid, prev_fd;
+	int			num_procs;
 
-	int (i), last_pid, status, prev_fd;
 	i = 0;
 	current = liste;
-	pid = ft_malloc(pipe_nbr(current) * sizeof(int));
+	num_procs = pipe_nbr(current);
+	pid = ft_malloc(num_procs * sizeof(int));
 	prev_fd = -1;
 	while (current)
 	{
@@ -96,8 +138,5 @@ int	pipe_time(t_command *liste, t_env_struct *env_struct)
 		current = current->next;
 		i++;
 	}
-	waitpid(last_pid, &status, 0);
-	while (wait(NULL) > 0)
-		;
-	return (handle_wait_status(status));
+	return (wait_all_processes(pid, num_procs, last_pid));
 }

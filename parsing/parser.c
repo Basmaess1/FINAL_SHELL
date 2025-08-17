@@ -58,6 +58,7 @@ t_token	*parse_single_command(t_command *cmd, t_token *tokens, int exit_status)
 	char	*expanded;
 	int		redir_index;
 
+	(void )redir_index;
 	redir_index = 0;
 	argc = 0;
 	cmd->args_nbr = 0;
