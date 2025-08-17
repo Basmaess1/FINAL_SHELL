@@ -18,8 +18,9 @@ static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 	if (!ft_getenv(lst))
 	{
 		ft_putstr_fd("", 2);
+		ft_putstr_fd("minishell:", 2);
 		ft_putstr_fd(cmd_name, 2);
-		ft_putstr_fd("minishell: No such file or directory\n", 2);
+		ft_putstr_fd(": No such file or directory\n", 2);
 		ft_free_all();
 		exit(127);
 	}
