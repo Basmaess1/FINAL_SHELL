@@ -50,44 +50,93 @@ char	*random_fct(void)
 	return (ft_strjoin("/tmp/", str));
 }
 
-int	single_heredoc(t_redir *red)
+void	heredoc_child_process(int fd, char *delimiter)
 {
 	char	*str;
-	char	*filename;
+	
+	signal(SIGINT, signal_heredoc);
+	while (1)
+	{
+		str = readline(">");
+		if (!str || (ft_strcmp(str, delimiter) == 0))
+			break ;
+		write(fd, str, ft_strlen(str));
+		write(fd, "\n", 1);
+	}
+	close(fd);
+	ft_free_all();
+	exit(0);
+}
 
-	int (fd), (pid), (status);
+int	single_heredoc(t_redir *red)
+{
+	char	*filename;
+	int		fd, pid, status;
+	
 	status = 0;
 	filename = random_fct();
 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
 	*static_fd() = fd;
+	
 	signal(SIGINT, SIG_IGN);
 	pid = fork();
 	if (pid == 0)
 	{
-		signal(SIGINT, signal_heredoc);
-		while (1)
-		{
-			str = readline(">");
-			if (!str || (ft_strcmp(str, red->filename) == 0))
-				break ;
-			write(fd, str, ft_strlen(str));
-			write(fd, "\n", 1);
-		}
-		close(fd);
-		ft_free_all();
-		exit(0);
+		heredoc_child_process(fd, red->filename);
 	}
-	wait(&status);//just one child
-	if (WIFSIGNALED(status))//ctrc 130
+	
+	wait(&status);
+	if (WIFSIGNALED(status))
 	{
 		if (WTERMSIG(status) == SIGINT)
 			return (130);
 	}
-	else if (WIFEXITED(status))//normal 0
+	else if (WIFEXITED(status))
 	{
 		close(fd);
 		red->filename = ft_strdup(filename);
-		return (WEXITSTATUS(status));//0
+		return (WEXITSTATUS(status));
 	}
 	return (0);
 }
+// int	single_heredoc(t_redir *red)
+// {
+// 	char	*str;
+// 	char	*filename;
+
+// 	int (fd), (pid), (status);
+// 	status = 0;
+// 	filename = random_fct();
+// 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
+// 	*static_fd() = fd;
+// 	signal(SIGINT, SIG_IGN);
+// 	pid = fork();
+// 	if (pid == 0)
+// 	{
+// 		signal(SIGINT, signal_heredoc);
+// 		while (1)
+// 		{
+// 			str = readline(">");
+// 			if (!str || (ft_strcmp(str, red->filename) == 0))
+// 				break ;
+// 			write(fd, str, ft_strlen(str));
+// 			write(fd, "\n", 1);
+// 		}
+// 		close(fd);
+// 		ft_free_all();
+// 		exit(0);
+// 	}
+// 	wait(&status);//just one child
+// 	if (WIFSIGNALED(status))//ctrc 130
+// 	{
+// 		if (WTERMSIG(status) == SIGINT)
+// 			return (130);
+// 	}
+// 	else if (WIFEXITED(status))//normal 0
+// 	{
+// 		close(fd);
+// 		red->filename = ft_strdup(filename);
+// 		return (WEXITSTATUS(status));//0
+// 	}
+// 	return (0);
+// }
