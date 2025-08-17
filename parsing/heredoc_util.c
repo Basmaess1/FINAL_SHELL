@@ -75,16 +75,32 @@ int	single_heredoc(t_redir *red)
 	
 	status = 0;
 	filename = random_fct();
+	if (!filename)
+	{
+		perror("heredoc: random_fct");
+		return (1);
+	}
 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
+	if (fd < 0)
+	{
+		perror("heredoc: open");
+		free(filename);
+		return (1);
+	}
 	*static_fd() = fd;
-	
 	signal(SIGINT, SIG_IGN);
 	pid = fork();
+	if (pid < 0)
+	{
+		perror("heredoc: fork");
+		close(fd);
+		free(filename);
+		return (1);
+	}
 	if (pid == 0)
 	{
 		heredoc_child_process(fd, red->filename);
 	}
-	
 	wait(&status);
 	if (WIFSIGNALED(status))
 	{
