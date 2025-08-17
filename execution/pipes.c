@@ -50,6 +50,9 @@ static int	wait_all_processes(int *pid, int num_procs, int last_pid)
 {
 	int (status), (final_status), (interrupted), (i), (sig);
 	i = 0;
+	interrupted = 0;
+	status = 0;
+	final_status = 0;
 	while (i < num_procs)
 	{
 		if (waitpid(pid[i], &status, 0) == pid[i])

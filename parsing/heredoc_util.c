@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc_util.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 13:45:26 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/17 18:08:39 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 21:42:43 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,10 +77,12 @@ int	single_heredoc(t_redir *red)
 	filename = random_fct();
 	fd = open(filename, O_CREAT | O_WRONLY, 0664);
 	if (fd < 0)
-		return (perror("heredoc: open"),filename = NULL, 1);
+		return (perror(filename), filename = NULL, 1);
 	*static_fd() = fd;
 	signal(SIGINT, SIG_IGN);
 	pid = fork();//we have to check for <0
+	if (pid == -1)
+		return (perror("fork"), 0);
 	if (pid == 0)
 	{
 		heredoc_child_process(fd, red->filename);
