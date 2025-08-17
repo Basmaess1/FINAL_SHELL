@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:20:37 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:25:40 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/16 21:01:35 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	execute_builtin(t_command *liste, t_env_struct *env_struct)
 
 	exit_status = 0;
 	if (ft_strcmp(liste->argv[0], "echo") == 0)
-		exit_status = ft_echo(liste);//zadt hna gher return
+		exit_status = ft_echo(liste);
 	else if (ft_strcmp(liste->argv[0], "pwd") == 0)
 		exit_status = get_path(env_struct);
 	else if (ft_strcmp(liste->argv[0], "env") == 0)
@@ -54,5 +54,6 @@ int	execute_builtin(t_command *liste, t_env_struct *env_struct)
 		exit_status = ft_cd(liste, env_struct);
 	else if (ft_strcmp(liste->argv[0], "exit") == 0)
 		exit_fct(liste);
+	g_status = exit_status;
 	return (exit_status);
 }

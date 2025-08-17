@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rebuild_env.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:52:38 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:24:20 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 00:38:02 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,18 +63,18 @@ char	**rebuild_envv(t_env *env)
 	return (envv);
 }
 
-char **copy_of_env(char **env)
+char	**copy_of_env(char **env)
 {
-	char **s;
-	int i;
-	int j;
+	char	**s;
+	int		i;
+	int		j;
 
 	i = 0;
 	while (env[i])
 		i++;
 	s = ft_malloc(sizeof(char *) * (i + 1));
 	i = 0;
-	while(env[i])
+	while (env[i])
 	{
 		s[i] = ft_strdup(env[i]);
 		if (!s[i])
@@ -82,11 +82,11 @@ char **copy_of_env(char **env)
 			j = 0;
 			while (j < i)
 			{
-                s[j] = NULL;
+				s[j] = NULL;
 				j++;
 			}
-            s = NULL;
-			return NULL;
+			s = NULL;
+			return (NULL);
 		}
 		i++;
 	}
@@ -94,12 +94,12 @@ char **copy_of_env(char **env)
 	return (s);
 }
 
-t_env_struct *init_env_struct(char **env)
+t_env_struct	*init_env_struct(char **env)
 {
-    t_env_struct *env_struct;
-    
-    env_struct = ft_malloc(sizeof(t_env_struct));
-    env_struct->env = env_to_liste(env);
-    env_struct->envv = copy_of_env(env);
-    return (env_struct);
+	t_env_struct	*env_struct;
+
+	env_struct = ft_malloc(sizeof(t_env_struct));
+	env_struct->env = env_to_liste(env);
+	env_struct->envv = copy_of_env(env);
+	return (env_struct);
 }

@@ -21,4 +21,5 @@
 extern int g_status;
 
 void sig_handler(int sig);
+void sig_handler_child(int sig);
 #endif

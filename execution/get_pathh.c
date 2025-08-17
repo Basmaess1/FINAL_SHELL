@@ -64,16 +64,10 @@ static char	*validate_absolute_path(char *cmd)
 	return (ft_strdup(cmd));
 }
 
-// static char	*test_path_combination(char *dir, char *cmd, char **tmp)
-// {
-	
-// 	return (*tmp);
-// }
-
 static char	*search_in_path(char **path_dirs, char *cmd)
 {
-	int		i;
-	char	*tmp;
+	int			i;
+	char		*tmp;
 	struct stat	filestat;
 	char		*temp;
 	char		*join;

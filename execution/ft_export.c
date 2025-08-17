@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:58:30 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:29:31 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 00:32:11 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ char	*extract_var_value(char *arg)
 {
 	char	*equal;
 
-	equal = strchr(arg, '='); //ft_str
+	equal = strchr(arg, '=');
 	if (!equal)
 		return (NULL);
 	return (ft_strdup(equal + 1));

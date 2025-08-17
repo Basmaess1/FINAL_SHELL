@@ -1,79 +1,42 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   redirection.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/16 20:55:11 by nbenhssi          #+#    #+#             */
+/*   Updated: 2025/08/16 20:55:11 by nbenhssi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "execution.h"
 
-t_redir *create_redirection(t_token_type type, char *file)
+static int	open_redirect_file(t_redir *redir)
 {
-	t_redir *redir;
+	int	fd;
+	int	flags;
 
-	redir = ft_malloc(sizeof(t_redir));
-	redir->type = type;
-	redir->filename = ft_strdup(file);
-	if (!redir->filename)
-	{
-		redir = NULL;
-		return NULL;
-	}
-	redir->next = NULL;
-	return redir;
-}
-
-void add_input_redirection(t_command *cmd, t_redir *redir)
-{
-	if (!cmd || !redir)
-		return ;
-	
-	if (!cmd->in_redir)
-	{
-		cmd->in_redir = redir;
-	}
+	flags = O_WRONLY | O_CREAT;
+	if (redir->type == TK_GREAT)
+		flags |= O_TRUNC;
+	else if (redir->type == TK_DGREAT)
+		flags |= O_APPEND;
 	else
+		return (-1);
+	fd = open(redir->filename, flags, 0644);
+	if (fd == -1)
 	{
-		t_redir *current = cmd->in_redir;
-		while (current->next)
-			current = current->next;
-		current->next = redir;
+		perror(redir->filename);
+		return (-1);
 	}
+	return (fd);
 }
 
-void add_output_redirection(t_command *cmd, t_redir *redir)
+int	handle_input_redirection(t_command *cmd)
 {
-	if (!cmd || !redir)
-		return;
-	if (!cmd->out_redir)
-	{
-		cmd->out_redir = redir;
-	}
-	else
-	{
-		t_redir *current = cmd->out_redir;
-		while (current->next)
-			current = current->next;
-		current->next = redir;
-	}
-}
-
-void free_redirections(t_redir *redir)
-{
-	t_redir *current = redir;
-	t_redir *next;
-	
-	while (current)
-	{
-		next = current->next;
-		free(current->filename);
-		free(current);
-		current = next;
-	}
-}
-
-int has_redirections(t_command *cmd)
-{
-	return (cmd && (cmd->in_redir != NULL || cmd->out_redir != NULL));
-}
-
-int handle_input_redirection(t_command *cmd)
-{
-	t_redir *redir;
-	int fd;
+	t_redir	*redir;
+	int		fd;
 
 	fd = -1;
 	redir = cmd->in_redir;
@@ -99,28 +62,7 @@ int handle_input_redirection(t_command *cmd)
 		dup2(fd, STDIN_FILENO);
 		close(fd);
 	}
-	return 0;
-}
-
-static int	open_redirect_file(t_redir *redir)
-{
-	int	fd;
-	int	flags;
-
-	flags = O_WRONLY | O_CREAT;
-	if (redir->type == TK_GREAT)
-		flags |= O_TRUNC;
-	else if (redir->type == TK_DGREAT)
-		flags |= O_APPEND;
-	else
-		return (-1);
-	fd = open(redir->filename, flags, 0644);
-	if (fd == -1)
-	{
-		perror(redir->filename);
-		return (-1);
-	}
-	return (fd);
+	return (0);
 }
 
 int	handle_output_redirection(t_command *cmd)
@@ -149,8 +91,7 @@ int	handle_output_redirection(t_command *cmd)
 	return (0);
 }
 
-
-void close_files(int *fd)
+void	close_files(int *fd)
 {
 	dup2(fd[0], STDOUT_FILENO);
 	dup2(fd[1], STDIN_FILENO);
@@ -158,11 +99,12 @@ void close_files(int *fd)
 	close(fd[1]);
 }
 
-int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
+int	execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 {
-	int fd[2];
-	int exit_status= 0;
+	int	fd[2];
+	int	exit_status;
 
+	exit_status = 0;
 	fd[0] = dup(STDOUT_FILENO);
 	fd[1] = dup(STDIN_FILENO);
 	if (handle_input_redirection(cmd) == -1)
@@ -179,7 +121,7 @@ int execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct)
 		;
 	else if (is_builtin(cmd->argv[0]))
 	{
-		exit_status= execute_builtin(cmd, env_struct);
+		exit_status = execute_builtin(cmd, env_struct);
 	}
 	else
 	{

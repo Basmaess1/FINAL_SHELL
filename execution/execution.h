@@ -11,79 +11,91 @@
 /* ************************************************************************** */
 
 #ifndef EXECUTION_H
-#define EXECUTION_H
+# define EXECUTION_H
 
-#include "../minishell.h"
+# include "../minishell.h"
 
-typedef struct s_token t_token;
+typedef struct s_token		t_token;
+
+typedef enum e_token_type	t_token_type;
+
 
 /* Redirection struct */
-typedef struct s_redir t_redir;
+typedef struct s_redir		t_redir;
 
 typedef struct s_env{
-	char *var;
-	char *value;
-	struct s_env *next;
+	char			*var;
+	char			*value;
+	struct s_env	*next;
 }	t_env;
 
 typedef struct s_env_struct{
-	t_env *env;
-	char **envv;
+	t_env	*env;
+	char	**envv;
 }t_env_struct;
 
-
 /* Command struct */
-typedef struct s_command t_command;
+typedef struct s_command	t_command;
 /*rebuild_env*/
-char	**rebuild_envv(t_env *env);
-char **copy_of_env(char **env);
-t_env_struct *init_env_struct(char **env);
+char			**rebuild_envv(t_env *env);
+char			**copy_of_env(char **env);
+t_env_struct	*init_env_struct(char **env);
 /*lists*/
-void	create_node(t_env **l, char *str);
-t_env	*env_to_liste(char **env);
-void	replace_last_node(t_env *l);
+void			create_node(t_env **l, char *str);
+t_env			*env_to_liste(char **env);
+void			replace_last_node(t_env *l);
 /*util_split*/
-char	**ft_split(const char *s, char c);
+char			**ft_split(const char *s, char c);
 /*utils*/
-int		ft_strlen1(const char *s, int flag);
-char	*ft_strdup1(const char *s, int flag);
-void setup_signals(void);
+int				ft_strlen1(const char *s, int flag);
+char			*ft_strdup1(const char *s, int flag);
+void			setup_signals(void);
 /*pipe*/
-int		pipe_time(t_command *liste, t_env_struct *t);
+int				pipe_time(t_command *liste, t_env_struct *t);
 /*ft_echo*/
-int		check_n(t_command *liste, int *flag);
-int	ft_echo(t_command *liste);
+int				check_n(t_command *liste, int *flag);
+int				ft_echo(t_command *liste);
 /*ft_exit*/
-void	exit_fct(t_command *liste);
+void			exit_fct(t_command *liste);
 /*ft_export*/
-int		ft_export(t_command *liste, t_env_struct *env_struct);
-int		is_valid_name(char *args);
-void	free_envv(char **envv);
+int				ft_export(t_command *liste, t_env_struct *env_struct);
+int				is_valid_name(char *args);
 /*ft_unset*/
-int	ft_unset(t_command *liste, t_env_struct *t);
+int				ft_unset(t_command *liste, t_env_struct *t);
 /*ex*/
-int		fct(t_command *liste, t_env_struct *t);
-int		is_builtin(char *cmd);
-int		execute_builtin(t_command *liste, t_env_struct *env_struct);
+int				fct(t_command *liste, t_env_struct *t);
+int				is_builtin(char *cmd);
+int				execute_builtin(t_command *liste, t_env_struct *env_struct);
 /*execute*/
-char	*ft_strcat(char *dest, char *src);
-int		ft_execute_command(t_command *liste, t_env_struct *env);
+char			*ft_strcat(char *dest, char *src);
+int				ft_execute_command(t_command *liste, t_env_struct *env);
 /*redirection*/
-int		execute_single_with_redirections(t_command *cmd, t_env_struct *env_struct);
-int		has_redirections(t_command *cmd);
-int		handle_output_redirection(t_command *cmd);
-int		handle_input_redirection(t_command *cmd);
+int				execute_single_with_redirections(t_command *cmd,
+					t_env_struct *env_struct);
+int				has_redirections(t_command *cmd);
+int				handle_output_redirection(t_command *cmd);
+int				handle_input_redirection(t_command *cmd);
+int				ft_cd(t_command *liste, t_env_struct *env_struct);
+int				get_path(t_env_struct *env_struct);
+char			**rebuild_envv(t_env *env);
+int				ft_export1(t_command *liste, t_env_struct *env_struct);
+char			*extract_var_name(char *arg);
+char			*extract_var_value(char *arg);
+char			*get_pathh(t_command *liste, char **env);
+int				ft_strncmp(const char *s1, const char *s2, size_t n);
+int				search_for(char *cmd);
+char			*ft_getenv(char **env);
+char			*ft_strrchr(const char *s, int c);
 
-int	ft_cd(t_command *liste, t_env_struct *env_struct);
-int	get_path(t_env_struct *env_struct);
-char	**rebuild_envv(t_env *env);
-int		ft_export1(t_command *liste, t_env_struct *env_struct);
-char	*extract_var_name(char *arg);
-char	*extract_var_value(char *arg);
-char	*get_pathh(t_command *liste,char **env);
-int	ft_strncmp(const char *s1, const char *s2, size_t n);
-int	search_for(char *cmd);
-char	*ft_getenv(char **env);
-char	*ft_strrchr(const char *s, int c);
+char			*ft_strcat(char *dest, char *src);
+char			*ft_strchr(const char *s, int c);
+int				search_for(char *cmd);
+void			setup_child_pipes(int prev_fd, int *fd, int has_next);
+void			child_process(t_command *cmd, t_env_struct *env_struct,
+					int prev_fd, int *fd);
+void			execute_command(t_command *cmd, t_env_struct *env_struct);
+t_redir			*create_redirection(t_token_type type, char *file);
+void			free_redirections(t_redir *redir);
+int				inthandle_input_redirection(t_command *cmd);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_help.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:31:45 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:22:01 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 00:24:13 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	add_back(char *var_name, char *value, t_env **env)
 	if (value)
 	{
 		if (env_node->value)
-			env_node->value= NULL;
+			env_node->value = NULL;
 		env_node->value = ft_strdup(value);
 	}
 }
@@ -80,7 +80,7 @@ static int	process_export_arg(char *arg, t_env_struct *env_struct)
 	var_name = extract_var_name(arg);
 	if (!is_valid_name(var_name))
 	{
-		ft_putstr_fd("export: `", 2);//khass b write w dere had ` machu '
+		ft_putstr_fd("export: `", 2);
 		ft_putstr_fd(arg, 2);
 		ft_putstr_fd("': not a valid identifier\n", 2);
 		var_name = NULL;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:21:34 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 00:25:17 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ long long	ft_atoi(char *str, int *flag)
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		if(str[i] < '0' || str[i] > '9')
+		if (str[i] < '0' || str[i] > '9')
 			return (*flag = 0, 1);
 		digit = str[i] - '0';
 		if (check_overflow(nbr, digit, signe))
@@ -63,7 +63,7 @@ static void	exit_error(char *arg, int code)
 	else
 	{
 		write(2, "too many arguments\n", 19);
-		exit(1);//exit b 1 ela 9bal exitcode
+		exit(1);
 	}
 	if (code == 2)
 	{
@@ -90,7 +90,7 @@ static int	parse_exit_arg(char *arg)
 void	exit_fct(t_command *liste)
 {
 	int	exit_val;
-	write(1, "exit\n", 5);//khass twrite hna 9bal madkhal
+
 	if (liste->args_nbr == 1)
 	{
 		write(2, "exit\n", 5);
@@ -103,5 +103,6 @@ void	exit_fct(t_command *liste)
 	if (exit_val == -1)
 		return ;
 	ft_free_all();
+	write(1, "exit\n", 5);
 	exit(exit_val);
 }

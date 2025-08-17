@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:39:18 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/16 11:29:12 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 00:00:57 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,8 @@ char	*ft_strdup1(const char *s, int flag)
 	return (str);
 }
 
-void setup_signals(void)
+void	setup_signals(void)
 {
-    signal(SIGINT, sig_handler);
-    signal(SIGQUIT, SIG_IGN);
+	signal(SIGINT, sig_handler);
+	signal(SIGQUIT, SIG_IGN);
 }

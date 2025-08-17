@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 19:04:02 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/16 23:12:09 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,14 @@ int g_status = 0;
 void sig_handler(int sig)
 {
 	(void)sig;
+	write(1, "\n", 1);
 	rl_on_new_line();
-	write(2, "\n", 1);
 	rl_replace_line("", 1);
 	rl_redisplay();
 	g_status = 130;
 }
+
+
 
 int handle_global_status(int current_exit_status)
 {
@@ -103,9 +105,10 @@ int main(int ac, char **av, char **env)
 
     env_struct = init_env_struct(env);
     exit_status = shell_loop(env_struct);
-    printf("exit\n");
+    g_status = exit_status;
+    write(1, "exit\n", 5);
     ft_free_all();
-    return (exit_status);
+    return (g_status);
 }
 
 

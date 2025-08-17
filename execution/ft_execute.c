@@ -3,87 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   ft_execute.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 12:23:33 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 01:00:31 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "execution.h"
-
-char	*ft_strchr(const char *s, int c)
-{
-	int	i;
-
-	i = 0;
-	while (s[i])
-	{
-		if (s[i] == (char)c)
-			return ((char *)(&s[i]));
-		i++;
-	}
-	if (s[i] == c)
-		return ((char *)(&s[i]));
-	return (NULL);
-}
-char	*ft_getenv(char **env)
-{
-	int	i;
-
-	i = 0;
-	while (env[i])
-	{
-		if (strncmp(env[i], "PATH=", 5) == 0)
-		{
-			return (&env[i][5]);
-		}
-		i++;
-	}
-	return (NULL);
-}
-
-char	*ft_strcat(char *dest, char *src)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	j = 0;
-	while (dest[i])
-		i++;
-	while (src[j])
-	{
-		dest[i] = src[j];
-		i++;
-		j++;
-	}
-	dest[i] = '\0';
-	return (dest);
-}
-
-int	search_for(char *cmd)
-{
-	int	i;
-
-	i = 0;
-	if (!cmd)
-		return (0);
-	while (cmd[i])
-	{
-		if (cmd[i] == '/')
-			return (1);
-		i++;
-	}
-	return (0);
-}
 
 static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 {
 	(void)cmd_path;
 	if (!ft_getenv(lst))
 	{
-		// printf("%s: No such file or directory\n", cmd_name);//hado bdlehom  write ela 9bal dok test extra
 		ft_putstr_fd("", 2);
 		ft_putstr_fd(cmd_name, 2);
 		ft_putstr_fd("minishell: No such file or directory\n", 2);
@@ -92,26 +25,14 @@ static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 	}
 	else if (!cmd_path)
 	{
-		// printf("%s: command not found\n", cmd_name);//hta hade
 		ft_putstr_fd("", 2);
 		ft_putstr_fd("minishell:", 2);
 		ft_putstr_fd(cmd_name, 2);
 		ft_putstr_fd(": command not found\n", 2);
 		ft_free_all();
 		exit(127);
-		// if (errno == EACCES)
-		// {
-		// 	printf("%s: Permission denied\n", cmd_name);
-		// 	exit(126);
-		// }
-		// else if (errno == ENOENT)c
-		// {
-		// 	printf("%s: No such file or directory\n", cmd_name);
-		// 	exit(127);
-		// }
 	}
 }
-
 
 static void	execute_child_process(char *cmd_path, char **argv, char **envv)
 {
@@ -120,7 +41,6 @@ static void	execute_child_process(char *cmd_path, char **argv, char **envv)
 	execve(cmd_path, argv, envv);
 	if (errno == EACCES)
 	{
-		// printf("%s: Permission denied\n", argv[0]);
 		ft_putstr_fd("%s", 2);
 		ft_putstr_fd(argv[0], 2);
 		ft_putstr_fd(": Permission denied\n", 2);
@@ -169,11 +89,7 @@ int	ft_execute_command(t_command *liste, t_env_struct *env_struct)
 {
 	char	*cmd_path;
 	pid_t	pid;
-	// int		flag;
-	//int		error_code;
 
-	// if (error_code != 0)
-	// 	return (error_code);
 	signal(SIGINT, SIG_IGN);
 	pid = fork();
 	if (pid == 0)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 21:18:29 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 11:18:11 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/17 00:20:11 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,11 +57,11 @@ int	ft_cd(t_command *liste, t_env_struct *env_struct)
 	if (chdir(liste->argv[1]) == -1)
 	{
 		perror("cd");
-		return 1;
+		return (1);
 	}
 	cwd = getcwd(NULL, 0);
 	ft_setenv(cwd, env_struct);
 	free(cwd);
 	env_struct->envv = rebuild_envv(env_struct->env);
-	return(0);
+	return (0);
 }
