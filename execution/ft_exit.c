@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 22:55:12 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/18 20:57:38 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,21 +52,18 @@ long long	ft_atoi(char *str, int *flag)
 
 static void	exit_error(char *arg, int code)
 {
-	write(2, "minishell: exit: ", 17);
+	write(2, "exit: ", 6);
 	write(2, arg, ft_strlen(arg));
 	if (code == 2)
 	{
 		write(2, ": numeric argument required\n", 28);
+		ft_free_all();
+		exit(2);
 	}
 	else
 	{
 		write(2, "too many arguments\n", 19);
 		exit(1);
-	}
-	if (code == 2)
-	{
-		ft_free_all();
-		exit(2);
 	}
 }
 
@@ -82,7 +79,7 @@ static int	parse_exit_arg(char *arg)
 		exit_error(arg, 2);
 		return (-1);
 	}
-	return ((int)exit_val);
+	return(exit_val);
 }
 
 void	exit_fct(t_command *liste)
@@ -95,12 +92,19 @@ void	exit_fct(t_command *liste)
 		ft_free_all();
 		exit(0);
 	}
-	if (liste->args_nbr > 2)
-		return (exit_error(NULL, 1));
-	exit_val = parse_exit_arg(liste->argv[1]);
-	if (exit_val == -1)
-		return ;
-	ft_free_all();
-	write(2, "exit\n", 5);
+	else 
+	{
+		write(2, "exit\n", 5);
+		exit_val = parse_exit_arg(liste->argv[1]);
+		if (exit_val == -1)
+			return ;
+		if (liste->args_nbr > 2)
+		{
+			write(2, liste->argv[0], ft_strlen(liste->argv[0]));
+			write(2, ": too many arguments\n", 21);
+			exit (1);
+		}
+		ft_free_all();
+	}
 	exit(exit_val);
 }
