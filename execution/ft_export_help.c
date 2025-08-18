@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:31:45 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 17:34:48 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/18 20:05:59 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,13 +98,15 @@ static int	process_export_arg(char *arg, t_env_struct *env_struct)
 int	ft_export1(t_command *liste, t_env_struct *env_struct)
 {
 	int	i;
+	int	exit_status;
 
 	i = 1;
+	exit_status = 0;
 	while (liste->argv[i])
 	{
 		if (process_export_arg(liste->argv[i], env_struct))
-			return (1);
+			exit_status = 1;
 		i++;
 	}
-	return (0);
+	return (exit_status);
 }
