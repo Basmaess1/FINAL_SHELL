@@ -14,32 +14,36 @@
 
 static void	handle_stat_error(char *cmd)
 {
+	char	*tmp;
+
 	if (errno == ENOENT)
 	{
-		write(2, cmd, ft_strlen(cmd));
-		write(2, ": No such file or directory\n", 28);
+		tmp = ft_strjoin(cmd, CMD_NO_SUCH_FILE);
+		write(2, tmp, ft_strlen(tmp));
 		exit(127);
 	}
 	else if (errno == ENOTDIR)
 	{
-		write(2, cmd, ft_strlen(cmd));
-		write(2, ": Not a directory\n", 18);
+		tmp = ft_strjoin(cmd, CMD_NOT_DIR);
+		write(2, tmp, ft_strlen(tmp));
 		exit(126);
 	}
 	else if (errno == EACCES)
 	{
-		write(2, cmd, ft_strlen(cmd));
-		write(2, ": Permission denied\n", 20);
+		tmp = ft_strjoin(cmd, CMD_PERM_DENIED);
+		write(2, tmp, ft_strlen(tmp));
 		exit(126);
 	}
 }
 
 static int	is_directory_error(char *cmd, struct stat *filestat)
 {
+	char *tmp;
+
 	if (S_ISDIR(filestat->st_mode))
 	{
-		write(2, cmd, ft_strlen(cmd));
-		write(2, ": Is a directory\n", 17);
+		tmp = ft_strjoin(cmd, CMD_IS_DIR);
+		write(2, tmp, ft_strlen(tmp));
 		exit (126);
 	}
 	return (0);

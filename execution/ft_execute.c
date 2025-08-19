@@ -15,16 +15,19 @@
 static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 {
 	(void)cmd_path;
+	char	*tmp;
+
 	if (!ft_getenv(lst))
 	{
-		ft_putstr_fd(cmd_name, 2);
-		ft_putstr_fd(": No such file or directory\n", 2);
+		tmp = ft_strjoin(cmd_name, CMD_NO_SUCH_FILE);
+		write(2, tmp, ft_strlen(tmp));
 		ft_free_all();
 		exit(127);
 	}
 	else if (!cmd_path)
 	{
-		ft_putstr_fd(ft_strjoin(cmd_name, CMD_MSG), 2);
+		tmp = ft_strjoin(cmd_name, CMD_NOT_FOUND);
+		write(2, tmp, ft_strlen(tmp));
 		ft_free_all();
 		exit(127);
 	}
@@ -32,20 +35,22 @@ static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 
 static void	execute_child_process(char *cmd_path, char **argv, char **envv)
 {
+	char	*tmp;
+
 	signal(SIGQUIT, SIG_DFL);
 	signal(SIGINT, SIG_DFL);
 	execve(cmd_path, argv, envv);
 	if (errno == EACCES)
 	{
-		ft_putstr_fd("%s", 2);
-		ft_putstr_fd(argv[0], 2);
-		ft_putstr_fd(": Permission denied\n", 2);
+		tmp = ft_strjoin(argv[0], CMD_PERM_DENIED);
+		write(2, tmp, ft_strlen(tmp));
 		ft_free_all();
 		exit(126);
 	}
 	else if (errno == ENOENT)
 	{
-		printf("%s: No such file or directory\n", argv[0]);
+		tmp = ft_strjoin(argv[0], CMD_NO_SUCH_FILE);
+		write(2, tmp, ft_strlen(tmp));
 		ft_free_all();
 		exit(127);
 	}

@@ -76,13 +76,13 @@ static int	process_export_arg(char *arg, t_env_struct *env_struct)
 {
 	char	*var_name;
 	char	*var_value;
+	char	*tmp;
 
 	var_name = extract_var_name(arg);
 	if (!is_valid_name(var_name))
 	{
-		ft_putstr_fd("export: ", 2);
-		ft_putstr_fd(arg, 2);
-		ft_putstr_fd("': not a valid identifier\n", 2);
+		tmp = ft_strjoin(var_name, CMD_NOT_VALID);
+		write(2, tmp, ft_strlen(tmp));
 		var_name = NULL;
 		return (1);
 	}

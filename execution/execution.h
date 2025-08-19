@@ -15,7 +15,12 @@
 
 # include "../minishell.h"
 
-# define CMD_MSG ": command not found\n"
+# define CMD_NOT_FOUND ": command not found\n"
+# define CMD_NO_SUCH_FILE ": No such file or directory\n"
+# define CMD_PERM_DENIED ": Permission denied\n"
+# define CMD_NOT_VALID "export: not a valid identifier\n"
+# define CMD_NOT_DIR ": Not a directory\n"
+# define CMD_IS_DIR ": Is a directory\n"
 
 typedef struct s_token		t_token;
 

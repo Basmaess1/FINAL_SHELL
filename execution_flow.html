@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Detailed Execution Flow Graph</title>
+	<script type="module">
+		import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+		mermaid.initialize({ startOnLoad: true });
+	</script>
+	<style>
+		body { font-family: Arial, sans-serif; margin: 40px; }
+		.mermaid { background: #f9f9f9; border-radius: 8px; padding: 20px; }
+		.step { margin-bottom: 1.5em; }
+		h3 { margin-top: 2em; }
+	</style>
+</head>
+<body>
+  <h2>Detailed Execution Steps: minishell</h2>
+  <div class="mermaid">
+    graph TD
+        subgraph "1. Initialization"
+            A[main] --> A1[init_env_struct]
+            A --> B[shell_loop]
+            A --> A2[ft_free_all]
+        end
+
+        subgraph "2. Main Loop"
+            B --> B1[setup_signals]
+            B --> B2[readline]
+            B2 --> B3{Input?}
+            B3 -- Yes --> B4[add_history]
+            B4 --> C[process_input_line]
+            B3 -- No/EOF --> B_End[Exit Shell]
+            C --> B
+        end
+
+        subgraph "3. Input Processing"
+            C --> C1[tokenize]
+            C1 --> C2[check_syntax]
+            C2 --> C3[parse_tokens]
+            C3 --> C4[handle_heredoc]
+            C4 --> D[fct]
+        end
+
+        subgraph "4. Execution Dispatcher"
+            D --> D1{Pipeline?}
+            D1 -- Yes --> F[pipe_time]
+            D1 -- No --> G{Redirections?}
+            G -- Yes --> H[execute_single_with_redirections]
+            G -- No --> I{Builtin?}
+            I -- Yes --> J[execute_builtin]
+            I -- No --> K[ft_execute_command]
+        end
+
+        subgraph "5a. Pipelining"
+            F --> F1[fork_and_execute]
+            F1 --> F2[child_process]
+            F2 --> F3[setup_child_pipes]
+            F2 --> F4[handle_input_redirection]
+            F2 --> F5[handle_output_redirection]
+            F2 --> F6[execute_command]
+            F --> F7[wait_all_processes]
+        end
+        
+        subgraph "5b. Single Command Execution"
+            H --> H1[handle_input_redirection]
+            H --> H2[handle_output_redirection]
+            H --> I2{Builtin?}
+            I2 -- Yes --> J
+            I2 -- No --> K
+
+            J --> J1[ft_echo, ft_cd, etc.]
+            
+            K --> K1[fork]
+            K1 -- Child --> K2[get_pathh]
+            K2 --> K3[execve]
+            K1 -- Parent --> K4[wait_for_child]
+        end
+
+        subgraph "5c. Command Execution (within pipe)"
+            F6 --> F6_1{Builtin?}
+            F6_1 -- Yes --> J
+            F6_1 -- No --> F6_2[get_pathh]
+            F6_2 --> F6_3[execve]
+        end
+
+    </div>
+
+  <h3>Step-by-Step Details</h3>
+  <div class="step">
+    <strong>1. main()</strong>:
+    <ul>
+      <li><strong>Argument Check</strong>: Verifies the program is run with no arguments.</li>
+      <li><strong>Initialize Environment</strong>: Calls <code>init_env_struct(env)</code> to create a linked list and a <code>char**</code> array from the system's environment variables.</li>
+      <li><strong>Start Shell Loop</strong>: Calls <code>shell_loop()</code> to begin the main interactive loop.</li>
+      <li><strong>Cleanup</strong>: After the loop exits, calls <code>ft_free_all()</code> to release all allocated memory.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <strong>2. shell_loop()</strong>:
+    <ul>
+      <li><strong>Infinite Loop</strong>: Enters a <code>while(1)</code> loop to continuously accept commands.</li>
+      <li><strong>Signal Handling</strong>: Calls <code>setup_signals()</code> to catch signals like <code>SIGINT</code> (Ctrl+C) and prevent the shell from exiting.</li>
+      <li><strong>Read Input</strong>: Uses <code>readline("minishell$ ")</code> to display the prompt and read a line of user input.</li>
+      <li><strong>Handle EOF (Ctrl+D)</strong>: If <code>readline</code> returns <code>NULL</code>, it means the user pressed Ctrl+D. The shell prints "exit" and breaks the loop.</li>
+      <li><strong>History</strong>: If the line is not empty, it's added to the command history with <code>add_history(line)</code>.</li>
+      <li><strong>Process Input</strong>: Calls <code>process_input_line()</code> to handle the tokenization, parsing, and execution of the command.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <strong>3. process_input_line()</strong>:
+    <ul>
+      <li><strong>Tokenization</strong>: Calls <code>tokenize(line)</code> to split the raw input string into a list of tokens (e.g., words, pipes, redirection operators).</li>
+      <li><strong>Syntax Check</strong>: Calls <code>check_syntax(tokens)</code> to look for immediate syntax errors like an unexpected pipe <code>|</code> at the beginning of a line.</li>
+      <li><strong>Parsing</strong>: Calls <code>parse_tokens(tokens, exit_status)</code> to convert the flat list of tokens into a structured list of <code>t_command</code> structs. Each struct represents a simple command with its arguments and associated redirections. This step also handles variable expansion (e.g., <code>$USER</code>).</li>
+      <li><strong>Heredoc Handling</strong>: Calls <code>handle_heredoc(cmds)</code> to process any here-documents (<code><<</code>). It reads input until the delimiter is found and stores it in a temporary file.</li>
+      <li><strong>Execution</strong>: Finally, calls <code>fct(cmds, env_struct)</code> to execute the parsed commands.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <strong>4. fct(cmds, env_struct)</strong>:
+    <ul>
+      <li><strong>Decision Point</strong>: This function acts as a dispatcher.</li>
+      <li><strong>Check for Pipes</strong>: It checks if the command list has more than one command (i.e., if <code>liste->next != NULL</code>).
+        <ul>
+          <li>If <strong>Yes</strong> (a pipeline exists), it calls <code>pipe_time()</code>.</li>
+          <li>If <strong>No</strong> (it's a single command), it proceeds to check for redirections.</li>
+        </ul>
+      </li>
+      <li><strong>Check for Redirections</strong>: For a single command, it calls <code>has_redirections(liste)</code>.
+        <ul>
+          <li>If <strong>Yes</strong>, it calls <code>execute_single_with_redirections()</code>.</li>
+          <li>If <strong>No</strong>, it proceeds to check if the command is a builtin.</li>
+        </ul>
+      </li>
+      <li><strong>Check for Builtins</strong>: Calls <code>is_builtin(liste->argv[0])</code>.
+        <ul>
+          <li>If <strong>Yes</strong>, it calls <code>execute_builtin()</code>.</li>
+          <li>If <strong>No</strong>, it calls <code>ft_execute_command()</code> to run an external command.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="step">
+    <strong>5. pipe_time()</strong>:
+    <ul>
+      <li><strong>Process Management</strong>: Iterates through each command in the pipeline.</li>
+      <li><strong>Pipe Creation</strong>: Calls <code>pipe(fd)</code> to create a new pipe for communication between the current and next command.</li>
+      <li><strong>Forking</strong>: Calls <code>fork_and_execute()</code> which forks the shell.
+        <ul>
+          <li><strong>Child Process</strong>: In the child, it calls <code>child_process()</code>. This function sets up the I/O by connecting the process's stdin/stdout to the pipes (using <code>dup2</code>), handles any redirections for that specific command, and then calls <code>execute_command()</code> to run it.</li>
+          <li><strong>Parent Process</strong>: The parent closes the unused ends of the pipe and continues the loop to spawn the next command in the pipeline.</li>
+        </ul>
+      </li>
+      <li><strong>Wait for Children</strong>: After forking all processes, it calls <code>wait_all_processes()</code> to wait for each child to terminate and collects the exit status of the last command in the pipeline.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <strong>6. execute_single_with_redirections()</strong>:
+    <ul>
+      <li><strong>Save Standard I/O</strong>: Duplicates the original <code>STDIN_FILENO</code> and <code>STDOUT_FILENO</code> to restore them later.</li>
+      <li><strong>Apply Redirections</strong>: Calls <code>handle_input_redirection()</code> and <code>handle_output_redirection()</code>. These functions open the specified files and use <code>dup2</code> to redirect <code>stdin</code> and <code>stdout</code> to those files.</li>
+      <li><strong>Execute</strong>: Executes the command, which can be either a builtin or an external command via <code>ft_execute_command()</code>.</li>
+      <li><strong>Restore Standard I/O</strong>: Restores the original stdin and stdout from the saved file descriptors.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <strong>7. execute_builtin()</strong>:
+    <ul>
+      <li><strong>Identify Builtin</strong>: Uses a series of <code>ft_strcmp</code> calls to determine which builtin command was called (<code>echo</code>, <code>cd</code>, <code>pwd</code>, <code>export</code>, <code>unset</code>, <code>env</code>, or <code>exit</code>).</li>
+      <li><strong>Call Function</strong>: Calls the corresponding internal function (e.g., <code>ft_echo</code>, <code>ft_cd</code>) to perform the action directly within the shell's process.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <strong>8. ft_execute_command()</strong>:
+    <ul>
+      <li><strong>Fork Process</strong>: Creates a child process using <code>fork()</code>. The parent shell will wait for this child to complete.</li>
+      <li><strong>Child Process Logic</strong>:
+        <ul>
+          <li><strong>Path Resolution</strong>: Calls <code>get_pathh()</code> to find the full executable path of the command by searching directories listed in the <code>PATH</code> environment variable.</li>
+          <li><strong>Error Handling</strong>: Checks if the command was found and is executable. If not, prints an error like "command not found" or "Permission denied".</li>
+          <li><strong>Execution</strong>: Calls <code>execve()</code> with the command path, arguments, and environment. This replaces the child process's memory and code with the new program to be executed.</li>
+        </ul>
+      </li>
+      <li><strong>Parent Process Logic</strong>:
+        <ul>
+          <li><strong>Wait</strong>: Calls <code>wait_for_child()</code> which uses <code>waitpid()</code> to wait for the child process to terminate.</li>
+          <li><strong>Get Status</strong>: Retrieves the exit status of the child process to be used by the shell.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <p>This flowchart and breakdown show all major steps and decision points in the execution, starting from <code>main()</code> and detailing the logic in <code>fct</code> and its subroutines.</p>
+</body>
+</html>

@@ -4,5 +4,6 @@
         "chrono": "c",
         "span": "c",
         "minishell.h": "c"
-    }
+    },
+    "liveServer.settings.port": 5501
 }

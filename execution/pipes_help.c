@@ -56,6 +56,7 @@ void	execute_command(t_command *cmd, t_env_struct *env_struct)
 {
 	char	*cmd_path;
 	int		builtin_status;
+	char	*tmp;
 
 	if (!cmd->argv || !cmd->argv[0])
 	{
@@ -71,9 +72,8 @@ void	execute_command(t_command *cmd, t_env_struct *env_struct)
 	cmd_path = get_pathh(cmd, env_struct->envv);
 	if (!cmd_path)
 	{
-		ft_putstr_fd(ft_strjoin(cmd->argv[0], CMD_MSG), 2);
-		// write(2, cmd->argv[0], ft_strlen(cmd->argv[0]));
-		// write(2, ": command not found\n", 20);
+		tmp = ft_strjoin(cmd->argv[0], CMD_NOT_FOUND);
+		write(2, tmp, ft_strlen(tmp));
 		ft_free_all();
 		exit(127);
 	}
