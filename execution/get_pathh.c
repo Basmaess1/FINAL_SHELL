@@ -38,7 +38,7 @@ static void	handle_stat_error(char *cmd)
 
 static int	is_directory_error(char *cmd, struct stat *filestat)
 {
-	char *tmp;
+	char	*tmp;
 
 	if (S_ISDIR(filestat->st_mode))
 	{

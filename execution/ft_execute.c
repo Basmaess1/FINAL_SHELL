@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/19 11:59:05 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/19 22:01:11 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 {
-	(void)cmd_path;
 	char	*tmp;
 
+	(void)cmd_path;
 	if (!ft_getenv(lst))
 	{
 		tmp = ft_strjoin(cmd_name, CMD_NO_SUCH_FILE);

@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:25:51 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/19 11:46:41 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/19 22:00:49 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,7 @@ int	check_n(t_command *liste, int *flag)
 				return (i);
 			}
 			else
-			{
-				*flag = 0;
-				return (i);
-			}
+				return (*flag = 0, i);
 			i++;
 		}
 		else
