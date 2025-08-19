@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:27:25 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 22:55:03 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/19 11:59:05 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@ static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 	(void)cmd_path;
 	if (!ft_getenv(lst))
 	{
-		ft_putstr_fd("", 2);
-		ft_putstr_fd("minishell:", 2);
 		ft_putstr_fd(cmd_name, 2);
 		ft_putstr_fd(": No such file or directory\n", 2);
 		ft_free_all();
@@ -26,10 +24,7 @@ static void	handle_cmd_path_error(char *cmd_path, char *cmd_name, char **lst)
 	}
 	else if (!cmd_path)
 	{
-		ft_putstr_fd("", 2);
-		ft_putstr_fd("minishell:", 2);
-		ft_putstr_fd(cmd_name, 2);
-		ft_putstr_fd(": command not found\n", 2);
+		ft_putstr_fd(ft_strjoin(cmd_name, CMD_MSG), 2);
 		ft_free_all();
 		exit(127);
 	}

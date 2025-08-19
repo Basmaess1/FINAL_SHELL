@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 01:05:43 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 18:30:54 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/19 13:06:20 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,8 +71,9 @@ void	execute_command(t_command *cmd, t_env_struct *env_struct)
 	cmd_path = get_pathh(cmd, env_struct->envv);
 	if (!cmd_path)
 	{
-		write(2, cmd->argv[0], ft_strlen(cmd->argv[0]));
-		write(2, ": command not found\n", 20);
+		ft_putstr_fd(ft_strjoin(cmd->argv[0], CMD_MSG), 2);
+		// write(2, cmd->argv[0], ft_strlen(cmd->argv[0]));
+		// write(2, ": command not found\n", 20);
 		ft_free_all();
 		exit(127);
 	}

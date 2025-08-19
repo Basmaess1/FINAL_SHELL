@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rebuild_env.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:52:38 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/19 10:51:51 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/19 11:29:31 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static char	*create_env_line(t_env *env_node)
 	len = ft_strlen(env_node->var) + 2;
 	if (env_node->value)
 		len += ft_strlen(env_node->value);
-	line = ft_malloc(len);
+	line = ft_malloc(len * sizeof(int));
 	if (!line)
 		return (NULL);
 	ft_strcpy(line, env_node->var);

@@ -15,6 +15,8 @@
 
 # include "../minishell.h"
 
+# define CMD_MSG ": command not found\n"
+
 typedef struct s_token		t_token;
 
 typedef enum e_token_type	t_token_type;
