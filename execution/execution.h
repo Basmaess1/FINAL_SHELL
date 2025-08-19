@@ -92,7 +92,7 @@ int				search_for(char *cmd);
 char			*ft_getenv(char **env);
 char			*ft_strrchr(const char *s, int c);
 
-char			*ft_strcat(char *dest, char *src);
+// char			*ft_strcat(char *dest, char *src);
 char			*ft_strchr(const char *s, int c);
 int				search_for(char *cmd);
 void			setup_child_pipes(int prev_fd, int *fd, int has_next);
@@ -103,5 +103,6 @@ t_redir			*create_redirection(t_token_type type, char *file);
 int				inthandle_input_redirection(t_command *cmd);
 int				pipe_nbr(t_command *liste);
 char			*create_full_path(char *dir, char *cmd);
+void			ft_strcat(char *dest, char *src);
 
 #endif

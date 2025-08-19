@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:44:20 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/19 10:41:38 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/19 23:28:47 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,21 @@ char	*ft_strcat1(char *dest, const char *src)
 	}
 	*dest = '\0';
 	return (dest);
+}
+
+void	ft_strcat(char *dest, char *src)
+{
+	int	dest_len;
+	int	i;
+
+	dest_len = ft_strlen(dest);
+	i = 0;
+	while (src[i])
+	{
+		dest[dest_len + i] = src[i];
+		i++;
+	}
+	dest[dest_len + i] = '\0';
 }
 
 char	*ft_strjoin(char const *s1, char const *s2)

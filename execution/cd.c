@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 21:18:29 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 22:39:31 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 00:05:28 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ int	ft_cd(t_command *liste, t_env_struct *env_struct)
 {
 	char	*cwd;
 
+	(void)env_struct;
 	if (liste->args_nbr == 1)
 		return (0);
 	if (liste->args_nbr > 2)
@@ -69,6 +70,5 @@ int	ft_cd(t_command *liste, t_env_struct *env_struct)
 	cwd = getcwd(NULL, 0);
 	ft_setenv(cwd, env_struct);
 	free(cwd);
-	env_struct->envv = rebuild_envv(env_struct->env);
 	return (0);
 }

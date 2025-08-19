@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:52:38 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/19 11:29:31 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 00:12:30 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,16 +30,16 @@ static char	*create_env_line(t_env *env_node)
 	int		len;
 	char	*line;
 
-	len = ft_strlen(env_node->var) + 2;
+	len = ft_strlen(env_node->var) + 1;
 	if (env_node->value)
-		len += ft_strlen(env_node->value);
+		len += ft_strlen(env_node->value) + 1;
 	line = ft_malloc(len * sizeof(int));
 	if (!line)
 		return (NULL);
 	ft_strcpy(line, env_node->var);
-	ft_strcat1(line, "=");
+	ft_strcat(line, "=");
 	if (env_node->value)
-		ft_strcat1(line, env_node->value);
+		ft_strcat(line, env_node->value);
 	return (line);
 }
 
