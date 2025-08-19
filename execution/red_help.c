@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   red_help.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 01:08:45 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 18:06:57 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/19 10:52:17 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,21 +26,6 @@ t_redir	*create_redirection(t_token_type type, char *file)
 	}
 	redir->next = NULL;
 	return (redir);
-}
-
-void	free_redirections(t_redir *redir)
-{
-	t_redir	*current;
-	t_redir	*next;
-
-	current = redir;
-	while (current)
-	{
-		next = current->next;
-		free(current->filename);
-		free(current);
-		current = next;
-	}
 }
 
 int	has_redirections(t_command *cmd)

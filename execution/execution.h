@@ -66,7 +66,6 @@ int				fct(t_command *liste, t_env_struct *t);
 int				is_builtin(char *cmd);
 int				execute_builtin(t_command *liste, t_env_struct *env_struct);
 /*execute*/
-char			*ft_strcat(char *dest, char *src);
 int				ft_execute_command(t_command *liste, t_env_struct *env);
 /*redirection*/
 int				execute_single_with_redirections(t_command *cmd,
@@ -94,7 +93,6 @@ void			child_process(t_command *cmd, t_env_struct *env_struct,
 					int prev_fd, int *fd);
 void			execute_command(t_command *cmd, t_env_struct *env_struct);
 t_redir			*create_redirection(t_token_type type, char *file);
-void			free_redirections(t_redir *redir);
 int				inthandle_input_redirection(t_command *cmd);
 int				pipe_nbr(t_command *liste);
 char			*create_full_path(char *dir, char *cmd);

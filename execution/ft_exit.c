@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/18 20:57:38 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/19 10:24:43 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ static int	parse_exit_arg(char *arg)
 		exit_error(arg, 2);
 		return (-1);
 	}
-	return(exit_val);
+	return (exit_val);
 }
 
 void	exit_fct(t_command *liste)
@@ -92,7 +92,7 @@ void	exit_fct(t_command *liste)
 		ft_free_all();
 		exit(0);
 	}
-	else 
+	else
 	{
 		write(2, "exit\n", 5);
 		exit_val = parse_exit_arg(liste->argv[1]);

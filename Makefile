@@ -17,11 +17,6 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS)
 
-run:
-	@make re
-	@make clean
-	clear
-
 clean:
 	rm -f $(OBJS)
 

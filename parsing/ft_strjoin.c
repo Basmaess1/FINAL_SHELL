@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:44:20 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/17 22:51:20 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/19 10:41:38 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	*ft_strcpy(char *dest, const char *src)
 	return (dest);
 }
 
-static char	*ft_strcat1(char *dest, const char *src)
+char	*ft_strcat1(char *dest, const char *src)
 {
 	while (*src)
 	{
