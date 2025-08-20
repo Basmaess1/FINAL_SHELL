@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:51:58 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 05:52:41 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 05:54:17 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static void	print_pwd_from_env(t_env_struct *env_struct)
 			printf("%s\n", env_struct->env->value);
 			return ;
 		}
-		env_struct->env= env_struct->env->next;
+		env_struct->env = env_struct->env->next;
 	}
 }
 
