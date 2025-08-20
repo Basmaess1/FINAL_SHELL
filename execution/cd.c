@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 21:18:29 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 00:05:28 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 05:42:43 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,14 @@ int	ft_cd(t_command *liste, t_env_struct *env_struct)
 		return (1);
 	}
 	cwd = getcwd(NULL, 0);
+	if (cwd == NULL)
+	{
+		ft_putstr_fd("cd : error retrieving current directory: getcwd:"
+			"cannot access parent directories: No such file or directory\n", 2);
+		return (0);
+	}
 	ft_setenv(cwd, env_struct);
+	// env_struct->envv = rebuild_envv(env_struct->env);
 	free(cwd);
 	return (0);
 }

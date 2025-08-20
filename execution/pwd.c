@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:51:58 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/16 20:55:02 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 05:47:45 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,14 @@
 
 static void	print_pwd_from_env(t_env_struct *env_struct)
 {
-	int	i;
-
-	i = 0;
-	while (env_struct->envv[i])
+	while (env_struct->env)
 	{
-		if (ft_strncmp(env_struct->envv[i], "PWD=", 4) == 0)
+		if (ft_strcmp(env_struct->env->var, "PWD") == 0)
 		{
-			printf("%s\n", env_struct->envv[i] + 4);
+			printf("%s\n", env_struct->env->value);
 			return ;
 		}
-		i++;
+		env_struct->env= env_struct->env->next;
 	}
 }
 
@@ -41,6 +38,7 @@ int	get_path(t_env_struct *env_struct)
 	}
 	else
 	{
+		printf("arfoud\n\n\n\n");
 		print_pwd_from_env(env_struct);
 		return (0);
 	}
