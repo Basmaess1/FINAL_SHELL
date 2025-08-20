@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:20:37 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 05:54:54 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 10:42:48 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,8 @@
 
 int	ft_env(t_env *env)
 {
-	int		i;
 	char	*tmp;
 
-	i = 0;
 	while (env)
 	{
 		if (env->value)
@@ -60,6 +58,6 @@ int	execute_builtin(t_command *liste, t_env_struct *env_struct)
 	else if (ft_strcmp(liste->argv[0], "cd") == 0)
 		exit_status = ft_cd(liste, env_struct);
 	else if (ft_strcmp(liste->argv[0], "exit") == 0)
-		exit_fct(liste);
+		exit_status = exit_fct(liste);
 	return (exit_status);
 }

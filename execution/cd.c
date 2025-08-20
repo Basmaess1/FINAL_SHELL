@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 21:18:29 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 05:42:43 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 10:44:23 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,14 @@
 
 static t_env	*find_env_var(t_env *env, char *var_name)
 {
-	while (env)
+	t_env	*temp;	//added temporary variable to not lose the head
+
+	temp = env;
+	while (temp)
 	{
-		if (ft_strcmp(env->var, var_name) == 0)
-			return (env);
-		env = env->next;
+		if (ft_strcmp(temp->var, var_name) == 0)
+			return (temp);
+		temp = temp->next;
 	}
 	return (NULL);
 }
@@ -54,7 +57,7 @@ int	ft_cd(t_command *liste, t_env_struct *env_struct)
 {
 	char	*cwd;
 
-	(void)env_struct;
+	// (void)env_struct;	//no need, you use it below
 	if (liste->args_nbr == 1)
 		return (0);
 	if (liste->args_nbr > 2)
@@ -75,7 +78,6 @@ int	ft_cd(t_command *liste, t_env_struct *env_struct)
 		return (0);
 	}
 	ft_setenv(cwd, env_struct);
-	// env_struct->envv = rebuild_envv(env_struct->env);
 	free(cwd);
 	return (0);
 }
