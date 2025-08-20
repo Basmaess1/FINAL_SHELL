@@ -3,21 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 02:44:20 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/19 23:28:47 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 00:35:50 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-char	*ft_strcpy(char *dest, const char *src)
+char	*ft_strcpy1(char *dest, const char *src)
 {
 	while (*src)
 	{
 		*dest++ = *src++;
 	}
+	return (dest);
+}
+
+char	*ft_strcpy(char *dest, const char *src)
+{
+	int	i;
+
+	i = 0;
+	while (src[i])
+	{
+		dest[i] = src[i];
+		i++;
+	}
+	dest[i] = '\0';
 	return (dest);
 }
 
@@ -33,17 +47,11 @@ char	*ft_strcat1(char *dest, const char *src)
 
 void	ft_strcat(char *dest, char *src)
 {
-	int	dest_len;
-	int	i;
-
-	dest_len = ft_strlen(dest);
-	i = 0;
-	while (src[i])
-	{
-		dest[dest_len + i] = src[i];
-		i++;
-	}
-	dest[dest_len + i] = '\0';
+	while (*dest)
+		dest++;
+	while (*src)
+		*dest++ = *src++;
+	*dest = '\0';
 }
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -57,7 +65,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	i = ft_strlen(s1);
 	j = ft_strlen(s2);
 	res = (char *)ft_malloc(sizeof(char) * (i + j + 1));
-	ft_strcpy(res, s1);
+	ft_strcpy1(res, s1);
 	ft_strcat1(res + i, s2);
 	return (res);
 }

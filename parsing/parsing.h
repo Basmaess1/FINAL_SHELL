@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/19 23:24:14 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 00:33:59 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ char			*ft_strndup(const char *s, size_t n);
 int				ft_strcmp(const char *s1, const char *s2);
 void			ft_putstr_fd(char *s, int fd);
 /*ft_strjoin*/
-char			*ft_strcpy(char *dest, const char *src);
+char			*ft_strcpy1(char *dest, const char *src);
 char			*ft_strcat1(char *dest, const char *src);
 char			*ft_strjoin(char const *s1, char const *s2);
 /*removes_quotes*/

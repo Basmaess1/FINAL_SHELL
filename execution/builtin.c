@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:20:37 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/19 22:56:53 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 00:43:08 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,6 @@ int	execute_builtin(t_command *liste, t_env_struct *env_struct)
 		exit_status = ft_cd(liste, env_struct);
 	else if (ft_strcmp(liste->argv[0], "exit") == 0)
 		exit_fct(liste);
-	g_status = exit_status;
+	// g_status = exit_status;
 	return (exit_status);
 }

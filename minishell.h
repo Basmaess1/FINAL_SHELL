@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/17 22:45:50 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/17 22:47:27 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 00:42:08 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@
 # include "parsing/parsing.h"
 # include "execution/execution.h"
 
-extern int	g_status;
+// extern int	g_status;
 
 void	sig_handler(int sig);
 

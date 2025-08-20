@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/08 22:41:21 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 00:08:44 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 01:02:33 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-int	g_status = 0;
 
 void	sig_handler(int sig)
 {
@@ -21,7 +19,8 @@ void	sig_handler(int sig)
 	rl_on_new_line();
 	rl_replace_line("", 1);
 	rl_redisplay();
-	g_status = 130;
+	// g_status = 130;
+	token_status(130);
 }
 
 int	handle_global_status(int current_exit_status)
@@ -29,10 +28,10 @@ int	handle_global_status(int current_exit_status)
 	int	exit_status;
 
 	exit_status = current_exit_status;
-	if (g_status == 130)
+	if (token_status(-1) == 130)
 	{
-		exit_status = token_status(g_status);
-		g_status = 0;
+		exit_status = token_status(130);
+		token_status(0);
 	}
 	return (exit_status);
 }
@@ -104,7 +103,7 @@ int	main(int ac, char **av, char **env)
 		return (1);
 	env_struct = init_env_struct(env);
 	exit_status = shell_loop(env_struct);
-	g_status = exit_status;
+	// g_status = exit_status;
 	ft_free_all();
-	return (g_status);
+	return (exit_status);
 }

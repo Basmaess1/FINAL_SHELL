@@ -91,8 +91,6 @@ int				ft_strncmp(const char *s1, const char *s2, size_t n);
 int				search_for(char *cmd);
 char			*ft_getenv(char **env);
 char			*ft_strrchr(const char *s, int c);
-
-// char			*ft_strcat(char *dest, char *src);
 char			*ft_strchr(const char *s, int c);
 int				search_for(char *cmd);
 void			setup_child_pipes(int prev_fd, int *fd, int has_next);
@@ -104,5 +102,6 @@ int				inthandle_input_redirection(t_command *cmd);
 int				pipe_nbr(t_command *liste);
 char			*create_full_path(char *dir, char *cmd);
 void			ft_strcat(char *dest, char *src);
+char			*ft_strcpy(char *dest, const char *src);
 
 #endif
