@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 05:58:14 by bessabri          #+#    #+#             */
-/*   Updated: 2025/08/20 00:33:59 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/20 01:16:56 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,10 +86,6 @@ size_t			get_word_len(const char *input, size_t i);
 size_t			get_quote_len(const char *input, size_t i, char quote);
 char			*process_mixed_word(const char *input,
 					size_t start, size_t len);
-/* print */
-void			print_tokens(t_token *head);
-void			print_commands(t_command *cmd);
-void			print_redirs(t_redir *redir);
 /*syntax_errors*/
 int				check_syntax(t_token *token);
 /*libft*/
