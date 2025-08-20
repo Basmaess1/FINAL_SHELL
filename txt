@@ -1,9 +1,0 @@
-execution
-file
-main.c
-Makefile
-minishell
-minishell.h
-parsing
-readline.supp
-txt

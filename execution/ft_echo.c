@@ -6,7 +6,7 @@
 /*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 00:25:51 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 14:08:20 by nbenhssi         ###   ########.fr       */
+/*   Updated: 2025/08/20 22:13:27 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	check_n(t_command *liste, int *flag)
 	i = 1;
 	while (i < liste->args_nbr)
 	{
-		if (liste->argv[i][0] == '-')
+		if (liste->argv[i][0] == '-' && liste->argv[i][1] != '\0')
 		{
 			j = 1;
 			while (liste->argv[i][j] && liste->argv[i][j] == 'n')
