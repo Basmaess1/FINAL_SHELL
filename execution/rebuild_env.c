@@ -6,7 +6,7 @@
 /*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:52:38 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 00:28:52 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/20 01:18:43 by bessabri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,6 @@ static char	*create_env_line(t_env *env_node)
 	if (env_node->value)
 		len += ft_strlen(env_node->value) + 1;
 	line = ft_malloc(len * sizeof(int));
-	if (!line)
-		return (NULL);
 	ft_strcpy(line, env_node->var);
 	ft_strcat(line, "=");
 	if (env_node->value)
