@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 09:38:19 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 09:52:55 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/20 13:48:05 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,6 @@ long long	ft_atoi(char *str, int *flag)
 
 static int	exit_error(char *arg, int code)
 {
-	//changed return data type of the function
 	if (code == 2)
 	{
 		write(2, "exit: ", 6);
@@ -64,9 +63,7 @@ static int	exit_error(char *arg, int code)
 	else
 	{
 		write(2, arg, ft_strlen(arg));
-		write(2, ": too many arguments\n", 21);		//added ":" because it only printed exit  
-		// ft_free_all();
-		// exit(1);
+		write(2, ": too many arguments\n", 21);
 		return (0);
 	}
 	return (1);
@@ -80,14 +77,11 @@ static int	parse_exit_arg(char *arg)
 	flag = 0;
 	exit_val = ft_atoi(arg, &flag);
 	if (flag)
-	exit_error(arg, 2);
-	// {			//no need because you exit from exit_error if it has flag 2
-		// return (-1);
-	// }
+		exit_error(arg, 2);
 	return (exit_val);
 }
 
-int	exit_fct(t_command *liste)	// changed the return value of the function because it may not exit 
+int	exit_fct(t_command *liste)
 {
 	int	exit_val;
 
@@ -101,15 +95,10 @@ int	exit_fct(t_command *liste)	// changed the return value of the function becau
 	{
 		write(2, "exit\n", 5);
 		exit_val = parse_exit_arg(liste->argv[1]);
-		// if (exit_val == -1)	\\no need because you exit from the function parse_exit_arg
-		// 	return ;
 		if (liste->args_nbr > 2)
 		{
 			if (!exit_error(liste->argv[0], 1))
-				return (1);	// if it's too many arguments, it doesn't exit and put a 1 in the exit status
-			// write(2, liste->argv[0], ft_strlen(liste->argv[0]));
-			// write(2, ": too many arguments\n", 21);
-			// exit (1);
+				return (1);
 		}
 		ft_free_all();
 	}

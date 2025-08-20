@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bessabri <bessabri@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nbenhssi <nbenhssi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:51:58 by nbenhssi          #+#    #+#             */
-/*   Updated: 2025/08/20 10:39:28 by bessabri         ###   ########.fr       */
+/*   Updated: 2025/08/20 13:46:19 by nbenhssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 
 static void	print_pwd_from_env(t_env_struct *env_struct)
 {
-	t_env_struct	temp;	//added temporary variable to not lose the head
-	//you need to use a local variable because you change the value of env
-	//when you traverse the linked list
+	t_env_struct	temp;
 
 	temp = *env_struct;
 	while (temp.env)
